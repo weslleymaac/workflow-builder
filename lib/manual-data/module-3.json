@@ -1,0 +1,1929 @@
+{
+  "module": "Módulo 3",
+  "title": "Segurança e evolução",
+  "subtitle": "Mudar o caderno com receita, dar crachá, esconder as chaves e trancar por andar. 11 temas · 3h.",
+  "duration": "3h",
+  "storageKey": "lf-m3",
+  "theoryMin": 12,
+  "practiceMin": 5,
+  "catalogLead": "Onze temas, nesta ordem. Cada um tem 4 slides: o que é, pra que serve, como funciona e um exemplo com analogia. Cerca de 16 minutos por tema.",
+  "catalogMark": "M3",
+  "catalogMarkSub": "Módulo 3",
+  "lessons": [
+    {
+      "number": 1,
+      "theme": "Migrations",
+      "piece": "Receita",
+      "slides": [
+        {
+          "title": "O que é?",
+          "kicker": "Migrations",
+          "icon": "sheet",
+          "lead": "Migration é a receita da reforma, escrita no papel. O clique “mudei o caderno” some da memória. A receita fica e dá para repetir na casa do colega.",
+          "points": [
+            {
+              "icon": "sheet",
+              "text": "Um recado por reforma."
+            },
+            {
+              "icon": "calendar",
+              "text": "Com data no nome, para achar depois."
+            },
+            {
+              "icon": "play",
+              "text": "Alguém segue a receita e a casa muda igual."
+            },
+            {
+              "icon": "users",
+              "text": "O time vê o histórico. Não depende da sua memória."
+            }
+          ],
+          "visual": {
+            "type": "stack",
+            "items": [
+              {
+                "icon": "sheet",
+                "title": "Receita",
+                "detail": "o que mudou"
+              },
+              {
+                "icon": "folder",
+                "title": "Caderno da obra",
+                "detail": "o histórico"
+              },
+              {
+                "icon": "database",
+                "title": "A casa",
+                "detail": "fica igual à receita"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Pra que serve?",
+          "kicker": "Migrations",
+          "icon": "users",
+          "lead": "Serve para o organizador existir do mesmo jeito na sua mesa, na do colega e na casa aberta ao público. Sem receita, cada um tem um móvel diferente.",
+          "points": [
+            {
+              "icon": "warning",
+              "text": "Clique “só um pouquinho” não se repete."
+            },
+            {
+              "icon": "check",
+              "text": "Receita escrita se repete."
+            },
+            {
+              "icon": "search",
+              "text": "Dá para ler antes de pregar a prateleira."
+            },
+            {
+              "icon": "spark",
+              "text": "A IA pode rascunhar. Você lê antes de confiar."
+            }
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "icon": "warning",
+              "title": "Só o clique",
+              "items": [
+                "Some da memória",
+                "Sua casa ≠ a do colega",
+                "Ninguém revisa"
+              ]
+            },
+            "right": {
+              "icon": "sheet",
+              "title": "A receita",
+              "items": [
+                "Histórico no caderno",
+                "A mesma reforma em todo lugar",
+                "Dá para ler antes"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Como funciona?",
+          "kicker": "Migrations",
+          "icon": "play",
+          "lead": "Você escreve o recado da mudança. Lê. Guarda no caderno da obra. Aplica. Daqui para frente o recado é a verdade — mesmo que a prateleira já esteja no seu armário.",
+          "points": [
+            {
+              "icon": "plus",
+              "text": "Crie o recado da mudança."
+            },
+            {
+              "icon": "search",
+              "text": "Leia: está claro o que entra e o que já existia?"
+            },
+            {
+              "icon": "folder",
+              "text": "Guarde no histórico."
+            },
+            {
+              "icon": "check",
+              "text": "Não faça reforma sem recado novo."
+            }
+          ],
+          "visual": {
+            "type": "flow",
+            "items": [
+              "Escreve",
+              "Lê",
+              "Guarda",
+              "Aplica"
+            ]
+          }
+        },
+        {
+          "title": "Exemplo",
+          "kicker": "Migrations",
+          "icon": "flag",
+          "lead": "O organizador vai ganhar “prioridade” nas tarefas: baixa, normal, urgente. Em vez de só clicar no armário, você escreve a receita. A casa do colega segue o mesmo recado e ganha a prateleira sem mágica.",
+          "points": [
+            {
+              "icon": "sheet",
+              "text": "Receita: “acrescente prioridade, padrão normal”."
+            },
+            {
+              "icon": "check",
+              "text": "O que já existia não cai no chão: vira normal."
+            },
+            {
+              "icon": "users",
+              "text": "A outra casa fica igual."
+            },
+            {
+              "icon": "building",
+              "text": "As próximas aulas (crachá, ficha, tranca) também entram por receita."
+            }
+          ],
+          "visual": {
+            "type": "comic",
+            "panels": [
+              {
+                "icon": "table",
+                "title": "Sua casa",
+                "text": "Você prega a prateleira."
+              },
+              {
+                "icon": "sheet",
+                "title": "A receita",
+                "text": "Escrita, com data."
+              },
+              {
+                "icon": "users",
+                "title": "A casa do colega",
+                "text": "Segue o recado. Fica igual."
+              }
+            ],
+            "caption": "Migration é receita de reforma. Clique some. Receita fica."
+          }
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "theme": "Usuários no Auth",
+      "piece": "Crachá",
+      "slides": [
+        {
+          "title": "O que é?",
+          "kicker": "Usuários no Auth",
+          "icon": "users",
+          "lead": "Auth é a lista da recepção: quem tem crachá para entrar. E-mail e senha. Ainda não é a ficha do funcionário. É só a porta da rua.",
+          "points": [
+            {
+              "icon": "mail",
+              "text": "O crachá tem o e-mail da pessoa."
+            },
+            {
+              "icon": "key",
+              "text": "A senha prova que o crachá é dela."
+            },
+            {
+              "icon": "lock",
+              "text": "Essa lista mora na entrada, não no caderno de tarefas."
+            },
+            {
+              "icon": "warning",
+              "text": "Ter o nome num papel não é ter crachá. Sem crachá, a pessoa é visita."
+            }
+          ],
+          "visual": {
+            "type": "scene",
+            "icon": "lock",
+            "headline": "A lista da recepção",
+            "parts": [
+              {
+                "icon": "mail",
+                "title": "E-mail",
+                "detail": "quem você diz ser"
+              },
+              {
+                "icon": "key",
+                "title": "Senha",
+                "detail": "a prova"
+              },
+              {
+                "icon": "check",
+                "title": "Crachá",
+                "detail": "pode entrar"
+              }
+            ],
+            "caption": "Auth guarda crachás. Ainda não guarda o andar nem o papel."
+          }
+        },
+        {
+          "title": "Pra que serve?",
+          "kicker": "Usuários no Auth",
+          "icon": "lock",
+          "lead": "Serve para o organizador deixar de ser uma sala com a porta aberta. Só entra quem está na lista da recepção. Sem essa lista, as próximas aulas não têm para quem olhar.",
+          "points": [
+            {
+              "icon": "users",
+              "text": "O porteiro precisa de nomes."
+            },
+            {
+              "icon": "shield",
+              "text": "Visita não lê tarefa de ninguém."
+            },
+            {
+              "icon": "building",
+              "text": "Andar e chefe vêm depois, na ficha."
+            },
+            {
+              "icon": "check",
+              "text": "Três crachás de teste bastam para o módulo inteiro."
+            }
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "icon": "warning",
+              "title": "Sem lista",
+              "items": [
+                "Porta aberta",
+                "Qualquer um entra",
+                "Ninguém sabe quem é"
+              ]
+            },
+            "right": {
+              "icon": "users",
+              "title": "Com Auth",
+              "items": [
+                "Só quem tem crachá",
+                "Ana entra como Ana",
+                "Dá para aplicar regra depois"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Como funciona?",
+          "kicker": "Usuários no Auth",
+          "icon": "plus",
+          "lead": "A chefe cadastra as pessoas na entrada: e-mail e senha de teste. Cada uma ganha um crachá. Ainda não preenchemos departamento. Isso é a ficha, daqui a duas aulas.",
+          "points": [
+            {
+              "icon": "plus",
+              "text": "Criar a conta na recepção (Auth)."
+            },
+            {
+              "icon": "mail",
+              "text": "E-mail único por pessoa."
+            },
+            {
+              "icon": "key",
+              "text": "Senha só dela — não vai para o mural."
+            },
+            {
+              "icon": "list",
+              "text": "Três contas: Ana, João e Maria."
+            }
+          ],
+          "visual": {
+            "type": "flow",
+            "items": [
+              "Cadastrar",
+              "E-mail + senha",
+              "Crachá pronto",
+              "Pode entrar"
+            ]
+          }
+        },
+        {
+          "title": "Exemplo",
+          "kicker": "Usuários no Auth",
+          "icon": "users",
+          "lead": "Três crachás na recepção. Ana, João e Maria conseguem entrar. Ainda são só “pessoas da porta”. O andar e o papel (funcionária ou chefe) ainda não existem nessa lista.",
+          "points": [
+            {
+              "icon": "users",
+              "text": "Ana — ana@email.com."
+            },
+            {
+              "icon": "users",
+              "text": "João — joao@email.com."
+            },
+            {
+              "icon": "users",
+              "text": "Maria — maria@email.com."
+            },
+            {
+              "icon": "warning",
+              "text": "A senha de teste não se cola no grupo do time."
+            }
+          ],
+          "visual": {
+            "type": "comic",
+            "panels": [
+              {
+                "icon": "lock",
+                "title": "A recepção",
+                "text": "Lista de quem pode entrar."
+              },
+              {
+                "icon": "users",
+                "title": "Três crachás",
+                "text": "Ana, João e Maria."
+              },
+              {
+                "icon": "table",
+                "title": "A ficha?",
+                "text": "Ainda não. Próximas aulas."
+              }
+            ],
+            "caption": "Auth é crachá. Ficha do funcionário é outro caderno."
+          }
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "theme": "Autenticação e autorização",
+      "piece": "Porta e sala",
+      "slides": [
+        {
+          "title": "O que é?",
+          "kicker": "Autenticação e autorização",
+          "icon": "key",
+          "lead": "São duas perguntas diferentes. Autenticação: “quem é você?” — o porteiro. Autorização: “o que você pode fazer?” — a sala. Entrar no prédio não abre todas as portas.",
+          "points": [
+            {
+              "icon": "lock",
+              "text": "Autenticação: crachá e senha na porta da rua."
+            },
+            {
+              "icon": "key",
+              "text": "Autorização: qual andar, qual gaveta."
+            },
+            {
+              "icon": "flag",
+              "text": "Funcionária vê o próprio andar. Chefe vê o prédio."
+            },
+            {
+              "icon": "warning",
+              "text": "As duas caminham juntas, mas não são a mesma coisa."
+            }
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "icon": "lock",
+              "title": "Autenticação",
+              "items": [
+                "Quem é você?",
+                "Crachá na porta",
+                "Pode entrar"
+              ]
+            },
+            "right": {
+              "icon": "key",
+              "title": "Autorização",
+              "items": [
+                "O que pode fazer?",
+                "Qual sala?",
+                "A porta da sala responde"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Pra que serve?",
+          "kicker": "Autenticação e autorização",
+          "icon": "building",
+          "lead": "Serve para gente de andares diferentes usar o mesmo organizador sem virar uma casa sem paredes. A chefe existe. Não é o crachá padrão.",
+          "points": [
+            {
+              "icon": "users",
+              "text": "Ana trabalha. Não administra o prédio."
+            },
+            {
+              "icon": "shield",
+              "text": "Maria administra. Vê os três andares."
+            },
+            {
+              "icon": "warning",
+              "text": "Se todo mundo entra em tudo, o porteiro quase não adiantou."
+            },
+            {
+              "icon": "check",
+              "text": "Primeiro entra. Depois a sala decide."
+            }
+          ],
+          "visual": {
+            "type": "scene",
+            "icon": "building",
+            "headline": "Mesmo prédio, salas diferentes",
+            "parts": [
+              {
+                "icon": "lock",
+                "title": "Porta da rua",
+                "detail": "crachá"
+              },
+              {
+                "icon": "users",
+                "title": "Funcionária",
+                "detail": "só o próprio andar"
+              },
+              {
+                "icon": "shield",
+                "title": "Chefe",
+                "detail": "o prédio todo"
+              }
+            ],
+            "caption": "Crachá de entrada ≠ chave de todas as salas."
+          }
+        },
+        {
+          "title": "Como funciona?",
+          "kicker": "Autenticação e autorização",
+          "icon": "list",
+          "lead": "A tela de entrar é simples: e-mail, senha, Entrar. Se bater, você está dentro. A autorização ainda precisa da ficha (andar e papel) — isso vem no próximo tema. Por enquanto, grave as duas perguntas.",
+          "points": [
+            {
+              "icon": "mail",
+              "text": "Campo e-mail."
+            },
+            {
+              "icon": "key",
+              "text": "Campo senha."
+            },
+            {
+              "icon": "check",
+              "text": "Botão Entrar: o porteiro confere."
+            },
+            {
+              "icon": "building",
+              "text": "A sala pergunta o andar depois, na ficha."
+            }
+          ],
+          "visual": {
+            "type": "login"
+          }
+        },
+        {
+          "title": "Exemplo",
+          "kicker": "Autenticação e autorização",
+          "icon": "flag",
+          "lead": "Ana mostra o crachá. O porteiro deixa entrar. Ela tenta a sala do Financeiro. A porta não abre — ainda falta a regra do andar, mas a ideia já está: estar dentro ≠ abrir tudo. Maria, com outro tipo de crachá, abre.",
+          "points": [
+            {
+              "icon": "lock",
+              "text": "As duas passaram na porta da rua."
+            },
+            {
+              "icon": "warning",
+              "text": "Ana no Financeiro: a sala diz não."
+            },
+            {
+              "icon": "shield",
+              "text": "Maria no Financeiro: a sala diz sim."
+            },
+            {
+              "icon": "check",
+              "text": "A diferença não é “estar logada”. É o que o crachá libera."
+            }
+          ],
+          "visual": {
+            "type": "comic",
+            "panels": [
+              {
+                "icon": "lock",
+                "title": "As duas entram",
+                "text": "Porteiro liberou."
+              },
+              {
+                "icon": "warning",
+                "title": "Ana no Financeiro",
+                "text": "A porta da sala não abre."
+              },
+              {
+                "icon": "check",
+                "title": "Maria no Financeiro",
+                "text": "A porta abre."
+              }
+            ],
+            "caption": "Estar dentro do prédio não abre todas as salas."
+          }
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "theme": "Perfil junto com o Auth",
+      "piece": "Ficha",
+      "slides": [
+        {
+          "title": "O que é?",
+          "kicker": "Perfil junto com o Auth",
+          "icon": "table",
+          "lead": "O crachá (Auth) sabe o e-mail. A ficha (perfil) sabe o resto: nome, andar, papel. São dois cadernos que se dão as mãos. Um sozinho não conta a história.",
+          "points": [
+            {
+              "icon": "lock",
+              "text": "Auth: “posso entrar?”"
+            },
+            {
+              "icon": "table",
+              "text": "Perfil: “quem sou no organizador?”"
+            },
+            {
+              "icon": "link",
+              "text": "A ficha guarda o número do crachá, para não misturar Anas."
+            },
+            {
+              "icon": "building",
+              "text": "Departamento e papel (chefe ou funcionária) moram na ficha."
+            }
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "icon": "lock",
+              "title": "Crachá (Auth)",
+              "items": [
+                "E-mail",
+                "Senha",
+                "Pode entrar"
+              ]
+            },
+            "right": {
+              "icon": "table",
+              "title": "Ficha (perfil)",
+              "items": [
+                "Nome",
+                "Andar",
+                "Papel",
+                "Número do crachá"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Pra que serve?",
+          "kicker": "Perfil junto com o Auth",
+          "icon": "building",
+          "lead": "Serve porque a recepção não precisa saber se Ana é de Marketing. E o organizador não deveria guardar senha na ficha. Cada caderno cuida do que é dele. Juntos, dão a regra das salas.",
+          "points": [
+            {
+              "icon": "key",
+              "text": "Senha fica na entrada. Não na ficha."
+            },
+            {
+              "icon": "flag",
+              "text": "Chefe ou funcionária fica na ficha. Não no crachá."
+            },
+            {
+              "icon": "building",
+              "text": "Andar fica na ficha. É o que a sala vai ler."
+            },
+            {
+              "icon": "users",
+              "text": "A tela de pessoa mostra a ficha, não a senha."
+            }
+          ],
+          "visual": {
+            "type": "scene",
+            "icon": "link",
+            "headline": "Dois cadernos, uma pessoa",
+            "parts": [
+              {
+                "icon": "lock",
+                "title": "Recepção",
+                "detail": "crachá"
+              },
+              {
+                "icon": "link",
+                "title": "O fio",
+                "detail": "mesmo número"
+              },
+              {
+                "icon": "table",
+                "title": "RH",
+                "detail": "ficha"
+              }
+            ],
+            "caption": "Sem o fio, o porteiro não acha o andar."
+          }
+        },
+        {
+          "title": "Como funciona?",
+          "kicker": "Perfil junto com o Auth",
+          "icon": "link",
+          "lead": "Cada ficha leva o número do crachá. Quando a Ana entra, o organizador pega esse número, acha a ficha e lê: Marketing, funcionária. A tela de pessoa mostra nome, departamento e papel. A senha não aparece.",
+          "points": [
+            {
+              "icon": "plus",
+              "text": "Lista perfil: nome, departamento, papel, número do crachá."
+            },
+            {
+              "icon": "users",
+              "text": "Ana: Marketing, funcionária."
+            },
+            {
+              "icon": "users",
+              "text": "João: Financeiro, funcionário."
+            },
+            {
+              "icon": "shield",
+              "text": "Maria: RH, chefe."
+            }
+          ],
+          "visual": {
+            "type": "flow",
+            "items": [
+              "Entra",
+              "Número do crachá",
+              "Acha a ficha",
+              "Lê o andar"
+            ]
+          }
+        },
+        {
+          "title": "Exemplo",
+          "kicker": "Perfil junto com o Auth",
+          "icon": "users",
+          "lead": "Ana entra com o crachá. O organizador segue o fio e acha a ficha: Ana, Marketing, funcionária. Sem essa ficha, ela entra no prédio e o elevador não sabe em que andar parar.",
+          "points": [
+            {
+              "icon": "lock",
+              "text": "Crachá: ana@email.com."
+            },
+            {
+              "icon": "table",
+              "text": "Ficha: Ana · Marketing · funcionária."
+            },
+            {
+              "icon": "link",
+              "text": "O mesmo número liga os dois."
+            },
+            {
+              "icon": "check",
+              "text": "Na tela de pessoa, o departamento aparece. A senha, não."
+            }
+          ],
+          "visual": {
+            "type": "comic",
+            "panels": [
+              {
+                "icon": "lock",
+                "title": "Crachá",
+                "text": "Ana na recepção."
+              },
+              {
+                "icon": "link",
+                "title": "O fio",
+                "text": "Mesmo número nos dois cadernos."
+              },
+              {
+                "icon": "building",
+                "title": "A ficha",
+                "text": "Marketing, funcionária."
+              }
+            ],
+            "caption": "Perfil é a ficha. Auth é o crachá. O fio é o mesmo número."
+          }
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "theme": "Trigger: espelho do crachá",
+      "piece": "Espelho",
+      "slides": [
+        {
+          "title": "O que é?",
+          "kicker": "Trigger: espelho do crachá",
+          "icon": "eye",
+          "lead": "Trigger, aqui, é um espelho. Quando nasce um crachá na recepção, nasce sozinha uma ficha no fichário. Ninguém precisa lembrar de copiar à mão. O caderno observa e espelha.",
+          "points": [
+            {
+              "icon": "lock",
+              "text": "Lado A: lista de crachás (Auth)."
+            },
+            {
+              "icon": "table",
+              "text": "Lado B: fichas (perfil)."
+            },
+            {
+              "icon": "eye",
+              "text": "O espelho: “nasceu crachá? nasce ficha.”"
+            },
+            {
+              "icon": "warning",
+              "text": "Sem espelho, alguém entra e o organizador não acha a ficha. O elevador fica mudo."
+            }
+          ],
+          "visual": {
+            "type": "scene",
+            "icon": "eye",
+            "headline": "Dois lados do espelho",
+            "parts": [
+              {
+                "icon": "users",
+                "title": "Crachá novo",
+                "detail": "na recepção"
+              },
+              {
+                "icon": "eye",
+                "title": "O espelho",
+                "detail": "copia na hora"
+              },
+              {
+                "icon": "table",
+                "title": "Ficha nova",
+                "detail": "no fichário"
+              }
+            ],
+            "caption": "O espelho não inventa o andar. Ele cria o papel em branco, já ligado ao crachá."
+          }
+        },
+        {
+          "title": "Pra que serve?",
+          "kicker": "Trigger: espelho do crachá",
+          "icon": "check",
+          "lead": "Serve para não esquecer a ficha. Cadastrar só na recepção e esquecer o RH é o furo mais comum: a pessoa entra e o organizador não sabe o andar. O espelho fecha esse buraco.",
+          "points": [
+            {
+              "icon": "warning",
+              "text": "Crachá sem ficha: entra e não vê nada — ou vê tudo errado."
+            },
+            {
+              "icon": "users",
+              "text": "A chefe cadastra uma vez, na entrada."
+            },
+            {
+              "icon": "table",
+              "text": "A ficha já aparece, pronta para preencher andar e papel."
+            },
+            {
+              "icon": "shield",
+              "text": "Menos passo manual, menos furo."
+            }
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "icon": "warning",
+              "title": "Na mão",
+              "items": [
+                "Cadastra o crachá",
+                "Esquece a ficha",
+                "Elevador mudo"
+              ]
+            },
+            "right": {
+              "icon": "eye",
+              "title": "Com espelho",
+              "items": [
+                "Cadastra o crachá",
+                "A ficha nasce",
+                "Só falta o andar"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Como funciona?",
+          "kicker": "Trigger: espelho do crachá",
+          "icon": "play",
+          "lead": "O caderno fica de olho na lista da recepção. Nasceu alguém? Ele cria a ficha com o mesmo número e o e-mail. Andar e papel a chefe preenche depois, na tela de pessoa. Se o crachá sumir, a ficha também pode ir embora — combinado na receita.",
+          "points": [
+            {
+              "icon": "plus",
+              "text": "Nasceu crachá → nasce ficha."
+            },
+            {
+              "icon": "mail",
+              "text": "A ficha já traz o e-mail."
+            },
+            {
+              "icon": "building",
+              "text": "Departamento e papel: a chefe completa."
+            },
+            {
+              "icon": "sheet",
+              "text": "Esse espelho entra por receita (migration), não por clique solto."
+            }
+          ],
+          "visual": {
+            "type": "flow",
+            "items": [
+              "Crachá nasce",
+              "Espelho vê",
+              "Ficha nasce",
+              "Chefe completa o andar"
+            ]
+          }
+        },
+        {
+          "title": "Exemplo",
+          "kicker": "Trigger: espelho do crachá",
+          "icon": "users",
+          "lead": "Maria cadastra Ana na recepção. No mesmo instante, o fichário ganha uma folha: Ana, e-mail dela, número do crachá. Maria abre a tela de pessoa, marca Marketing e funcionária. Sem o espelho, essa folha não existiria.",
+          "points": [
+            {
+              "icon": "lock",
+              "text": "1. Crachá da Ana na recepção."
+            },
+            {
+              "icon": "eye",
+              "text": "2. O espelho copia."
+            },
+            {
+              "icon": "table",
+              "text": "3. Ficha aparece."
+            },
+            {
+              "icon": "building",
+              "text": "4. Maria preenche o andar."
+            }
+          ],
+          "visual": {
+            "type": "comic",
+            "panels": [
+              {
+                "icon": "plus",
+                "title": "Crachá novo",
+                "text": "Maria cadastra a Ana."
+              },
+              {
+                "icon": "eye",
+                "title": "O espelho",
+                "text": "Copia para o fichário."
+              },
+              {
+                "icon": "table",
+                "title": "A ficha",
+                "text": "Ana já tem papel. Falta o andar."
+              }
+            ],
+            "caption": "Trigger é espelho: crachá nasce, ficha nasce. Ninguém copia à mão."
+          }
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "theme": "Níveis de acesso e RLS",
+      "piece": "Tranca",
+      "slides": [
+        {
+          "title": "O que é?",
+          "kicker": "Níveis de acesso e RLS",
+          "icon": "shield",
+          "lead": "Nível de acesso é o tipo de chave: funcionária ou chefe. RLS é um porteiro sentado em cada pasta, não só na porta da rua. Cada linha pergunta: “esta pessoa pode ver isto?”. Se ninguém falou sim, a resposta é não.",
+          "points": [
+            {
+              "icon": "users",
+              "text": "Funcionária: só o próprio andar."
+            },
+            {
+              "icon": "shield",
+              "text": "Chefe: o prédio todo."
+            },
+            {
+              "icon": "folder",
+              "text": "Cada pasta decide sozinha."
+            },
+            {
+              "icon": "building",
+              "text": "O andar vem da ficha, não da tela escondendo botão."
+            }
+          ],
+          "visual": {
+            "type": "rls",
+            "policy": "mesmo andar, ou é a chefe",
+            "allowed": [
+              "Ana lê Marketing"
+            ],
+            "blocked": [
+              "Ana não lê Financeiro"
+            ]
+          }
+        },
+        {
+          "title": "Pra que serve?",
+          "kicker": "Níveis de acesso e RLS",
+          "icon": "filter",
+          "lead": "Serve para o Marketing não folhear o caixa, e o Financeiro não ler a campanha. A tela pode esconder a gaveta com um pano. O porteiro da pasta recusa mesmo quem olha pela janela.",
+          "points": [
+            {
+              "icon": "eye",
+              "text": "A tela esconde. A pasta recusa."
+            },
+            {
+              "icon": "users",
+              "text": "Quem é do mesmo andar vê as mesmas tarefas."
+            },
+            {
+              "icon": "key",
+              "text": "Chave pequena: se a senha da Ana vazar, o Financeiro continua fechado."
+            },
+            {
+              "icon": "warning",
+              "text": "Tranca desligada = porta aberta, mesmo com crachá."
+            }
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "icon": "eye",
+              "title": "Só o pano na gaveta",
+              "items": [
+                "A tela esconde",
+                "A janela ainda abre",
+                "Falso seguro"
+              ]
+            },
+            "right": {
+              "icon": "shield",
+              "title": "Porteiro na pasta",
+              "items": [
+                "Cada linha pergunta",
+                "Janela também recusa",
+                "Mesma regra para todos"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Como funciona?",
+          "kicker": "Níveis de acesso e RLS",
+          "icon": "list",
+          "lead": "A pessoa entra. O organizador acha a ficha pelo número do crachá. Lê o papel e o andar. Chefe? Abre tudo. Funcionária? Só tarefas do mesmo departamento. Pessoas do mesmo andar se vêem. Outro andar, não.",
+          "points": [
+            {
+              "icon": "lock",
+              "text": "Tranca ligada nas listas de perfil e de tarefas."
+            },
+            {
+              "icon": "link",
+              "text": "“Quem pediu?” → ficha pelo crachá."
+            },
+            {
+              "icon": "building",
+              "text": "Mesmo andar → abre."
+            },
+            {
+              "icon": "shield",
+              "text": "Chefe → abre tudo."
+            }
+          ],
+          "visual": {
+            "type": "flow",
+            "items": [
+              "Entra",
+              "Acha a ficha",
+              "Andar ou chefe?",
+              "Abre ou fecha"
+            ]
+          }
+        },
+        {
+          "title": "Exemplo",
+          "kicker": "Níveis de acesso e RLS",
+          "icon": "users",
+          "lead": "Ana pede a lista. Cada pasta olha a ficha: Marketing, funcionária. Só “Criar relatório” passa. João só vê “Fazer reunião”. Maria, chefe, vê as duas e “Estudar IA”. É o mesmo caderno. São três olhares.",
+          "points": [
+            {
+              "icon": "users",
+              "text": "Ana: só Marketing."
+            },
+            {
+              "icon": "users",
+              "text": "João: só Financeiro."
+            },
+            {
+              "icon": "shield",
+              "text": "Maria: o caderno inteiro."
+            },
+            {
+              "icon": "check",
+              "text": "Se Ana vir a reunião do João, a tranca está frouxa."
+            }
+          ],
+          "visual": {
+            "type": "comic",
+            "panels": [
+              {
+                "icon": "folder",
+                "title": "Pasta 1",
+                "text": "“Ana? Marketing. Pode.”"
+              },
+              {
+                "icon": "folder",
+                "title": "Pasta 2",
+                "text": "“Ana? Financeiro. Não.”"
+              },
+              {
+                "icon": "shield",
+                "title": "Pasta 2 de novo",
+                "text": "“Maria? Chefe. Pode.”"
+              }
+            ],
+            "caption": "Nível é o tipo de chave. RLS é o porteiro em cada pasta."
+          }
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "theme": "E-mail e recuperação de senha",
+      "piece": "Chave nova",
+      "slides": [
+        {
+          "title": "O que é?",
+          "kicker": "E-mail e recuperação de senha",
+          "icon": "mail",
+          "lead": "Esquecer a senha é perder a chave de casa. Recuperação é pedir uma chave nova pelo correio — no e-mail que só você abre. Ninguém da empresa precisa ver a chave velha nem a nova.",
+          "points": [
+            {
+              "icon": "mail",
+              "text": "O recado vai para o e-mail da pessoa."
+            },
+            {
+              "icon": "link",
+              "text": "Ela abre o link e escolhe uma senha nova."
+            },
+            {
+              "icon": "shield",
+              "text": "A chefe não precisa “resetar na mão”."
+            },
+            {
+              "icon": "warning",
+              "text": "Mandar senha no grupo do time é entregar a chave na rua."
+            }
+          ],
+          "visual": {
+            "type": "flow",
+            "items": [
+              "Perdi a chave",
+              "Recado no e-mail",
+              "Abre o link",
+              "Chave nova"
+            ]
+          }
+        },
+        {
+          "title": "Pra que serve?",
+          "kicker": "E-mail e recuperação de senha",
+          "icon": "key",
+          "lead": "Serve para a pessoa voltar sozinha, num sábado, sem ligar para a Maria. E para ninguém da equipe ficar sabendo a senha de ninguém. O próprio serviço da recepção manda o recado.",
+          "points": [
+            {
+              "icon": "users",
+              "text": "João esqueceu. João resolve."
+            },
+            {
+              "icon": "shield",
+              "text": "A senha nova não passa pelo grupo."
+            },
+            {
+              "icon": "mail",
+              "text": "O e-mail prova: “essa caixa ainda é minha”."
+            },
+            {
+              "icon": "check",
+              "text": "Menos gente com poder de abrir a casa dos outros."
+            }
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "icon": "warning",
+              "title": "Jeito frágil",
+              "items": [
+                "Pede senha no zap",
+                "A chefe troca",
+                "Meia empresa fica sabendo"
+              ]
+            },
+            "right": {
+              "icon": "mail",
+              "title": "Jeito certo",
+              "items": [
+                "Recado no e-mail",
+                "Só ela abre",
+                "Chave nova, só dela"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Como funciona?",
+          "kicker": "E-mail e recuperação de senha",
+          "icon": "link",
+          "lead": "Ela clica em “esqueci a senha”, digita o e-mail e espera a carta. Abre o link, escolhe a senha nova. A antiga deixa de abrir a porta. A ficha e o andar continuam iguais — mudou só a chave.",
+          "points": [
+            {
+              "icon": "mail",
+              "text": "O recado sai da própria recepção (Auth)."
+            },
+            {
+              "icon": "link",
+              "text": "O link só funciona no endereço combinado."
+            },
+            {
+              "icon": "key",
+              "text": "Senha nova entra. Senha velha sai."
+            },
+            {
+              "icon": "table",
+              "text": "A ficha não se mexeu. Só o crachá."
+            }
+          ],
+          "visual": {
+            "type": "stack",
+            "items": [
+              {
+                "icon": "mail",
+                "title": "Pedido",
+                "detail": "esqueci a senha"
+              },
+              {
+                "icon": "link",
+                "title": "Carta",
+                "detail": "chega no e-mail"
+              },
+              {
+                "icon": "key",
+                "title": "Chave nova",
+                "detail": "ela escolhe"
+              },
+              {
+                "icon": "check",
+                "title": "Porta abre",
+                "detail": "de novo"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Exemplo",
+          "kicker": "E-mail e recuperação de senha",
+          "icon": "users",
+          "lead": "Sexta, 19h. João esqueceu a senha. Não liga para a Maria. Clica em “esqueci”, abre o e-mail, troca. Segunda ele entra. A ficha dele continua Financeiro. Ana nem ficou sabendo.",
+          "points": [
+            {
+              "icon": "mail",
+              "text": "O recado chega na caixa do João."
+            },
+            {
+              "icon": "lock",
+              "text": "A senha velha não abre mais."
+            },
+            {
+              "icon": "check",
+              "text": "A nova abre. O andar continua o mesmo."
+            },
+            {
+              "icon": "shield",
+              "text": "A chave não passou por nenhuma conversa do time."
+            }
+          ],
+          "visual": {
+            "type": "comic",
+            "panels": [
+              {
+                "icon": "warning",
+                "title": "Perdeu a chave",
+                "text": "João não entra."
+              },
+              {
+                "icon": "mail",
+                "title": "Carta no e-mail",
+                "text": "“Aqui está o link.”"
+              },
+              {
+                "icon": "key",
+                "title": "Chave nova",
+                "text": "Segunda ele entra sozinho."
+              }
+            ],
+            "caption": "Recuperar senha é pedir chave nova pelo correio. Não é gritar a senha no corredor."
+          }
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "theme": "Variáveis de ambiente (.env)",
+      "piece": "Cofre",
+      "slides": [
+        {
+          "title": "O que é?",
+          "kicker": "Variáveis de ambiente (.env)",
+          "icon": "folder",
+          "lead": "Env é o cofre da casa: um papel escondido com o endereço do caderno e as chaves. Não é a senha da Ana. É o que o organizador usa para achar o prédio e abrir a porta certa.",
+          "points": [
+            {
+              "icon": "users",
+              "text": "Senha da Ana: chave dela. Fica na cabeça dela."
+            },
+            {
+              "icon": "key",
+              "text": "Chave comum do app: fala com o caderno, ainda com tranca."
+            },
+            {
+              "icon": "shield",
+              "text": "Chave-mestra: abre tudo. Só nos bastidores, nunca na tela."
+            },
+            {
+              "icon": "folder",
+              "text": "O papel .env é a gaveta trancada onde essas chaves do prédio moram."
+            }
+          ],
+          "visual": {
+            "type": "scene",
+            "icon": "folder",
+            "headline": "Três coisas, três lugares",
+            "parts": [
+              {
+                "icon": "users",
+                "title": "Senha da pessoa",
+                "detail": "só ela conhece"
+              },
+              {
+                "icon": "key",
+                "title": "Chave comum",
+                "detail": "o app, com tranca"
+              },
+              {
+                "icon": "shield",
+                "title": "Chave-mestra",
+                "detail": "só o cofre dos bastidores"
+              }
+            ],
+            "caption": "Env guarda as chaves do prédio. Não a senha de ninguém."
+          }
+        },
+        {
+          "title": "Pra que serve?",
+          "kicker": "Variáveis de ambiente (.env)",
+          "icon": "shield",
+          "lead": "Serve para o organizador funcionar sem pregar as chaves no mural. Se o código vazar, a casa continua de pé — desde que o cofre não tenha ido junto. A chave-mestra na tela é um desastre.",
+          "points": [
+            {
+              "icon": "lock",
+              "text": "Senha da Ana vazou: ela troca. A casa continua."
+            },
+            {
+              "icon": "warning",
+              "text": "Chave-mestra no mural: alguém manda no prédio inteiro."
+            },
+            {
+              "icon": "folder",
+              "text": "Print, grupo do time e caderno público não são cofre."
+            },
+            {
+              "icon": "zap",
+              "text": "O zelador (próximas aulas) lê a mestra no corredor, não na mesa da Ana."
+            }
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "icon": "warning",
+              "title": "No mural",
+              "items": [
+                "Chave colada no código",
+                "Mestra na tela",
+                "Senha no grupo"
+              ]
+            },
+            "right": {
+              "icon": "check",
+              "title": "No cofre",
+              "items": [
+                "Papel .env escondido",
+                "App só com chave comum",
+                "Mestra nos bastidores"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Como funciona?",
+          "kicker": "Variáveis de ambiente (.env)",
+          "icon": "list",
+          "lead": "Na sua mesa, o papel se chama .env. Lá entram o endereço do caderno e a chave comum. A chave-mestra não vai nesse papel se ele viaja com a tela. Em produção, o cofre é o do provedor. O papel escondido não entra no caderno da obra.",
+          "points": [
+            {
+              "icon": "sheet",
+              "text": "Endereço do projeto + chave comum no .env."
+            },
+            {
+              "icon": "eye",
+              "text": "A tela pode usar a chave comum. A tranca (RLS) ainda vale."
+            },
+            {
+              "icon": "server",
+              "text": "A mestra só no corredor: Cron e Edge, daqui a pouco."
+            },
+            {
+              "icon": "warning",
+              "text": "Vazou? Troca a fechadura no painel. Não espera segunda-feira."
+            }
+          ],
+          "visual": {
+            "type": "flow",
+            "items": [
+              "Abrir o cofre",
+              "Endereço + chave comum",
+              "Mestra nos bastidores",
+              "Nunca no mural"
+            ]
+          }
+        },
+        {
+          "title": "Exemplo",
+          "kicker": "Variáveis de ambiente (.env)",
+          "icon": "key",
+          "lead": "Ana abre o organizador. O app lê o papel escondido, acha o prédio e usa a chave comum. Ela entra com a senha dela. O zelador, quando precisar, pega a mestra no cofre do corredor. Ninguém cola chave no grupo do time.",
+          "points": [
+            {
+              "icon": "folder",
+              "text": "Na pasta do projeto: um arquivo .env, fora do mural."
+            },
+            {
+              "icon": "key",
+              "text": "Lá dentro: endereço e chave comum."
+            },
+            {
+              "icon": "search",
+              "text": "Se a mestra aparecer na tela, está errado."
+            },
+            {
+              "icon": "check",
+              "text": "Ana nunca vê esse papel. Só a senha dela."
+            }
+          ],
+          "visual": {
+            "type": "comic",
+            "panels": [
+              {
+                "icon": "folder",
+                "title": "O cofre",
+                "text": "Papel .env, gaveta trancada."
+              },
+              {
+                "icon": "key",
+                "title": "A tela",
+                "text": "Só a chave comum, com tranca."
+              },
+              {
+                "icon": "warning",
+                "title": "O mural",
+                "text": "Chave-mestra não entra."
+              }
+            ],
+            "caption": "Env é o cofre. Mural não é lugar de chave."
+          }
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "theme": "Cron",
+      "piece": "Despertador",
+      "slides": [
+        {
+          "title": "O que é?",
+          "kicker": "Cron",
+          "icon": "clock",
+          "lead": "Cron é o despertador do caderno. Todo dia, na mesma hora, alguém invisível faz um serviço. Ninguém clica. É o faxineiro que passa às 8h.",
+          "points": [
+            {
+              "icon": "clock",
+              "text": "Hora marcada: 08:00, por exemplo."
+            },
+            {
+              "icon": "list",
+              "text": "Serviço: achar o que passou do prazo."
+            },
+            {
+              "icon": "flag",
+              "text": "Efeito: marcar “atrasada”."
+            },
+            {
+              "icon": "shield",
+              "text": "A tranca dos andares continua: cada um só vê as próprias atrasadas."
+            }
+          ],
+          "visual": {
+            "type": "cron",
+            "time": "08:00",
+            "title": "O faxineiro da manhã",
+            "steps": [
+              "Olha o que venceu",
+              "Marca atrasada",
+              "A lista já acorda pronta"
+            ]
+          }
+        },
+        {
+          "title": "Pra que serve?",
+          "kicker": "Cron",
+          "icon": "list",
+          "lead": "Serve para o time abrir o organizador e já ver o que estourou o prazo. Sem planilha à parte. Sem alguém lembrar de peneirar “pendente de ontem”.",
+          "points": [
+            {
+              "icon": "calendar",
+              "text": "Prazo existe para ser cobrado."
+            },
+            {
+              "icon": "users",
+              "text": "Ana não precisa varrer a lista às 7h59."
+            },
+            {
+              "icon": "building",
+              "text": "Cada andar ainda só vê o próprio corredor."
+            },
+            {
+              "icon": "check",
+              "text": "O relógio trabalha. O time decide o que fazer."
+            }
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "icon": "users",
+              "title": "Na mão",
+              "items": [
+                "Alguém filtra",
+                "Alguém esquece",
+                "Prazo vira enfeite"
+              ]
+            },
+            "right": {
+              "icon": "clock",
+              "title": "No despertador",
+              "items": [
+                "08:00 todo dia",
+                "A lista já acorda certa",
+                "Ninguém precisa lembrar"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Como funciona?",
+          "kicker": "Cron",
+          "icon": "play",
+          "lead": "Às 8h ele percorre as tarefas ainda pendentes com data de ontem (ou antes) e escreve atrasada. Não usa o crachá da Ana. É o serviço da casa. Você experimenta uma vez na mão antes de deixar no relógio.",
+          "points": [
+            {
+              "icon": "filter",
+              "text": "Pendente e a data já passou."
+            },
+            {
+              "icon": "flag",
+              "text": "Vira atrasada."
+            },
+            {
+              "icon": "clock",
+              "text": "Agenda 08:00."
+            },
+            {
+              "icon": "search",
+              "text": "Olha se rodou — ou dispara uma vez agora, de teste."
+            }
+          ],
+          "visual": {
+            "type": "flow",
+            "items": [
+              "08:00",
+              "Olha as datas",
+              "Marca atrasada",
+              "Lista pronta"
+            ]
+          }
+        },
+        {
+          "title": "Exemplo",
+          "kicker": "Cron",
+          "icon": "calendar",
+          "lead": "A reunião do João era para ontem e continuava “pendente”. Às 8h o faxineiro escreve atrasada. João abre o Financeiro e já vê. O relatório da Ana, com data de hoje, segue pendente. Ana não vê a reunião do João.",
+          "points": [
+            {
+              "icon": "flag",
+              "text": "Reunião de ontem → atrasada."
+            },
+            {
+              "icon": "check",
+              "text": "Relatório de hoje → pendente."
+            },
+            {
+              "icon": "clock",
+              "text": "O relógio fez o trabalho."
+            },
+            {
+              "icon": "shield",
+              "text": "A tranca dos andares continua valendo."
+            }
+          ],
+          "visual": {
+            "type": "comic",
+            "panels": [
+              {
+                "icon": "calendar",
+                "title": "Ontem",
+                "text": "Reunião do João ainda pendente."
+              },
+              {
+                "icon": "clock",
+                "title": "08:00",
+                "text": "O faxineiro passa."
+              },
+              {
+                "icon": "flag",
+                "title": "Hoje de manhã",
+                "text": "Já aparece atrasada."
+              }
+            ],
+            "caption": "Cron é despertador. O caderno acorda já arrumado."
+          }
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "theme": "Edge Function",
+      "piece": "Zelador",
+      "slides": [
+        {
+          "title": "O que é?",
+          "kicker": "Edge Function",
+          "icon": "zap",
+          "lead": "Pense num zelador no corredor, não na sua sala. Quando acontece algo importante, ele corre e avisa. Trabalha nos bastidores. A chave-mestra, se precisar, fica com ele — não na mesa da Ana.",
+          "points": [
+            {
+              "icon": "server",
+              "text": "Não é a tela. É o corredor."
+            },
+            {
+              "icon": "lock",
+              "text": "Você chama o zelador com o crachá na mão."
+            },
+            {
+              "icon": "shield",
+              "text": "Ele confere: “é do seu andar? é urgente?”."
+            },
+            {
+              "icon": "warning",
+              "text": "Entregar a chave-mestra para a tela “ficar fácil” não é zelador. É furto."
+            }
+          ],
+          "visual": {
+            "type": "scene",
+            "icon": "zap",
+            "headline": "O zelador do corredor",
+            "parts": [
+              {
+                "icon": "flag",
+                "title": "Aconteceu",
+                "detail": "tarefa urgente"
+              },
+              {
+                "icon": "zap",
+                "title": "Zelador",
+                "detail": "confere o crachá"
+              },
+              {
+                "icon": "mail",
+                "title": "Avisa",
+                "detail": "a chefe"
+              }
+            ],
+            "caption": "O trabalho extra mora no corredor, não na tela."
+          }
+        },
+        {
+          "title": "Pra que serve?",
+          "kicker": "Edge Function",
+          "icon": "mail",
+          "lead": "Serve para o organizador reagir sozinho — um aviso, um recado — sem deixar a chave-mestra na recepção. A tela pede. O zelador decide se vai. A tranca do andar continua valendo.",
+          "points": [
+            {
+              "icon": "zap",
+              "text": "Algo nasceu: tarefa urgente."
+            },
+            {
+              "icon": "shield",
+              "text": "O segredo fica com o zelador."
+            },
+            {
+              "icon": "building",
+              "text": "Ele recusa quem não é do andar e não é chefe."
+            },
+            {
+              "icon": "clock",
+              "text": "O despertador das 8h também pode chamar esse zelador."
+            }
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "icon": "warning",
+              "title": "Na sua sala",
+              "items": [
+                "Chave-mestra na mesa",
+                "Qualquer um dispara",
+                "Fácil de trapacear"
+              ]
+            },
+            "right": {
+              "icon": "zap",
+              "title": "No corredor",
+              "items": [
+                "Crachá conferido",
+                "Segredo escondido",
+                "Recusa no bastidor"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Como funciona?",
+          "kicker": "Edge Function",
+          "icon": "list",
+          "lead": "Ana cria uma tarefa urgente. O organizador chama o zelador. Ele olha o crachá, acha a ficha, confere o andar e, se for urgente, toca a sirene para a chefe.",
+          "points": [
+            {
+              "icon": "lock",
+              "text": "Confere quem chamou."
+            },
+            {
+              "icon": "table",
+              "text": "Lê a ficha e o andar."
+            },
+            {
+              "icon": "flag",
+              "text": "Se for urgente, avisa."
+            },
+            {
+              "icon": "warning",
+              "text": "Se não for do andar e não for chefe, ele diz não."
+            }
+          ],
+          "visual": {
+            "type": "flow",
+            "items": [
+              "Urgente",
+              "Chama o zelador",
+              "Confere o andar",
+              "Avisa a chefe"
+            ]
+          }
+        },
+        {
+          "title": "Exemplo",
+          "kicker": "Edge Function",
+          "icon": "flag",
+          "lead": "Ana marca o relatório como urgente. O zelador toca a sirene. Maria recebe o recado. João, de outro andar, não é chamado — e se tentar fingir a sirene, o zelador recusa.",
+          "points": [
+            {
+              "icon": "flag",
+              "text": "Relatório urgente no Marketing."
+            },
+            {
+              "icon": "mail",
+              "text": "Maria é avisada."
+            },
+            {
+              "icon": "shield",
+              "text": "João não dispara a sirene dos outros."
+            },
+            {
+              "icon": "check",
+              "text": "A chave-mestra nem apareceu na tela da Ana."
+            }
+          ],
+          "visual": {
+            "type": "comic",
+            "panels": [
+              {
+                "icon": "flag",
+                "title": "Urgente",
+                "text": "Ana marca o relatório."
+              },
+              {
+                "icon": "zap",
+                "title": "Zelador",
+                "text": "Confere: Marketing, urgente."
+              },
+              {
+                "icon": "mail",
+                "title": "Sirene",
+                "text": "Maria recebe o recado."
+              }
+            ],
+            "caption": "Edge Function é o zelador no corredor. Ele avisa. A chave-mestra fica com ele."
+          }
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "theme": "Índices",
+      "piece": "Sumário",
+      "slides": [
+        {
+          "title": "O que é?",
+          "kicker": "Índices",
+          "icon": "book",
+          "lead": "Índice é o sumário do livro. Sem sumário, você folheia página por página atrás de “Marketing”. Com sumário, abre no capítulo certo.",
+          "points": [
+            {
+              "icon": "book",
+              "text": "O caderno é o livro."
+            },
+            {
+              "icon": "list",
+              "text": "O índice é o sumário."
+            },
+            {
+              "icon": "search",
+              "text": "O que você procura é o capítulo: andar, atrasada, quem entrou."
+            },
+            {
+              "icon": "warning",
+              "text": "Sumário demais deixa guardar página mais lento. Comece pelo que você já busca todo dia."
+            }
+          ],
+          "visual": {
+            "type": "scene",
+            "icon": "book",
+            "headline": "Livro e sumário",
+            "parts": [
+              {
+                "icon": "book",
+                "title": "O livro",
+                "detail": "todas as tarefas"
+              },
+              {
+                "icon": "list",
+                "title": "O sumário",
+                "detail": "página do capítulo"
+              },
+              {
+                "icon": "search",
+                "title": "O capítulo",
+                "detail": "andar, atrasadas, crachá"
+              }
+            ],
+            "caption": "Ninguém folheia 400 páginas se tem sumário."
+          }
+        },
+        {
+          "title": "Pra que serve?",
+          "kicker": "Índices",
+          "icon": "clock",
+          "lead": "Serve para o porteiro da pasta, o faxineiro das 8h e a lista da Ana não folhearem o organizador inteiro. Vinte páginas disfarçam. Vinte mil cobram o sumário.",
+          "points": [
+            {
+              "icon": "users",
+              "text": "Achar a ficha de quem acabou de entrar: capítulo “número do crachá”."
+            },
+            {
+              "icon": "building",
+              "text": "Listar o andar: capítulo “Marketing”."
+            },
+            {
+              "icon": "clock",
+              "text": "O faxineiro: capítulo “pendente + data velha”."
+            },
+            {
+              "icon": "check",
+              "text": "O que você já peneira todo dia pede sumário."
+            }
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "icon": "search",
+              "title": "Sem sumário",
+              "items": [
+                "Folheia tudo",
+                "Ok com 20 páginas",
+                "Dói com 20 mil"
+              ]
+            },
+            "right": {
+              "icon": "book",
+              "title": "Com sumário",
+              "items": [
+                "Abre o capítulo",
+                "Faxineiro mais rápido",
+                "Entrada acha a ficha"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Como funciona?",
+          "kicker": "Índices",
+          "icon": "list",
+          "lead": "Você cria o sumário nas informações que já usa para peneirar. Pede de novo. Se abriu no capítulo, o sumário trabalhou. A receita da reforma também guarda esse sumário.",
+          "points": [
+            {
+              "icon": "link",
+              "text": "Sumário do número do crachá na ficha."
+            },
+            {
+              "icon": "building",
+              "text": "Sumário de departamento, se a lista filtra por andar."
+            },
+            {
+              "icon": "calendar",
+              "text": "Sumário de status + data para o faxineiro."
+            },
+            {
+              "icon": "sheet",
+              "text": "Deixe na receita, não só na memória."
+            }
+          ],
+          "visual": {
+            "type": "flow",
+            "items": [
+              "O que você já busca",
+              "Cria o sumário",
+              "Procura de novo",
+              "Guarda na receita"
+            ]
+          }
+        },
+        {
+          "title": "Exemplo",
+          "kicker": "Índices",
+          "icon": "clock",
+          "lead": "O faxineiro das 8h procura “pendente de ontem”. Sem sumário, folheia o caderno. Com sumário em status e data, abre o capítulo das atrasadas. Quando a Ana entra, o sumário do crachá acha a ficha dela na hora.",
+          "points": [
+            {
+              "icon": "clock",
+              "text": "As 8h usam status e data."
+            },
+            {
+              "icon": "lock",
+              "text": "A entrada usa o número do crachá."
+            },
+            {
+              "icon": "eye",
+              "text": "Depois do sumário, o folhear muda."
+            },
+            {
+              "icon": "sheet",
+              "text": "Os sumários entram no caderno da obra (migration)."
+            }
+          ],
+          "visual": {
+            "type": "comic",
+            "panels": [
+              {
+                "icon": "book",
+                "title": "Sem sumário",
+                "text": "Folheia página por página."
+              },
+              {
+                "icon": "list",
+                "title": "O sumário",
+                "text": "“Atrasadas: página 12.”"
+              },
+              {
+                "icon": "clock",
+                "title": "Às 8h",
+                "text": "O faxineiro abre no capítulo certo."
+              }
+            ],
+            "caption": "Índice é sumário de livro. Não é mágica. É o capítulo certo."
+          }
+        }
+      ]
+    }
+  ]
+}

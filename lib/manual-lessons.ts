@@ -1,3 +1,5 @@
+import type { CourseVisual } from "./course-visuals"
+
 export type ManualVisual =
   | "welcome"
   | "definition"
@@ -31,8 +33,10 @@ export interface ManualSlide {
   title: string
   subtitle: string
   points: string[]
-  visual: ManualVisual
+  visual: ManualVisual | CourseVisual
   snippet?: string
+  kicker?: string
+  practice?: string
 }
 
 export interface ManualExercise {
@@ -48,6 +52,7 @@ export interface ManualExercise {
 
 export interface ManualLesson {
   id: string
+  moduleId?: string
   number: number
   title: string
   summary: string

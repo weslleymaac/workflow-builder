@@ -9,7 +9,6 @@ import {
   ChevronRight,
   Divide,
   Equal,
-  ExternalLink,
   GitBranch,
   Hash,
   Lightbulb,
@@ -31,7 +30,6 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Dialog, DialogOverlay, DialogPortal, DialogTitle } from "@/components/ui/dialog"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import {
-  MANUAL_LESSONS,
   flattenLessonSteps,
   getLessonStepCount,
   type ManualExercise,
@@ -40,6 +38,15 @@ import {
   type ManualStep,
   type ManualVisual,
 } from "@/lib/manual-lessons"
+import { CourseVisualView } from "@/components/course-visuals"
+import type { CourseVisual } from "@/lib/course-visuals"
+import {
+  DEFAULT_MODULE_ID,
+  MANUAL_MODULES,
+  getManualModule,
+  getModuleForLesson,
+  type ManualModule,
+} from "@/lib/manual-course"
 import { celebrateCorrect } from "@/lib/celebrate"
 import { cn } from "@/lib/utils"
 import { useSay, useUserName } from "./user-name"
@@ -66,8 +73,11 @@ function DiagramCard({
   )
 }
 
-function SlideVisual({ visual, active }: { visual: ManualVisual; active: boolean }) {
+function SlideVisual({ visual, active }: { visual: ManualVisual | CourseVisual; active: boolean }) {
   const name = useUserName()
+  if (typeof visual !== "string") {
+    return <CourseVisualView visual={visual} active={active} />
+  }
   const base = cn("manual-visual w-full max-w-md px-6", active && "manual-visual-active")
 
   if (visual === "welcome") {
@@ -488,19 +498,29 @@ function ExerciseChoices({
 }
 
 function CourseSidebar({
+  activeModuleId,
   activeLesson,
   activeStepId,
+  onSelectModule,
   onSelectLesson,
   onSelectStep,
 }: {
+  activeModuleId: string
   activeLesson: ManualLesson | null
   activeStepId?: string
+  onSelectModule: (module: ManualModule) => void
   onSelectLesson: (lesson: ManualLesson) => void
   onSelectStep: (lesson: ManualLesson, stepIndex: number) => void
 }) {
+  const activeModule = getManualModule(activeModuleId)
+  const [openModuleId, setOpenModuleId] = useState(activeModule.id)
   const [openId, setOpenId] = useState(activeLesson?.id ?? "")
   const currentNumber = activeLesson?.number ?? 0
-  const progress = (currentNumber / MANUAL_LESSONS.length) * 100
+  const progress = (currentNumber / activeModule.lessons.length) * 100
+
+  useEffect(() => {
+    setOpenModuleId(activeModuleId)
+  }, [activeModuleId])
 
   useEffect(() => {
     if (activeLesson?.id) setOpenId(activeLesson.id)
@@ -516,11 +536,11 @@ function CourseSidebar({
           <p className="text-sm font-medium text-foreground">Logic Flow</p>
         </div>
         <h2 className="mt-5 text-[15px] font-medium leading-snug text-foreground">
-          Manual de lógica
+          {activeModule.shortTitle}
         </h2>
         <div className="mt-4 flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
           <span>
-            {currentNumber} de {MANUAL_LESSONS.length} aulas
+            {currentNumber} de {activeModule.lessons.length} aulas
           </span>
           <span>{Math.round(progress)}%</span>
         </div>
@@ -530,99 +550,103 @@ function CourseSidebar({
       </div>
 
       <ScrollArea className="flex-1">
-        <Accordion
-          type="single"
-          collapsible
-          value={openId}
-          onValueChange={(lessonId) => {
-            setOpenId(lessonId)
-            if (!lessonId) return
-            const lesson = MANUAL_LESSONS.find((item) => item.id === lessonId)
-            if (lesson && lesson.id !== activeLesson?.id) onSelectLesson(lesson)
-          }}
-          className="px-3 py-5"
-        >
-          {MANUAL_LESSONS.map((lesson) => {
-            const steps = flattenLessonSteps(lesson)
-            const isActive = activeLesson?.id === lesson.id
-            const count = getLessonStepCount(lesson)
-            const Icon = LESSON_ICONS[lesson.id] ?? Workflow
-            const currentStep = isActive
-              ? Math.max(1, steps.findIndex((item) => item.data.id === activeStepId) + 1)
-              : 0
+        <div className="space-y-4 px-3 py-5">
+          {MANUAL_MODULES.map((module) => {
+            const expanded = openModuleId === module.id
+            const isActiveModule = activeModuleId === module.id
             return (
-              <AccordionItem key={lesson.id} value={lesson.id} className="border-0">
-                <AccordionTrigger className="gap-2 py-2 hover:no-underline [&>svg]:h-4 [&>svg]:w-4 [&>svg]:text-muted-foreground [&>svg]:duration-500 [&>svg]:ease-[cubic-bezier(0.32,0.72,0,1)]">
-                  <span className="flex min-w-0 flex-1 items-start gap-2 text-left">
-                    <Icon className="mt-0.5 h-4 w-4 shrink-0 text-foreground" strokeWidth={2.4} />
-                    <span className="min-w-0 flex-1 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">
-                      {lesson.title}
-                    </span>
+              <div key={module.id}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpenModuleId(module.id)
+                    onSelectModule(module)
+                  }}
+                  className={cn(
+                    "flex w-full items-start gap-2 rounded-lg px-2 py-2 text-left",
+                    isActiveModule ? "bg-muted" : "hover:bg-muted/70",
+                  )}
+                  aria-expanded={expanded}
+                >
+                  <span className="mt-0.5 shrink-0 font-display text-xs text-[#d4b483]">
+                    M{module.number}
                   </span>
-                  <span className="shrink-0 rounded-full border border-border px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground">
-                    {isActive ? `${currentStep}/${count}` : `0/${count}`}
+                  <span className="min-w-0 flex-1 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">
+                    {module.title}
                   </span>
-                </AccordionTrigger>
-                <AccordionContent className="pb-3 pt-1">
-                  <ul className="space-y-1">
-                    {steps.map((item, i) => {
-                      const selected = item.data.id === activeStepId
+                </button>
+                {expanded && (
+                  <Accordion
+                    type="single"
+                    collapsible
+                    value={isActiveModule ? openId : ""}
+                    onValueChange={(lessonId) => {
+                      if (!isActiveModule) return
+                      setOpenId(lessonId)
+                      if (!lessonId) return
+                      const lesson = module.lessons.find((item) => item.id === lessonId)
+                      if (lesson && lesson.id !== activeLesson?.id) onSelectLesson(lesson)
+                    }}
+                    className="pt-1"
+                  >
+                    {module.lessons.map((lesson) => {
+                      const steps = flattenLessonSteps(lesson)
+                      const isActive = activeLesson?.id === lesson.id
+                      const count = getLessonStepCount(lesson)
+                      const Icon = LESSON_ICONS[lesson.id] ?? Workflow
+                      const currentStep = isActive
+                        ? Math.max(1, steps.findIndex((item) => item.data.id === activeStepId) + 1)
+                        : 0
                       return (
-                        <li
-                          key={item.data.id}
-                          className="manual-accordion-item"
-                          style={{ animationDelay: `${i * 45}ms` }}
-                        >
-                          <button
-                            type="button"
-                            onClick={() => onSelectStep(lesson, i)}
-                            className={cn(
-                              "flex w-full items-start gap-2 rounded-full px-3 py-2.5 text-left text-sm leading-snug transition-[background-color,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                              selected
-                                ? "bg-primary text-primary-foreground"
-                                : "text-muted-foreground hover:bg-muted hover:text-foreground",
-                            )}
-                          >
-                            <span className="min-w-0 flex-1 truncate">{stepTitle(item)}</span>
-                          </button>
-                        </li>
+                        <AccordionItem key={lesson.id} value={lesson.id} className="border-0">
+                          <AccordionTrigger className="gap-2 py-2 hover:no-underline [&>svg]:h-4 [&>svg]:w-4 [&>svg]:text-muted-foreground [&>svg]:duration-500 [&>svg]:ease-[cubic-bezier(0.32,0.72,0,1)]">
+                            <span className="flex min-w-0 flex-1 items-start gap-2 text-left">
+                              <Icon className="mt-0.5 h-4 w-4 shrink-0 text-foreground" strokeWidth={2.4} />
+                              <span className="min-w-0 flex-1 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">
+                                {lesson.title}
+                              </span>
+                            </span>
+                            <span className="shrink-0 rounded-full border border-border px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground">
+                              {isActive ? `${currentStep}/${count}` : `0/${count}`}
+                            </span>
+                          </AccordionTrigger>
+                          <AccordionContent className="pb-3 pt-1">
+                            <ul className="space-y-1">
+                              {steps.map((item, i) => {
+                                const selected = item.data.id === activeStepId
+                                return (
+                                  <li
+                                    key={item.data.id}
+                                    className="manual-accordion-item"
+                                    style={{ animationDelay: `${i * 45}ms` }}
+                                  >
+                                    <button
+                                      type="button"
+                                      onClick={() => onSelectStep(lesson, i)}
+                                      className={cn(
+                                        "flex w-full items-center rounded-md px-2 py-1.5 text-left text-[12px]",
+                                        selected
+                                          ? "bg-primary text-primary-foreground"
+                                          : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                                      )}
+                                    >
+                                      <span className="min-w-0 flex-1 truncate">{stepTitle(item)}</span>
+                                    </button>
+                                  </li>
+                                )
+                              })}
+                            </ul>
+                          </AccordionContent>
+                        </AccordionItem>
                       )
                     })}
-                  </ul>
-                </AccordionContent>
-              </AccordionItem>
+                  </Accordion>
+                )}
+              </div>
             )
           })}
-        </Accordion>
+        </div>
       </ScrollArea>
-      <div className="shrink-0 border-t border-border px-3 py-3">
-        <a
-          href="/curso-banco-de-dados/modulo-2.html"
-          target="_blank"
-          rel="noreferrer"
-          className="flex items-start gap-2 rounded-lg px-2 py-2 text-left hover:bg-muted"
-          aria-label="Abrir Módulo 2 · Banco de dados em uma nova aba"
-        >
-          <Table2 className="mt-0.5 h-4 w-4 shrink-0 text-foreground" strokeWidth={2.4} />
-          <span className="min-w-0 flex-1 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">
-            Módulo 2 · Banco de dados
-          </span>
-          <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-        </a>
-        <a
-          href="/curso-banco-de-dados/modulo-3.html"
-          target="_blank"
-          rel="noreferrer"
-          className="flex items-start gap-2 rounded-lg px-2 py-2 text-left hover:bg-muted"
-          aria-label="Abrir Módulo 3 · Segurança e evolução em uma nova aba"
-        >
-          <Lock className="mt-0.5 h-4 w-4 shrink-0 text-foreground" strokeWidth={2.4} />
-          <span className="min-w-0 flex-1 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">
-            Módulo 3 · Segurança e evolução
-          </span>
-          <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-        </a>
-      </div>
     </div>
   )
 }
@@ -635,6 +659,7 @@ interface AlgorithmManualProps {
 export default function AlgorithmManual({ open, onOpenChange }: AlgorithmManualProps) {
   const t = useSay()
   const [view, setView] = useState<"catalog" | "lesson">("catalog")
+  const [activeModuleId, setActiveModuleId] = useState(DEFAULT_MODULE_ID)
   const [activeLesson, setActiveLesson] = useState<ManualLesson | null>(null)
   const [steps, setSteps] = useState<ManualStep[]>([])
   const [index, setIndex] = useState(0)
@@ -642,6 +667,7 @@ export default function AlgorithmManual({ open, onOpenChange }: AlgorithmManualP
   const [animating, setAnimating] = useState(false)
   const [selectedOption, setSelectedOption] = useState<number | null>(null)
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const activeModule = getManualModule(activeModuleId)
   const animTimer = useRef<number | null>(null)
   const confettiRef = useRef<HTMLCanvasElement>(null)
 
@@ -662,6 +688,7 @@ export default function AlgorithmManual({ open, onOpenChange }: AlgorithmManualP
       clearAnimTimer()
       setAnimating(false)
       setActiveLesson(lesson)
+      setActiveModuleId(lesson.moduleId ?? DEFAULT_MODULE_ID)
       const nextSteps = flattenLessonSteps(lesson)
       setSteps(nextSteps)
       setIndex(Math.min(stepIndex, nextSteps.length - 1))
@@ -697,10 +724,23 @@ export default function AlgorithmManual({ open, onOpenChange }: AlgorithmManualP
 
   const goToNextLesson = useCallback(() => {
     if (!activeLesson) return
-    const lessonIndex = MANUAL_LESSONS.findIndex((item) => item.id === activeLesson.id)
-    const upcoming = MANUAL_LESSONS[lessonIndex + 1]
+    const lessons = getModuleForLesson(activeLesson).lessons
+    const lessonIndex = lessons.findIndex((item) => item.id === activeLesson.id)
+    const upcoming = lessons[lessonIndex + 1]
     if (upcoming) openLesson(upcoming)
   }, [activeLesson, openLesson])
+
+  const openModuleCatalog = useCallback((module: ManualModule) => {
+    clearAnimTimer()
+    setAnimating(false)
+    setActiveModuleId(module.id)
+    setActiveLesson(null)
+    setSteps([])
+    setIndex(0)
+    setSelectedOption(null)
+    setView("catalog")
+    setSidebarOpen(false)
+  }, [clearAnimTimer])
 
   useEffect(() => {
     if (!open) return
@@ -721,6 +761,7 @@ export default function AlgorithmManual({ open, onOpenChange }: AlgorithmManualP
     if (!open) {
       clearAnimTimer()
       setView("catalog")
+      setActiveModuleId(DEFAULT_MODULE_ID)
       setActiveLesson(null)
       setSteps([])
       setIndex(0)
@@ -773,8 +814,10 @@ export default function AlgorithmManual({ open, onOpenChange }: AlgorithmManualP
               )}
             >
               <CourseSidebar
+                activeModuleId={activeModuleId}
                 activeLesson={activeLesson}
                 activeStepId={step?.data.id}
+                onSelectModule={openModuleCatalog}
                 onSelectLesson={(lesson) => openLesson(lesson)}
                 onSelectStep={(lesson, stepIndex) => {
                   if (activeLesson?.id === lesson.id) {
@@ -824,22 +867,21 @@ export default function AlgorithmManual({ open, onOpenChange }: AlgorithmManualP
                     <div className="relative flex min-h-[220px] items-center justify-center overflow-hidden bg-[#0f1c2e] lg:min-h-0">
                       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(212,180,131,0.12),transparent_58%)]" />
                       <div className="relative flex flex-col items-center px-6">
-                        <span className="text-6xl font-semibold tracking-tight text-[#d4b483] sm:text-7xl">LF</span>
-                        <p className="mt-4 text-xs font-medium uppercase tracking-[0.22em] text-white/45">Logic Flow</p>
+                        <span className="text-6xl font-semibold tracking-tight text-[#d4b483] sm:text-7xl">{activeModule.catalogMark}</span>
+                        <p className="mt-4 text-xs font-medium uppercase tracking-[0.22em] text-white/45">{activeModule.catalogMarkSub}</p>
                       </div>
                     </div>
                     <div className="flex flex-col justify-center bg-background px-8 py-10 sm:px-12">
                       <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
-                        Manual de lógica
+                        {activeModule.shortTitle}
                       </p>
                       <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                        {t("{name}, seis aulas para pensar como um programa")}
+                        {t(activeModule.subtitle)}
                       </h2>
                       <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted-foreground">
-                        Conceitos, exemplos em pseudocódigo e exercícios de checagem. Escolha um módulo na barra ao lado
-                        ou comece pela primeira aula.
+                        {activeModule.catalogLead}
                       </p>
-                      <Button className="mt-8 w-fit" onClick={() => openLesson(MANUAL_LESSONS[0])}>
+                      <Button className="mt-8 w-fit" onClick={() => openLesson(activeModule.lessons[0])}>
                         Começar primeira aula
                         <ChevronRight className="h-4 w-4" />
                       </Button>
@@ -849,15 +891,17 @@ export default function AlgorithmManual({ open, onOpenChange }: AlgorithmManualP
                   step && (
                     <>
                       <div className={motion} key={step.data.id}>
-                        <div className="relative flex min-h-[220px] items-center justify-center overflow-hidden bg-[#0f1c2e] lg:min-h-0">
+                        <div className="relative flex min-h-[220px] items-center justify-center overflow-auto bg-[#0f1c2e] lg:min-h-0">
                           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(212,180,131,0.08),transparent_55%)]" />
-                          <SlideVisual visual={slide?.visual ?? "exercise"} active={!animating} />
+                          <div className="relative z-[1] w-full py-6">
+                            <SlideVisual visual={slide?.visual ?? "exercise"} active={!animating} />
+                          </div>
                         </div>
                         <div className="flex flex-col justify-center overflow-y-auto bg-background px-8 py-8 sm:px-12">
                           {slide && (
                             <>
                               <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
-                                Aula {String(step.lessonNumber).padStart(2, "0")} · Conceito
+                                {slide.kicker ?? `Aula ${String(step.lessonNumber).padStart(2, "0")} · Conceito`}
                               </p>
                               <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
                                 {t(slide.title)}
@@ -871,6 +915,12 @@ export default function AlgorithmManual({ open, onOpenChange }: AlgorithmManualP
                                   </li>
                                 ))}
                               </ul>
+                              {slide.practice && (
+                                <p className="mt-6 rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm leading-relaxed text-foreground/85">
+                                  <span className="font-medium">Prática. </span>
+                                  {t(slide.practice)}
+                                </p>
+                              )}
                               {slide.snippet && (
                                 <pre className="mt-6 overflow-x-auto rounded-xl border border-border bg-muted/40 px-4 py-3 font-mono text-sm leading-relaxed text-foreground">
                                   {t(slide.snippet)}
@@ -953,7 +1003,8 @@ export default function AlgorithmManual({ open, onOpenChange }: AlgorithmManualP
                         Anterior
                       </Button>
                       {isLastStep ? (
-                        MANUAL_LESSONS.findIndex((item) => item.id === activeLesson?.id) < MANUAL_LESSONS.length - 1 ? (
+                        getModuleForLesson(activeLesson).lessons.findIndex((item) => item.id === activeLesson?.id) <
+                        getModuleForLesson(activeLesson).lessons.length - 1 ? (
                           <Button size="sm" onClick={goToNextLesson}>
                             Próxima aula
                             <ChevronRight className="h-4 w-4" />
