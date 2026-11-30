@@ -9,6 +9,7 @@ import {
   ChevronRight,
   Divide,
   Equal,
+  ExternalLink,
   GitBranch,
   Hash,
   Lightbulb,
@@ -594,6 +595,34 @@ function CourseSidebar({
           })}
         </Accordion>
       </ScrollArea>
+      <div className="shrink-0 border-t border-border px-3 py-3">
+        <a
+          href="/curso-banco-de-dados/modulo-2.html"
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-start gap-2 rounded-lg px-2 py-2 text-left hover:bg-muted"
+          aria-label="Abrir Módulo 2 · Banco de dados em uma nova aba"
+        >
+          <Table2 className="mt-0.5 h-4 w-4 shrink-0 text-foreground" strokeWidth={2.4} />
+          <span className="min-w-0 flex-1 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">
+            Módulo 2 · Banco de dados
+          </span>
+          <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+        </a>
+        <a
+          href="/curso-banco-de-dados/modulo-3.html"
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-start gap-2 rounded-lg px-2 py-2 text-left hover:bg-muted"
+          aria-label="Abrir Módulo 3 · Segurança e evolução em uma nova aba"
+        >
+          <Lock className="mt-0.5 h-4 w-4 shrink-0 text-foreground" strokeWidth={2.4} />
+          <span className="min-w-0 flex-1 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">
+            Módulo 3 · Segurança e evolução
+          </span>
+          <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+        </a>
+      </div>
     </div>
   )
 }
