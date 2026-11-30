@@ -1,0 +1,3484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Módulo 1 · Manual de lógica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+:root {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --background: 40 18% 97%;
+  --foreground: 30 10% 12%;
+  --card: 40 24% 99%;
+  --muted: 40 10% 94%;
+  --muted-foreground: 30 6% 42%;
+  --border: 36 10% 88%;
+  --primary: 215 32% 16%;
+  --primary-foreground: 40 30% 98%;
+  --energy: 36 42% 48%;
+  --gold: #d4b483;
+  --navy: #0f1c2e;
+  --navy-soft: #152338;
+  --radius: 0.75rem;
+  --shadow: 0 10px 30px -24px hsl(30 10% 12% / 0.35);
+}
+
+[data-theme="dark"] {
+  --background: 215 28% 8%;
+  --foreground: 40 18% 94%;
+  --card: 215 24% 11%;
+  --muted: 215 16% 14%;
+  --muted-foreground: 40 8% 68%;
+  --border: 215 14% 18%;
+  --primary: 38 42% 62%;
+  --primary-foreground: 215 28% 8%;
+  --energy: 38 42% 62%;
+  --shadow: 0 12px 32px -24px hsl(0 0% 0% / 0.6);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+.app {
+  display: flex;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.sidebar {
+  display: flex;
+  width: 300px;
+  flex-shrink: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border-right: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  transition: width 0.22s ease, border-color 0.22s ease, opacity 0.22s ease;
+}
+
+.app.sidebar-hidden .sidebar {
+  width: 0;
+  opacity: 0;
+  pointer-events: none;
+  border-right-color: transparent;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 1.1rem 0.7rem 0.85rem 1.15rem;
+}
+
+.brand-name {
+  min-width: 0;
+  flex: 1;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.index-btn {
+  margin: 0 0.9rem 0.6rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.45rem 0.8rem;
+  text-align: left;
+}
+
+.index-btn:hover,
+.index-btn.active {
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+
+.lesson-nav {
+  flex: 1;
+  overflow: auto;
+  padding: 0.15rem 0.55rem 1.2rem;
+}
+
+.acc-item {
+  border: 0;
+  border-radius: 0.85rem;
+}
+
+.acc-item + .acc-item {
+  margin-top: 0.15rem;
+}
+
+.acc-item[open] {
+  background: hsl(var(--muted) / 0.65);
+}
+
+.acc-item summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  list-style: none;
+  cursor: pointer;
+  border-radius: 0.85rem;
+  padding: 0.62rem 0.55rem;
+  user-select: none;
+}
+
+.acc-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.acc-item summary:hover {
+  background: hsl(var(--muted));
+}
+
+.acc-item.current:not([open]) summary,
+.acc-item[open] summary {
+  background: transparent;
+}
+
+.acc-num {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--gold);
+  margin-top: 0.05rem;
+  min-width: 1.4rem;
+}
+
+.acc-num .ico {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.acc-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.acc-title {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.acc-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.2rem;
+}
+
+.acc-count {
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.62rem;
+  font-weight: 600;
+  padding: 0.08rem 0.4rem;
+}
+
+.acc-chevron {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  color: hsl(var(--muted-foreground));
+  transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.acc-item[open] .acc-chevron {
+  transform: rotate(180deg);
+}
+
+.acc-panel {
+  padding: 0 0.4rem 0.7rem 0.55rem;
+}
+
+.acc-group {
+  margin-top: 0.45rem;
+}
+
+.acc-group:first-child {
+  margin-top: 0;
+}
+
+.acc-label {
+  margin: 0 0 0.28rem 0.35rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+}
+
+.topic-btn {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 0.45rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.35;
+  padding: 0.48rem 0.7rem;
+  text-align: left;
+}
+
+.topic-btn + .topic-btn {
+  margin-top: 0.12rem;
+}
+
+.topic-btn:hover {
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+
+.topic-btn.active {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.topic-btn.practice:not(.active) {
+  color: hsl(var(--foreground) / 0.78);
+}
+
+.topic-dot {
+  margin-top: 0.42rem;
+  height: 0.32rem;
+  width: 0.32rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.topic-btn.active .topic-dot {
+  opacity: 1;
+  background: var(--gold);
+}
+
+.workspace {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid hsl(var(--border));
+  padding: 0.75rem 1.1rem;
+}
+
+.crumb {
+  flex: 1;
+  font-size: 0.88rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.top-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.icon-btn {
+  display: flex;
+  height: 2.25rem;
+  width: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+
+.menu-btn {
+  display: none;
+}
+
+.app.sidebar-hidden .menu-btn {
+  display: flex;
+}
+
+.stage {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.slide {
+  display: grid;
+  height: 100%;
+  min-height: 0;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.slide.enter {
+  animation: fade-in 0.42s ease both;
+}
+
+.visual {
+  position: relative;
+  display: flex;
+  min-height: 240px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--navy);
+  color: #f2eee8;
+}
+
+.visual-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 22%, rgba(212, 180, 131, 0.1), transparent 56%);
+}
+
+.visual-inner {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 34rem);
+  padding: 1.5rem;
+  container-type: inline-size;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: auto;
+  background: hsl(var(--background));
+  padding: 1.6rem 1.8rem 2rem;
+}
+
+.ico {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+}
+
+.kicker .ico {
+  color: hsl(var(--energy));
+}
+
+.content h2 {
+  margin-top: 0.7rem;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.lead {
+  margin-top: 1rem;
+  max-width: 38rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: hsl(var(--muted-foreground));
+}
+
+.points {
+  margin-top: 1.3rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  list-style: none;
+  font-size: 0.97rem;
+  line-height: 1.55;
+  color: hsl(var(--foreground) / 0.88);
+}
+
+.points .ico {
+  margin-top: 0.22rem;
+  color: hsl(var(--energy));
+}
+
+.snippet {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin-top: 1.25rem;
+  overflow-x: auto;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.9rem;
+  background: hsl(var(--muted) / 0.55);
+  color: hsl(var(--foreground));
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  padding: 0.9rem 1rem;
+}
+
+.snippet .ico {
+  margin-top: 0.15rem;
+  color: hsl(var(--energy));
+}
+
+.snippet code {
+  font-family: inherit;
+  white-space: pre;
+}
+
+.practice-note {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.3rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 1rem;
+  background: hsl(var(--muted) / 0.45);
+  padding: 0.9rem 1rem;
+}
+
+.practice-note .ico {
+  margin-top: 0.15rem;
+  color: hsl(var(--energy));
+}
+
+.practice-note strong {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: hsl(var(--energy));
+}
+
+.practice-note p {
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  color: hsl(var(--foreground) / 0.88);
+}
+
+.deck-footer {
+  border-top: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  padding: 0.75rem 1.2rem 0.9rem;
+}
+
+.progress-track {
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: hsl(var(--border));
+  margin-bottom: 0.7rem;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: hsl(var(--energy));
+  transition: width 0.4s ease;
+}
+
+.footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-meta {
+  font-size: 0.85rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.footer-nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+}
+
+.btn.ghost {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px hsl(var(--border));
+  color: hsl(var(--foreground));
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.nav-fab {
+  position: fixed;
+  top: 50%;
+  z-index: 6;
+  display: flex;
+  height: 44px;
+  width: 44px;
+  transform: translateY(-50%);
+  align-items: center;
+  justify-content: center;
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  background: hsl(var(--card) / 0.92);
+  color: hsl(var(--foreground));
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+.nav-fab.left {
+  left: 16px;
+}
+
+.nav-fab.right {
+  right: 16px;
+}
+
+.app:not(.sidebar-hidden) .nav-fab.left {
+  left: calc(300px + 16px);
+}
+
+@media (max-width: 1280px) {
+  .nav-fab {
+    display: none;
+  }
+
+  .sidebar {
+    width: 300px;
+  }
+}
+
+.nav-fab:hover:not(:disabled) {
+  background: hsl(var(--muted));
+}
+
+.nav-fab:disabled {
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.nav-fab.is-hidden {
+  display: none;
+}
+
+.sidebar-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  background: rgb(0 0 0 / 0.35);
+}
+
+.catalog {
+  display: grid;
+  height: 100%;
+  min-height: 0;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.catalog-visual {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.catalog-copy {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: auto;
+  padding: 2rem 2.4rem 1.5rem;
+}
+
+.catalog-copy .btn {
+  margin-top: 1.2rem;
+  width: fit-content;
+}
+
+.catalog-copy h1 {
+  margin-top: 0.7rem;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.piece-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  margin-top: 1.2rem;
+}
+
+.piece-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.7rem;
+  background: hsl(var(--card));
+  cursor: pointer;
+  padding: 0.42rem 0.55rem;
+  text-align: left;
+}
+
+.piece-chip:hover {
+  border-color: hsl(var(--energy) / 0.45);
+}
+
+.piece-chip span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: hsl(var(--energy));
+}
+
+.piece-chip b {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.v-stack {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.v-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 0.9rem;
+  background: rgb(255 255 255 / 0.06);
+  opacity: 0;
+  padding: 0.85rem 1rem;
+  animation: rise 0.45s ease forwards;
+}
+
+.v-index {
+  display: flex;
+  height: 2.1rem;
+  width: 2.1rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.6rem;
+  background: rgb(212 180 131 / 0.15);
+  color: var(--gold);
+}
+
+.v-index .ico {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.v-card p {
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.v-card small {
+  display: block;
+  margin-top: 0.1rem;
+  color: rgb(255 255 255 / 0.55);
+  font-size: 0.75rem;
+}
+
+.v-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.v-pane {
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.05);
+  padding: 1rem;
+  animation: rise 0.45s ease both;
+}
+
+.v-pane h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.v-pane li {
+  margin-top: 0.55rem;
+  list-style: none;
+  font-size: 0.82rem;
+  color: rgb(255 255 255 / 0.82);
+}
+
+.db {
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.04);
+  animation: rise 0.4s ease both;
+}
+
+.db header,
+.db-name {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.45rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  padding: 0.55rem 0.75rem;
+}
+
+.db table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.db th,
+.db td {
+  border-bottom: 1px solid rgb(255 255 255 / 0.06);
+  font-size: 0.78rem;
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+}
+
+.db th {
+  color: rgb(255 255 255 / 0.45);
+  font-weight: 500;
+}
+
+.db td {
+  color: rgb(255 255 255 / 0.88);
+}
+
+.db tr.is-on td {
+  background: rgb(212 180 131 / 0.12);
+}
+
+.db tr.is-off td {
+  color: rgb(255 255 255 / 0.28);
+}
+
+.db th.is-key,
+.db td.is-key {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.types {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.type-card {
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 0.95rem;
+  background: rgb(255 255 255 / 0.05);
+  padding: 0.9rem;
+  animation: rise 0.45s ease both;
+}
+
+.type-card b {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--gold);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.type-card code {
+  display: block;
+  margin-top: 0.35rem;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+}
+
+.type-card span {
+  display: block;
+  margin-top: 0.25rem;
+  color: rgb(255 255 255 / 0.55);
+  font-size: 0.75rem;
+}
+
+.rel {
+  display: grid;
+  gap: 0.8rem;
+  justify-items: center;
+}
+
+.rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.node {
+  display: flex;
+  min-width: 7.2rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 0.9rem;
+  background: rgb(255 255 255 / 0.06);
+  padding: 0.7rem 0.8rem;
+  text-align: center;
+  animation: rise 0.4s ease both;
+}
+
+.node .ico {
+  color: var(--gold);
+}
+
+.node strong {
+  display: block;
+  font-size: 0.88rem;
+}
+
+.node small {
+  color: rgb(255 255 255 / 0.5);
+  font-size: 0.72rem;
+}
+
+.node.gold {
+  border-color: rgb(212 180 131 / 0.4);
+  background: rgb(212 180 131 / 0.12);
+}
+
+.arrow {
+  color: var(--gold);
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+
+.kpi {
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.05);
+  padding: 1rem;
+  animation: rise 0.4s ease both;
+}
+
+.kpi .ico {
+  color: var(--gold);
+  margin-bottom: 0.35rem;
+}
+
+.kpi b {
+  display: block;
+  color: var(--gold);
+  font-size: 1.6rem;
+  letter-spacing: -0.04em;
+}
+
+.kpi span {
+  color: rgb(255 255 255 / 0.62);
+  font-size: 0.78rem;
+}
+
+.bars {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.bar-row span {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: rgb(255 255 255 / 0.7);
+}
+
+.bar {
+  height: 8px;
+  margin-top: 0.35rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gold);
+  transform-origin: left;
+  animation: grow 0.7s ease both;
+}
+
+.ticket {
+  width: min(100%, 22rem);
+  border: 1px solid rgb(212 180 131 / 0.35);
+  border-radius: 1.1rem;
+  background: linear-gradient(180deg, rgb(212 180 131 / 0.12), rgb(255 255 255 / 0.04));
+  padding: 1.2rem 1.3rem;
+  animation: rise 0.45s ease both;
+}
+
+.ticket p {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: rgb(255 255 255 / 0.5);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ticket p .ico {
+  color: var(--gold);
+}
+
+.ticket h3 {
+  margin-top: 0.45rem;
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+}
+
+.ticket ul {
+  margin-top: 0.9rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.ticket li {
+  list-style: none;
+  color: rgb(255 255 255 / 0.82);
+  font-size: 0.9rem;
+}
+
+.chat {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.bubble {
+  display: flex;
+  max-width: 92%;
+  align-items: flex-start;
+  gap: 0.5rem;
+  border-radius: 1rem;
+  padding: 0.8rem 0.95rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  animation: rise 0.4s ease both;
+}
+
+.bubble .ico {
+  margin-top: 0.12rem;
+  color: var(--gold);
+}
+
+.bubble.user {
+  justify-self: end;
+  background: rgb(212 180 131 / 0.16);
+  color: #f6ead4;
+}
+
+.bubble.bot {
+  background: rgb(255 255 255 / 0.07);
+  color: rgb(255 255 255 / 0.88);
+}
+
+.project-board {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.project-board .db th,
+.project-board .db td {
+  font-size: 0.72rem;
+  padding: 0.4rem 0.6rem;
+}
+
+.pill-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+
+.pill-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.pill {
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.06);
+  color: rgb(255 255 255 / 0.88);
+  font-size: 0.7rem;
+  padding: 0.28rem 0.55rem;
+}
+
+.flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.flow .node {
+  min-width: 0;
+}
+
+.model {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.model-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.lf-mark {
+  text-align: center;
+}
+
+.lf-mark .big {
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  color: var(--gold);
+}
+
+.lf-mark p {
+  margin-top: 0.6rem;
+  color: rgb(255 255 255 / 0.45);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.hint-keys {
+  margin-top: 1.2rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.8rem;
+}
+
+kbd {
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.4rem;
+  background: hsl(var(--card));
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.05rem 0.35rem;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@container (max-width: 420px) {
+  .v-compare,
+  .types,
+  .kpis,
+  .pill-groups {
+    grid-template-columns: 1fr;
+  }
+
+  .rel-row {
+    flex-direction: column;
+  }
+
+  .flow {
+    flex-direction: column;
+  }
+
+  .visual-inner {
+    padding: 1.1rem;
+  }
+}
+
+@media (max-width: 820px) {
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 20;
+    width: 300px;
+    transform: translateX(-105%);
+    transition: transform 0.22s ease;
+  }
+
+  .app.sidebar-hidden .sidebar {
+    width: 300px;
+    opacity: 1;
+    pointer-events: auto;
+    border-right-color: hsl(var(--border));
+  }
+
+  .sidebar.open {
+    transform: none;
+  }
+
+  .menu-btn,
+  .app.sidebar-hidden .menu-btn {
+    display: flex;
+  }
+
+  .slide,
+  .catalog {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-fab.left {
+    left: 10px;
+  }
+
+  .content,
+  .catalog-copy {
+    padding: 1.4rem 1.2rem 2rem;
+  }
+
+  .piece-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide.enter,
+  .v-card,
+  .v-pane,
+  .type-card,
+  .node,
+  .kpi,
+  .bar i,
+  .ticket,
+  .bubble,
+  .db {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+    
+a.course-home {
+  display: block;
+  text-decoration: none;
+}
+
+.quiz {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+}
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.85rem;
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  cursor: pointer;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  padding: 0.8rem 1rem;
+  text-align: left;
+}
+
+.quiz-option:hover:not(:disabled) {
+  border-color: hsl(var(--energy) / 0.5);
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.quiz-option.is-correct {
+  border-color: #3c8f6a;
+  background: color-mix(in srgb, #3c8f6a 14%, hsl(var(--card)));
+}
+
+.quiz-option.is-wrong {
+  border-color: #c45c5c;
+  background: color-mix(in srgb, #c45c5c 12%, hsl(var(--card)));
+}
+
+.quiz-feedback {
+  margin-top: 0.55rem;
+  border-radius: 0.85rem;
+  padding: 0.85rem 1rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.quiz-feedback.ok {
+  background: color-mix(in srgb, #3c8f6a 12%, hsl(var(--card)));
+  border: 1px solid #3c8f6a;
+}
+
+.quiz-feedback.no {
+  background: color-mix(in srgb, #c45c5c 10%, hsl(var(--card)));
+  border: 1px solid #c45c5c;
+}
+
+.quiz-feedback strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.quiz-hint {
+  margin-top: 0.45rem;
+  color: hsl(var(--muted-foreground));
+}
+
+</style>
+  </head>
+  <body>
+    <div class="app" id="app">
+      <aside class="sidebar" id="sidebar" aria-label="Aulas do curso">
+        <div class="brand">
+          <p class="brand-name">Módulo 1</p>
+          <button class="icon-btn" id="hide-sidebar-btn" type="button" aria-label="Ocultar aulas" title="Ocultar aulas">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M15 6 9 12l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+        <a class="index-btn course-home" href="index.html">← Índice do curso</a>
+        <button class="index-btn" id="index-btn" type="button">Visão geral</button>
+        <nav class="lesson-nav" id="lesson-nav"></nav>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Mostrar aulas" title="Mostrar aulas">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </button>
+          <p class="crumb" id="crumb">Visão geral</p>
+          <div class="top-actions">
+            <button class="icon-btn" id="theme-btn" type="button" aria-label="Alternar tema">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />
+                <path
+                  d="M12 3v1.5M12 19.5V21M4.9 4.9l1.1 1.1M18 18l1.1 1.1M3 12h1.5M19.5 12H21M4.9 19.1 6 18M18 6l1.1-1.1"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+            <button class="icon-btn" id="fs-btn" type="button" aria-label="Tela cheia">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <main class="stage" id="stage" aria-live="polite"></main>
+
+        <footer class="deck-footer" id="footer" hidden>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="footer-row">
+            <p class="footer-meta" id="footer-meta"></p>
+            <div class="footer-nav">
+              <button class="btn ghost" id="prev-btn" type="button">Anterior</button>
+              <button class="btn" id="next-btn" type="button">Próximo</button>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <button class="nav-fab left" id="fab-prev" type="button" aria-label="Slide anterior">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M15 6 9 12l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <button class="nav-fab right" id="fab-next" type="button" aria-label="Próximo slide">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <div class="sidebar-scrim" id="scrim" hidden></div>
+
+    <script>
+const COURSE = {
+  "module": "Módulo 1",
+  "title": "Manual de lógica",
+  "subtitle": "Algoritmos, variáveis, operadores, decisões, repetição e listas. 6 aulas, com 3 exercícios em cada uma.",
+  "duration": "6 aulas",
+  "storageKey": "lf-m1",
+  "catalogMark": "M1",
+  "catalogMarkSub": "Módulo 1",
+  "catalogIcon": "brain",
+  "catalogLead": "Este é o mesmo conteúdo do Manual de lógica do Logic Flow: 4 slides de conceito e 3 exercícios por aula. Comece pela ordem, do algoritmo às listas.",
+  "lessons": [
+    {
+      "number": 1,
+      "theme": "Algoritmos e lógica",
+      "piece": "Algoritmos",
+      "summary": "O que é um algoritmo, por que a ordem importa e como o computador executa instruções.",
+      "slides": [
+        {
+          "title": "O que é um algoritmo",
+          "kicker": "Aula 01 · Conceito 1",
+          "icon": "brain",
+          "lead": "Algoritmo é um conjunto finito de instruções claras, ordenadas e executáveis para resolver um problema.",
+          "points": [
+            "Finito: termina depois de um número definido de passos.",
+            "Preciso: cada instrução tem um único significado.",
+            "Ordenado: a sequência dos passos altera o resultado.",
+            "No Logic Flow, cada bloco que você arrasta é uma dessas instruções."
+          ],
+          "visual": {
+            "type": "flow",
+            "items": [
+              "Problema",
+              "Instruções",
+              "Execução",
+              "Resultado"
+            ]
+          }
+        },
+        {
+          "title": "Sequência lógica",
+          "kicker": "Aula 01 · Conceito 2",
+          "icon": "brain",
+          "lead": "Qualquer tarefa se decompõe em etapas. Pular ou inverter uma etapa produz um resultado errado.",
+          "points": [
+            "Início define o ponto de partida do fluxo.",
+            "Os passos intermediários transformam os dados.",
+            "O fim marca a conclusão do processo.",
+            "Antes de montar blocos, descreva a ordem no papel."
+          ],
+          "visual": {
+            "type": "flow",
+            "items": [
+              "Início",
+              "Processar",
+              "Validar",
+              "Fim"
+            ]
+          }
+        },
+        {
+          "title": "Como o computador executa",
+          "kicker": "Aula 01 · Conceito 3",
+          "icon": "brain",
+          "lead": "A máquina não interpreta intenção. Ela segue exatamente o que o fluxo descreve, bloco a bloco.",
+          "points": [
+            "Modelo clássico: entrada → processamento → saída.",
+            "Entrada: dados obtidos (teclado, variável, lista).",
+            "Processamento: cálculos, decisões e repetição.",
+            "Saída: o resultado exibido ou armazenado."
+          ],
+          "visual": {
+            "type": "stack",
+            "items": [
+              {
+                "icon": "folder",
+                "title": "Entrada",
+                "detail": "Dados"
+              },
+              {
+                "icon": "brain",
+                "title": "Processar",
+                "detail": "Regras"
+              },
+              {
+                "icon": "flag",
+                "title": "Saída",
+                "detail": "Resultado"
+              }
+            ]
+          },
+          "snippet": "Entrada  →  processar  →  saída"
+        },
+        {
+          "title": "Do cotidiano ao código",
+          "kicker": "Aula 01 · Conceito 4",
+          "icon": "brain",
+          "lead": "Tarefas simples já são algoritmos. Formalizá-las revela decisões e dependências.",
+          "points": [
+            "Primeiro reúna os recursos necessários.",
+            "Depois trate a condição: o que fazer se faltar um item.",
+            "Por fim execute a ação e verifique o resultado.",
+            "Se a ordem estiver invertida, o processo falha."
+          ],
+          "visual": {
+            "type": "stack",
+            "items": [
+              {
+                "title": "01",
+                "detail": "Preparar recursos"
+              },
+              {
+                "title": "02",
+                "detail": "Tratar a condição"
+              },
+              {
+                "title": "03",
+                "detail": "Executar a ação"
+              },
+              {
+                "title": "04",
+                "detail": "Verificar o resultado"
+              }
+            ]
+          },
+          "snippet": "1. preparar\n2. se faltar ingrediente → obter\n3. executar\n4. verificar"
+        },
+        {
+          "id": "a1-e1",
+          "title": "Ordem dos passos",
+          "kicker": "Aula 01 · Exercício 1",
+          "icon": "puzzle",
+          "lead": "Qual sequência está correta para escovar os dentes?",
+          "points": [],
+          "visual": {
+            "type": "quiz",
+            "mark": "E1",
+            "label": "Exercício"
+          },
+          "exercise": {
+            "options": [
+              "Enxaguar → passar pasta → pegar a escova",
+              "Pegar a escova → passar pasta → escovar → enxaguar",
+              "Passar pasta → pegar a escova → escovar"
+            ],
+            "correctIndex": 1,
+            "hint": "O recurso precisa estar na mão antes da ação principal.",
+            "answer": "B. Sem a escova, não há como aplicar a pasta nem escovar. O enxágue é a etapa final."
+          }
+        },
+        {
+          "id": "a1-e2",
+          "title": "Identifique o algoritmo",
+          "kicker": "Aula 01 · Exercício 2",
+          "icon": "puzzle",
+          "lead": "Qual das opções descreve um algoritmo válido?",
+          "points": [],
+          "visual": {
+            "type": "quiz",
+            "mark": "E2",
+            "label": "Exercício"
+          },
+          "exercise": {
+            "options": [
+              "Pensar em um número até ficar satisfeito",
+              "Ler um número → se for par, mostrar “par”; senão, mostrar “ímpar” → fim",
+              "Resolver o problema de algum jeito"
+            ],
+            "correctIndex": 1,
+            "hint": "Um algoritmo tem início, passos finitos e critério de término.",
+            "answer": "B. Há entrada, uma decisão objetiva e um fim definido. As outras opções são vagas e podem não terminar."
+          }
+        },
+        {
+          "id": "a1-e3",
+          "title": "Corrija a sequência",
+          "kicker": "Aula 01 · Exercício 3",
+          "icon": "puzzle",
+          "lead": "Um robô deve acender a luz. A ordem atual é: 1) apertar o interruptor  2) entrar no quarto. Por que o procedimento falha?",
+          "points": [],
+          "visual": {
+            "type": "quiz",
+            "mark": "E3",
+            "label": "Exercício"
+          },
+          "exercise": {
+            "options": [
+              "O interruptor está quebrado, então nenhum passo funciona",
+              "A ordem está invertida: é preciso entrar no quarto antes de acionar o interruptor",
+              "Falta apagar a luz depois de acender"
+            ],
+            "correctIndex": 1,
+            "hint": "A ação só é possível no ambiente correto.",
+            "answer": "A ordem está invertida. O correto é entrar no quarto e, em seguida, acionar o interruptor. Sem o deslocamento, a ação não tem efeito."
+          }
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "theme": "Variáveis, constantes e tipos",
+      "piece": "Variáveis",
+      "summary": "Como nomear, guardar e classificar dados na memória do programa.",
+      "slides": [
+        {
+          "title": "O que é uma variável",
+          "kicker": "Aula 02 · Conceito 1",
+          "icon": "hash",
+          "lead": "Variável é um espaço nomeado na memória. O rótulo permanece; o conteúdo pode mudar. Você escolhe o nome.",
+          "points": [
+            "O nome identifica o dado ao longo do fluxo.",
+            "Prefira nomes descritivos: nota, total, ativo.",
+            "Evite abreviações opacas como x1 ou tmp2.",
+            "No editor, o bloco Variável cria essa caixinha para você."
+          ],
+          "visual": {
+            "type": "table",
+            "name": "variáveis",
+            "columns": [
+              "nome",
+              "valor",
+              "tipo"
+            ],
+            "rows": [
+              [
+                "nome",
+                "Ana",
+                "texto"
+              ],
+              [
+                "idade",
+                "15",
+                "inteiro"
+              ],
+              [
+                "ativo",
+                "verdadeiro",
+                "lógico"
+              ]
+            ]
+          },
+          "snippet": "Nome ← \"Ana\"\nidade ← 15"
+        },
+        {
+          "title": "Constantes",
+          "kicker": "Aula 02 · Conceito 2",
+          "icon": "hash",
+          "lead": "Constante também ocupa memória, mas o valor é definido uma vez e não deve ser alterado. Use para regras fixas.",
+          "points": [
+            "Use para valores que representam regra de negócio.",
+            "Exemplos: PI, taxa máxima, limite de tentativas.",
+            "Reduz erro: ninguém sobrescreve o valor no meio do fluxo.",
+            "Se o dado muda durante a execução, é variável."
+          ],
+          "visual": {
+            "type": "stack",
+            "items": [
+              {
+                "icon": "key",
+                "title": "PI",
+                "detail": "3.14159"
+              },
+              {
+                "icon": "key",
+                "title": "LIMITE",
+                "detail": "10"
+              }
+            ]
+          },
+          "snippet": "PI ← 3.14159\nLIMITE ← 10"
+        },
+        {
+          "title": "Tipos de dados",
+          "kicker": "Aula 02 · Conceito 3",
+          "icon": "hash",
+          "lead": "O tipo informa ao computador que operações são válidas sobre aquele valor.",
+          "points": [
+            "Inteiro: 0, 18, −3 — contagens e índices.",
+            "Real: 7.5, 3.14 — medidas e médias.",
+            "Texto: \"Ana\" — precisa de aspas.",
+            "Lógico: verdadeiro ou falso — base das decisões."
+          ],
+          "visual": {
+            "type": "types",
+            "items": [
+              {
+                "name": "Inteiro",
+                "sample": "42",
+                "hint": "números inteiros"
+              },
+              {
+                "name": "Real",
+                "sample": "7.5",
+                "hint": "decimais"
+              },
+              {
+                "name": "Texto",
+                "sample": "Ana",
+                "hint": "palavras"
+              },
+              {
+                "name": "Lógico",
+                "sample": "true",
+                "hint": "verdadeiro ou falso"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Atribuição e memória",
+          "kicker": "Aula 02 · Conceito 4",
+          "icon": "hash",
+          "lead": "Atribuir é copiar um valor para o espaço da variável. A operação da direita ocorre primeiro.",
+          "points": [
+            "Idade ← 12 guarda um inteiro na variável idade.",
+            "Idade ← idade + 1 lê o valor atual, soma 1 e grava de novo.",
+            "Misturar tipos incompatíveis gera erro ou resultado inesperado.",
+            "A memória do painel Carga mostra o valor em tempo de execução."
+          ],
+          "visual": {
+            "type": "stack",
+            "items": [
+              {
+                "title": "x ← 10",
+                "detail": "grava 10"
+              },
+              {
+                "title": "x ← x + 5",
+                "detail": "lê 10, soma, grava 15"
+              },
+              {
+                "title": "escreva(x)",
+                "detail": "saída: 15"
+              }
+            ]
+          },
+          "snippet": "X ← 10\nx ← x + 5\nescreva(x)   // 15"
+        },
+        {
+          "id": "a2-e1",
+          "title": "Identifique o tipo",
+          "kicker": "Aula 02 · Exercício 1",
+          "icon": "puzzle",
+          "lead": "Classifique cada valor: 42 · \"Logic Flow\" · verdadeiro · 7.5",
+          "points": [],
+          "visual": {
+            "type": "quiz",
+            "mark": "E1",
+            "label": "Exercício"
+          },
+          "exercise": {
+            "options": [
+              "42 texto · \"Logic Flow\" inteiro · verdadeiro real · 7.5 lógico",
+              "42 inteiro · \"Logic Flow\" texto · verdadeiro lógico · 7.5 real",
+              "42 real · \"Logic Flow\" texto · verdadeiro inteiro · 7.5 lógico"
+            ],
+            "correctIndex": 1,
+            "hint": "Aspas indicam texto. Ponto decimal indica real. verdadeiro/falso é lógico.",
+            "answer": "42 → inteiro · \"Logic Flow\" → texto · verdadeiro → lógico · 7.5 → real."
+          }
+        },
+        {
+          "id": "a2-e2",
+          "title": "Variável ou constante?",
+          "kicker": "Aula 02 · Exercício 2",
+          "icon": "puzzle",
+          "lead": "Em um jogo, a gravidade vale sempre 9.8 e a pontuação aumenta a cada fase. O que deve ser constante e o que deve ser variável?",
+          "points": [],
+          "visual": {
+            "type": "quiz",
+            "mark": "E2",
+            "label": "Exercício"
+          },
+          "exercise": {
+            "options": [
+              "Gravidade variável e pontuação constante",
+              "Gravidade constante e pontuação variável",
+              "As duas devem ser constantes"
+            ],
+            "correctIndex": 1,
+            "hint": "O que não muda após definido é constante.",
+            "answer": "Gravidade → constante. Pontuação → variável, porque o valor se altera durante a execução."
+          }
+        },
+        {
+          "id": "a2-e3",
+          "title": "Atribuição em sequência",
+          "kicker": "Aula 02 · Exercício 3",
+          "icon": "puzzle",
+          "lead": "Qual o valor impresso após x ← 10, depois x ← x + 5, depois escreva(x)?",
+          "points": [],
+          "visual": {
+            "type": "quiz",
+            "mark": "E3",
+            "label": "Exercício"
+          },
+          "exercise": {
+            "options": [
+              "10",
+              "15",
+              "5"
+            ],
+            "correctIndex": 1,
+            "hint": "A segunda atribuição usa o valor atual de x.",
+            "answer": "15. x inicia em 10 e é atualizado para 15 antes da escrita."
+          }
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "theme": "Operadores",
+      "piece": "Operadores",
+      "summary": "Cálculo, comparação e combinação de condições com precedência correta.",
+      "slides": [
+        {
+          "title": "Operadores aritméticos",
+          "kicker": "Aula 03 · Conceito 1",
+          "icon": "plus",
+          "lead": "Transformam números. A precedência segue a matemática: parênteses, depois × e ÷, por fim + e −.",
+          "points": [
+            "+ soma e − subtração.",
+            "* multiplicação e / divisão.",
+            "% (ou mod) devolve o resto: 7 % 2 = 1.",
+            "Parênteses eliminam ambiguidade: (8 + 2) * 3."
+          ],
+          "visual": {
+            "type": "stack",
+            "items": [
+              {
+                "title": "+",
+                "detail": "soma"
+              },
+              {
+                "title": "−",
+                "detail": "subtração"
+              },
+              {
+                "title": "×",
+                "detail": "produto"
+              },
+              {
+                "title": "÷",
+                "detail": "divisão"
+              },
+              {
+                "title": "%",
+                "detail": "resto"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Operadores relacionais",
+          "kicker": "Aula 03 · Conceito 2",
+          "icon": "plus",
+          "lead": "Comparam dois valores e produzem um resultado lógico — a base do bloco Se / Senão.",
+          "points": [
+            "> maior e < menor.",
+            ">= maior ou igual e <= menor ou igual.",
+            "== (ou =) testa igualdade; != (ou <>) testa diferença.",
+            "Idade >= 18 resulta em verdadeiro ou falso, nunca em um número."
+          ],
+          "visual": {
+            "type": "stack",
+            "items": [
+              {
+                "title": ">",
+                "detail": "maior que"
+              },
+              {
+                "title": "<",
+                "detail": "menor que"
+              },
+              {
+                "title": ">=",
+                "detail": "maior ou igual"
+              },
+              {
+                "title": "<=",
+                "detail": "menor ou igual"
+              },
+              {
+                "title": "==",
+                "detail": "igual"
+              },
+              {
+                "title": "!=",
+                "detail": "diferente"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Operadores lógicos",
+          "kicker": "Aula 03 · Conceito 3",
+          "icon": "plus",
+          "lead": "Combinam condições para expressar regras compostas.",
+          "points": [
+            "E (and): as duas condições precisam ser verdadeiras.",
+            "OU (or): basta uma das condições ser verdadeira.",
+            "NÃO (not): inverte o valor lógico.",
+            "Exemplo: (nota >= 7) E (faltas < 5)."
+          ],
+          "visual": {
+            "type": "stack",
+            "items": [
+              {
+                "title": "E",
+                "detail": "ambas verdadeiras"
+              },
+              {
+                "title": "OU",
+                "detail": "ao menos uma"
+              },
+              {
+                "title": "NÃO",
+                "detail": "inverte o valor"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Expressões compostas",
+          "kicker": "Aula 03 · Conceito 4",
+          "icon": "plus",
+          "lead": "Uma expressão reúne valores e operadores até produzir um único resultado. Avalie as partes internas primeiro.",
+          "points": [
+            "Aritmética: (10 + 5) * 2 → 30.",
+            "Relacional: idade >= 18 → verdadeiro ou falso.",
+            "Lógica: duas comparações unidas por E ou OU.",
+            "Avalie sempre as partes internas antes de combinar."
+          ],
+          "visual": {
+            "type": "stack",
+            "items": [
+              {
+                "title": "(nota >= 7) E (faltas < 5)",
+                "detail": "expressão composta"
+              },
+              {
+                "title": "verdadeiro E verdadeiro",
+                "detail": "cada lado"
+              },
+              {
+                "title": "resultado: verdadeiro",
+                "detail": "as duas condições passam"
+              }
+            ]
+          },
+          "snippet": "(nota >= 7) E (faltas < 5)"
+        },
+        {
+          "id": "a3-e1",
+          "title": "Precedência",
+          "kicker": "Aula 03 · Exercício 1",
+          "icon": "puzzle",
+          "lead": "Quanto vale (8 + 2) * 3 − 4 / 2?",
+          "points": [],
+          "visual": {
+            "type": "quiz",
+            "mark": "E1",
+            "label": "Exercício"
+          },
+          "exercise": {
+            "options": [
+              "28",
+              "26",
+              "30"
+            ],
+            "correctIndex": 0,
+            "hint": "Resolva parênteses, depois multiplicação e divisão, da esquerda para a direita.",
+            "answer": "28. (8 + 2) = 10 → 10 * 3 = 30 → 4 / 2 = 2 → 30 − 2 = 28."
+          }
+        },
+        {
+          "id": "a3-e2",
+          "title": "Comparação",
+          "kicker": "Aula 03 · Exercício 2",
+          "icon": "puzzle",
+          "lead": "Se x = 15, qual expressão é verdadeira?",
+          "points": [],
+          "visual": {
+            "type": "quiz",
+            "mark": "E2",
+            "label": "Exercício"
+          },
+          "exercise": {
+            "options": [
+              "X < 10",
+              "X >= 15",
+              "X == 20"
+            ],
+            "correctIndex": 1,
+            "hint": "Substitua x por 15 em cada alternativa.",
+            "answer": "B. 15 >= 15 é verdadeiro. As outras comparações são falsas."
+          }
+        },
+        {
+          "id": "a3-e3",
+          "title": "Condição composta",
+          "kicker": "Aula 03 · Exercício 3",
+          "icon": "puzzle",
+          "lead": "Nota = 8 e faltas = 3. A expressão (nota >= 7) E (faltas <= 5) é verdadeira ou falsa?",
+          "points": [],
+          "visual": {
+            "type": "quiz",
+            "mark": "E3",
+            "label": "Exercício"
+          },
+          "exercise": {
+            "options": [
+              "Verdadeira",
+              "Falsa"
+            ],
+            "correctIndex": 0,
+            "hint": "Avalie cada lado e só então aplique o E.",
+            "answer": "Verdadeira. 8 >= 7 e 3 <= 5 são ambos verdadeiros; E exige os dois."
+          }
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "theme": "Estruturas condicionais",
+      "piece": "Condicionais",
+      "summary": "Como o fluxo escolhe um caminho com se, senão e senão-se.",
+      "slides": [
+        {
+          "title": "Por que o fluxo decide",
+          "kicker": "Aula 04 · Conceito 1",
+          "icon": "filter",
+          "lead": "Sem decisão, o programa segue sempre o mesmo caminho. Condicionais tornam o comportamento dependente dos dados.",
+          "points": [
+            "A condição é uma expressão lógica.",
+            "Se for verdadeira, executa um bloco.",
+            "Se for falsa, ignora esse bloco ou segue o senão.",
+            "No canvas, o bloco Se / Senão cria dois caminhos."
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "icon": "check",
+              "title": "Sim",
+              "items": [
+                "A condição é verdadeira",
+                "Executa o bloco"
+              ]
+            },
+            "right": {
+              "icon": "play",
+              "title": "Não",
+              "items": [
+                "A condição é falsa",
+                "Segue em frente"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Se (if)",
+          "kicker": "Aula 04 · Conceito 2",
+          "icon": "filter",
+          "lead": "Testa uma única condição. O bloco interno só roda quando o teste é verdadeiro.",
+          "points": [
+            "A condição precisa resultar em verdadeiro ou falso.",
+            "Não use atribuição no lugar de comparação.",
+            "Se a condição for falsa, o fluxo continua depois do se.",
+            "Ideal para ações opcionais: só executar se houver dado."
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "icon": "check",
+              "title": "Sim",
+              "items": [
+                "A condição é verdadeira",
+                "Executa o bloco"
+              ]
+            },
+            "right": {
+              "icon": "play",
+              "title": "Não",
+              "items": [
+                "A condição é falsa",
+                "Segue em frente"
+              ]
+            }
+          },
+          "snippet": "Se (n > 0) então\n  escreva(\"positivo\")\nfimse"
+        },
+        {
+          "title": "Senão (else)",
+          "kicker": "Aula 04 · Conceito 3",
+          "icon": "filter",
+          "lead": "Garante um caminho quando a condição falha. Exatamente um dos dois blocos será executado.",
+          "points": [
+            "Caminho A: condição verdadeira.",
+            "Caminho B: condição falsa.",
+            "Evita deixar o caso contrário sem tratamento.",
+            "Exemplo clássico: maior de idade ou menor de idade."
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "icon": "check",
+              "title": "Sim",
+              "items": [
+                "A condição é verdadeira",
+                "Executa o bloco"
+              ]
+            },
+            "right": {
+              "icon": "flag",
+              "title": "Não",
+              "items": [
+                "A condição é falsa",
+                "Caminho senão"
+              ]
+            }
+          },
+          "snippet": "Se idade >= 18 então\n  escreva(\"adulto\")\nsenão\n  escreva(\"menor\")\nfimse"
+        },
+        {
+          "title": "Decisões encadeadas",
+          "kicker": "Aula 04 · Conceito 4",
+          "icon": "filter",
+          "lead": "Senão-se (else if) cobre várias faixas. Avalie do caso mais específico para o mais geral.",
+          "points": [
+            "A primeira condição verdadeira vence; as demais são ignoradas.",
+            "A ordem das faixas importa: >= 9 antes de >= 7.",
+            "O senão final captura tudo o que não entrou nas regras.",
+            "Não sobreponha intervalos de forma ambígua."
+          ],
+          "visual": {
+            "type": "stack",
+            "items": [
+              {
+                "title": "nota >= 9",
+                "detail": "A"
+              },
+              {
+                "title": "nota >= 7",
+                "detail": "B"
+              },
+              {
+                "title": "senão",
+                "detail": "C"
+              }
+            ]
+          },
+          "snippet": "Se nota >= 9 então \"A\"\nsenão se nota >= 7 então \"B\"\nsenão \"C\""
+        },
+        {
+          "id": "a4-e1",
+          "title": "Trace o caminho",
+          "kicker": "Aula 04 · Exercício 1",
+          "icon": "puzzle",
+          "lead": "Idade = 16. O que o programa escreve?\nse idade >= 18 então escreva(\"Adulto\") senão escreva(\"Menor\")",
+          "points": [],
+          "visual": {
+            "type": "quiz",
+            "mark": "E1",
+            "label": "Exercício"
+          },
+          "exercise": {
+            "options": [
+              "Adulto",
+              "Menor",
+              "Nada é escrito"
+            ],
+            "correctIndex": 1,
+            "hint": "16 >= 18 é falso, então o fluxo segue o senão.",
+            "answer": "Menor. A condição é falsa e o bloco senão é executado."
+          }
+        },
+        {
+          "id": "a4-e2",
+          "title": "Escreva a condição",
+          "kicker": "Aula 04 · Exercício 2",
+          "icon": "puzzle",
+          "lead": "Como testar se um número n é estritamente positivo?",
+          "points": [],
+          "visual": {
+            "type": "quiz",
+            "mark": "E2",
+            "label": "Exercício"
+          },
+          "exercise": {
+            "options": [
+              "Se (n != 0) então …",
+              "Se (n > 0) então …",
+              "Se (n >= 0) então …"
+            ],
+            "correctIndex": 1,
+            "hint": "Positivo significa maior que zero, não apenas diferente de zero.",
+            "answer": "Se (n > 0) então … — n != 0 também incluiria negativos, o que está incorreto."
+          }
+        },
+        {
+          "id": "a4-e3",
+          "title": "Corrija o critério",
+          "kicker": "Aula 04 · Exercício 3",
+          "icon": "puzzle",
+          "lead": "O desconto deveria valer para idade maior ou igual a 60, mas quem tem 60 anos nunca recebe. O teste usado é idade > 60. Qual o erro?",
+          "points": [],
+          "visual": {
+            "type": "quiz",
+            "mark": "E3",
+            "label": "Exercício"
+          },
+          "exercise": {
+            "options": [
+              "Trocar para idade >= 60, porque 60 fica de fora com >",
+              "Trocar para idade == 60, para acertar só esse valor",
+              "Manter idade > 60 e somar 1 à idade antes do teste"
+            ],
+            "correctIndex": 0,
+            "hint": "Compare > com >= no limite da faixa.",
+            "answer": "Troque para idade >= 60. Com > 60, o valor 60 fica de fora da regra."
+          }
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "theme": "Estruturas de repetição",
+      "piece": "Repetição",
+      "summary": "Quando usar enquanto e para, e como garantir que o loop termina.",
+      "slides": [
+        {
+          "title": "Por que repetir",
+          "kicker": "Aula 05 · Conceito 1",
+          "icon": "activity",
+          "lead": "Loops executam o mesmo bloco várias vezes, sem você duplicar código.",
+          "points": [
+            "Contar de 1 a 100.",
+            "Pedir senha até o valor ser válido.",
+            "Percorrer todos os itens de uma lista.",
+            "Se a quantidade de voltas é conhecida, prefira para."
+          ],
+          "visual": {
+            "type": "flow",
+            "items": [
+              "Repetir o bloco",
+              "Atualizar estado",
+              "Testar de novo"
+            ]
+          }
+        },
+        {
+          "title": "Enquanto (while)",
+          "kicker": "Aula 05 · Conceito 2",
+          "icon": "activity",
+          "lead": "Repete enquanto a condição permanecer verdadeira. Pode executar zero vezes.",
+          "points": [
+            "A condição é testada antes de cada volta.",
+            "Se já começa falsa, o corpo não roda.",
+            "É preciso alterar alguma variável dentro do corpo.",
+            "Condição que nunca fica falsa gera loop infinito."
+          ],
+          "visual": {
+            "type": "flow",
+            "items": [
+              "Enquanto condição",
+              "Corpo",
+              "Atualizar estado",
+              "Testar de novo"
+            ]
+          },
+          "snippet": "Enquanto n > 0 faça\n  escreva(n)\n  n ← n - 1\nfimenquanto"
+        },
+        {
+          "title": "Para (for)",
+          "kicker": "Aula 05 · Conceito 3",
+          "icon": "activity",
+          "lead": "Usa um contador com início, fim e passo. Adequado quando o intervalo é conhecido.",
+          "points": [
+            "O contador começa no valor inicial.",
+            "A cada volta, avança até atingir o limite.",
+            "Os extremos entram na contagem: de 1 até 5 são 5 voltas.",
+            "Evite alterar o contador manualmente no corpo."
+          ],
+          "visual": {
+            "type": "flow",
+            "items": [
+              "Para i de 1 até n",
+              "Corpo",
+              "Atualizar i",
+              "Testar de novo"
+            ]
+          },
+          "snippet": "Para i de 1 até 10 faça\n  escreva(i)\nfimpara"
+        },
+        {
+          "title": "Controle de término",
+          "kicker": "Aula 05 · Conceito 4",
+          "icon": "activity",
+          "lead": "Todo loop precisa de um critério claro de parada. Sem ele, a execução não devolve o controle.",
+          "points": [
+            "While: a condição deve se tornar falsa em algum momento.",
+            "For: o contador chega ao limite e encerra.",
+            "Atualize o estado no corpo — senão a condição não muda.",
+            "Teste com valores pequenos antes de ampliar o intervalo."
+          ],
+          "visual": {
+            "type": "flow",
+            "items": [
+              "Condição de parada",
+              "Corpo",
+              "Atualizar estado",
+              "Testar de novo"
+            ]
+          }
+        },
+        {
+          "id": "a5-e1",
+          "title": "Quantas voltas",
+          "kicker": "Aula 05 · Exercício 1",
+          "icon": "puzzle",
+          "lead": "Quantas vezes o corpo executa?\npara i de 1 até 5 faça\n  escreva(i)\nfimpara",
+          "points": [],
+          "visual": {
+            "type": "quiz",
+            "mark": "E1",
+            "label": "Exercício"
+          },
+          "exercise": {
+            "options": [
+              "4 vezes",
+              "5 vezes",
+              "6 vezes"
+            ],
+            "correctIndex": 1,
+            "hint": "Inclua o valor inicial e o valor final.",
+            "answer": "5 vezes. i assume 1, 2, 3, 4 e 5."
+          }
+        },
+        {
+          "id": "a5-e2",
+          "title": "Complete o acumulador",
+          "kicker": "Aula 05 · Exercício 2",
+          "icon": "puzzle",
+          "lead": "Complete para somar 1 + 2 + … + 10:\nsoma ← 0\npara i de ___ até ___ faça\n  soma ← soma + i\nfimpara",
+          "points": [],
+          "visual": {
+            "type": "quiz",
+            "mark": "E2",
+            "label": "Exercício"
+          },
+          "exercise": {
+            "options": [
+              "Para i de 0 até 10",
+              "Para i de 1 até 10",
+              "Para i de 1 até 9"
+            ],
+            "correctIndex": 1,
+            "hint": "O contador percorre todos os termos da soma.",
+            "answer": "Para i de 1 até 10. Ao final, soma = 55."
+          }
+        },
+        {
+          "id": "a5-e3",
+          "title": "Trace a saída",
+          "kicker": "Aula 05 · Exercício 3",
+          "icon": "puzzle",
+          "lead": "O que é escrito?\nn ← 3\nenquanto n > 0 faça\n  escreva(n)\n  n ← n - 1\nfimenquanto",
+          "points": [],
+          "visual": {
+            "type": "quiz",
+            "mark": "E3",
+            "label": "Exercício"
+          },
+          "exercise": {
+            "options": [
+              "3, 2, 1, 0",
+              "3, 2, 1",
+              "3, 2"
+            ],
+            "correctIndex": 1,
+            "hint": "Acompanhe n a cada volta até a condição falhar.",
+            "answer": "3, depois 2, depois 1. Quando n chega a 0, o enquanto encerra."
+          }
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "theme": "Listas",
+      "piece": "Listas",
+      "summary": "Listas indexadas, acesso por posição e tabelas de duas dimensões.",
+      "slides": [
+        {
+          "title": "O que é um vetor",
+          "kicker": "Aula 06 · Conceito 1",
+          "icon": "list",
+          "lead": "Vetor (array) é uma coleção ordenada de valores do mesmo tipo, referenciada por um único nome.",
+          "points": [
+            "Um nome, várias posições.",
+            "A ordem é estável: o primeiro item permanece o primeiro.",
+            "O índice começa em 0 na maioria das linguagens e no Logic Flow.",
+            "Exemplo: notas ← [7, 8, 9, 6]."
+          ],
+          "visual": {
+            "type": "table",
+            "name": "nomes",
+            "columns": [
+              "[0]",
+              "[1]",
+              "[2]"
+            ],
+            "rows": [
+              [
+                "Ana",
+                "Bia",
+                "Caio"
+              ]
+            ]
+          },
+          "snippet": "Notas ← [7, 8, 9, 6]"
+        },
+        {
+          "title": "Índices",
+          "kicker": "Aula 06 · Conceito 2",
+          "icon": "list",
+          "lead": "O índice é o endereço da posição. O primeiro elemento está em [0], nunca em [1].",
+          "points": [
+            "Notas[0] → 7, o primeiro valor.",
+            "Notas[1] → 8, o segundo valor.",
+            "O último índice é tamanho − 1.",
+            "Acessar um índice inexistente causa erro."
+          ],
+          "visual": {
+            "type": "table",
+            "name": "nomes[1] → Bia",
+            "columns": [
+              "[0]",
+              "[1]",
+              "[2]"
+            ],
+            "rows": [
+              [
+                "Ana",
+                "Bia",
+                "Caio"
+              ]
+            ],
+            "highlightRows": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "Matrizes",
+          "kicker": "Aula 06 · Conceito 3",
+          "icon": "list",
+          "lead": "Matriz é um vetor de vetores: uma tabela endereçada por linha e coluna.",
+          "points": [
+            "Acesso no formato tabela[linha][coluna].",
+            "A primeira linha é [0]; a primeira coluna também.",
+            "Útil para grades, mapas e planilhas.",
+            "Mantenha todas as linhas com o mesmo número de colunas."
+          ],
+          "visual": {
+            "type": "table",
+            "name": "mat · mat[1][0] = 3",
+            "columns": [
+              "[0]",
+              "[1]"
+            ],
+            "rows": [
+              [
+                "1",
+                "2"
+              ],
+              [
+                "3",
+                "4"
+              ],
+              [
+                "5",
+                "6"
+              ]
+            ],
+            "highlightRows": [
+              1
+            ]
+          },
+          "snippet": "Mat[1][0]  // linha 1, coluna 0"
+        },
+        {
+          "title": "Percorrendo a lista",
+          "kicker": "Aula 06 · Conceito 4",
+          "icon": "list",
+          "lead": "Loops e vetores se combinam: o contador vira o índice de cada posição. Você percorre a lista sem repetir o código.",
+          "points": [
+            "O for vai de 0 até tamanho − 1.",
+            "Lista[i] lê o elemento da volta atual.",
+            "Para cada item em lista percorre sem gerenciar o índice.",
+            "No editor, o bloco Repetir percorre a lista criada em Lista."
+          ],
+          "visual": {
+            "type": "flow",
+            "items": [
+              "i = 0 → lista[0]",
+              "i = 1 → lista[1]",
+              "i = 2 → lista[2]"
+            ]
+          },
+          "snippet": "Para i de 0 até tamanho(lista) - 1 faça\n  escreva(lista[i])\nfimpara"
+        },
+        {
+          "id": "a6-e1",
+          "title": "Acesse o elemento",
+          "kicker": "Aula 06 · Exercício 1",
+          "icon": "puzzle",
+          "lead": "Dado nomes ← [\"Ana\", \"Bia\", \"Caio\"], qual é o valor de nomes[1]?",
+          "points": [],
+          "visual": {
+            "type": "quiz",
+            "mark": "E1",
+            "label": "Exercício"
+          },
+          "exercise": {
+            "options": [
+              "\"Ana\"",
+              "\"Bia\"",
+              "\"Caio\""
+            ],
+            "correctIndex": 1,
+            "hint": "O índice 0 corresponde ao primeiro nome.",
+            "answer": "\"Bia\". O índice 1 é a segunda posição. O primeiro item, \"Ana\", está em nomes[0]."
+          }
+        },
+        {
+          "id": "a6-e2",
+          "title": "Tamanho e último índice",
+          "kicker": "Aula 06 · Exercício 2",
+          "icon": "puzzle",
+          "lead": "Valores ← [10, 20, 30, 40, 50]. Quantos itens há e qual o índice do último?",
+          "points": [],
+          "visual": {
+            "type": "quiz",
+            "mark": "E2",
+            "label": "Exercício"
+          },
+          "exercise": {
+            "options": [
+              "5 itens; o último índice é 4",
+              "5 itens; o último índice é 5",
+              "4 itens; o último índice é 4"
+            ],
+            "correctIndex": 0,
+            "hint": "Com n elementos, os índices válidos vão de 0 até n − 1.",
+            "answer": "5 itens. O último índice é 4, e valores[4] = 50."
+          }
+        },
+        {
+          "id": "a6-e3",
+          "title": "Leitura em matriz",
+          "kicker": "Aula 06 · Exercício 3",
+          "icon": "puzzle",
+          "lead": "Em mat ← [[1, 2], [3, 4], [5, 6]], quanto vale mat[1][0]?",
+          "points": [],
+          "visual": {
+            "type": "quiz",
+            "mark": "E3",
+            "label": "Exercício"
+          },
+          "exercise": {
+            "options": [
+              "1",
+              "3",
+              "4"
+            ],
+            "correctIndex": 1,
+            "hint": "Primeiro selecione a linha, depois a coluna.",
+            "answer": "3. mat[1] é [3, 4]; o índice 0 dessa linha é 3."
+          }
+        }
+      ]
+    }
+  ]
+};
+
+
+(function () {
+  const storage = COURSE.storageKey || "lf-m2";
+  const STORAGE_THEME = `${storage}-theme`;
+  const STORAGE_PROGRESS = `${storage}-progress`;
+  const STORAGE_SIDEBAR = `${storage}-sidebar`;
+
+  const els = {
+    app: document.getElementById("app"),
+    sidebar: document.getElementById("sidebar"),
+    hideSidebarBtn: document.getElementById("hide-sidebar-btn"),
+    nav: document.getElementById("lesson-nav"),
+    stage: document.getElementById("stage"),
+    crumb: document.getElementById("crumb"),
+    footer: document.getElementById("footer"),
+    footerMeta: document.getElementById("footer-meta"),
+    progress: document.getElementById("progress-fill"),
+    prev: document.getElementById("prev-btn"),
+    next: document.getElementById("next-btn"),
+    fabPrev: document.getElementById("fab-prev"),
+    fabNext: document.getElementById("fab-next"),
+    indexBtn: document.getElementById("index-btn"),
+    menuBtn: document.getElementById("menu-btn"),
+    themeBtn: document.getElementById("theme-btn"),
+    fsBtn: document.getElementById("fs-btn"),
+    scrim: document.getElementById("scrim"),
+  };
+
+  const state = {
+    view: "catalog",
+    lesson: 0,
+    slide: 0,
+  };
+
+  function escapeHtml(value) {
+    return String(value)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  function delayStyle(index) {
+    return `style="animation-delay:${index * 0.08}s"`;
+  }
+
+  const ICONS = {
+    database:
+      '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+    table:
+      '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/>',
+    users:
+      '<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.2"/><path d="M16 19a4.5 4.5 0 0 0 5-4.2"/>',
+    list: '<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',
+    tag: '<path d="M12 4 20 12l-8 8-8-8V4z"/><circle cx="9" cy="9" r="1.2"/>',
+    calendar:
+      '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    flag: '<path d="M5 21V4m0 0h11l-2 3.5L16 11H5"/>',
+    filter: '<path d="M4 5h16l-6 8v5l-4 2v-7z"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="M11.5 12.5 21 3m-5 1 4 4"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7L12.7 18"/>',
+    spark:
+      '<path d="M12 3v4M12 17v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M3 12h4M17 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/>',
+    book: '<path d="M4 5a3 3 0 0 1 3-1h13v16H7a3 3 0 0 0-3 3z"/><path d="M7 4v16"/>',
+    sheet: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+    shield: '<path d="M12 3 5 6v6c0 4 3 6.5 7 9 4-2.5 7-5 7-9V6z"/>',
+    folder: '<path d="M3 7h6l2 2h10v11H3z"/><path d="M3 7V5h5l2 2"/>',
+    puzzle:
+      '<path d="M8 4h4a2 2 0 1 1 4 0h2v4a2 2 0 1 1 0 4v6H8v-4a2 2 0 1 0-4 0H4V8h4a2 2 0 1 0 0-4z"/>',
+    chart: '<path d="M4 20V5M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-8"/>',
+    code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/>',
+    eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    sort: '<path d="M8 6v12M5 9l3-3 3 3M16 18V6m3 9-3 3-3-3"/>',
+    layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+    join: '<circle cx="6" cy="8" r="2.5"/><circle cx="6" cy="16" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.3 8.8 15.5 11.4M8.3 15.2l7.2-2.6"/>',
+    map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+    hash: '<path d="M5 9h14M5 15h14M9 4 7 20M17 4l-2 16"/>',
+    play: '<path d="m7 4 13 8L7 20z"/>',
+    brain:
+      '<path d="M8 8a3 3 0 0 1 3-3 3 3 0 0 1 5.2 2A3 3 0 0 1 19 10c0 4-3 8-7 8s-7-4-7-8a3 3 0 0 1 3-2z"/>',
+    warning: '<path d="M12 3 2 20h20z"/><path d="M12 9v5M12 17h.01"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    activity: '<path d="M4 14h4l2-6 4 12 2-6h4"/>',
+  };
+
+  const LESSON_ICONS = {
+    1: "brain",
+    2: "hash",
+    3: "plus",
+    4: "filter",
+    5: "activity",
+    6: "list",
+  };
+
+  const STACK_ICONS = ["database", "search", "link", "shield", "table", "key"];
+
+  function icon(name) {
+    const inner = ICONS[name];
+    if (!inner) return "";
+    return `<svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">${inner}</svg>`;
+  }
+
+  function slideIconName(slide, lesson) {
+    return slide.icon || LESSON_ICONS[lesson.number] || "spark";
+  }
+
+  function pointText(point) {
+    return typeof point === "string" ? point : point.text;
+  }
+
+  function pointIcon(point, fallback) {
+    return typeof point === "string" ? fallback : point.icon || fallback;
+  }
+
+  function miniTable(name, columns, rows, headingIcon) {
+    return `
+      <div class="db">
+        <header>${icon(headingIcon)}<span>${escapeHtml(name)}</span></header>
+        <table>
+          <thead><tr>${columns.map((col) => `<th>${escapeHtml(col)}</th>`).join("")}</tr></thead>
+          <tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
+        </table>
+      </div>`;
+  }
+
+  function renderVisual(visual) {
+    if (!visual) return "";
+    const wrap = (html) => `<div class="visual-inner">${html}</div>`;
+
+    if (visual.type === "project") {
+      return wrap(`
+        <div class="project-board">
+          ${miniTable("pessoas", visual.people.columns, visual.people.rows, "users")}
+          ${miniTable("atividades", visual.activities.columns, visual.activities.rows, "list")}
+          <div class="pill-groups">
+            <div>
+              <p class="pill-label">${icon("tag")}<span>Categorias</span></p>
+              <div class="pills">${visual.categories.map((item) => `<span class="pill">${escapeHtml(item)}</span>`).join("")}</div>
+            </div>
+            <div>
+              <p class="pill-label">${icon("flag")}<span>Status</span></p>
+              <div class="pills">${visual.statuses.map((item) => `<span class="pill">${escapeHtml(item)}</span>`).join("")}</div>
+            </div>
+          </div>
+        </div>`);
+    }
+
+    if (visual.type === "stack") {
+      return wrap(
+        `<div class="v-stack">${visual.items
+          .map(
+            (item, i) => `
+            <div class="v-card" ${delayStyle(i)}>
+              <span class="v-index">${icon(item.icon || STACK_ICONS[i % STACK_ICONS.length])}</span>
+              <div>
+                <p>${escapeHtml(item.title)}</p>
+                ${item.detail ? `<small>${escapeHtml(item.detail)}</small>` : ""}
+              </div>
+            </div>`,
+          )
+          .join("")}</div>`,
+      );
+    }
+
+    if (visual.type === "compare") {
+      const pane = (side, i, fallbackIcon) => `
+        <div class="v-pane" ${delayStyle(i)}>
+          <h3>${icon(side.icon || fallbackIcon)}<span>${escapeHtml(side.title)}</span></h3>
+          <ul>${side.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+        </div>`;
+      return wrap(`<div class="v-compare">${pane(visual.left, 0, "sheet")}${pane(visual.right, 1, "database")}</div>`);
+    }
+
+    if (visual.type === "table") {
+      const key = visual.key;
+      const highlight = new Set(visual.highlightRows || []);
+      const dim = visual.dimOthers;
+      return wrap(`
+        <div class="db">
+          <header>${icon("table")}<span>${escapeHtml(visual.name)}</span></header>
+          <table>
+            <thead>
+              <tr>${visual.columns
+                .map((col) => `<th class="${col === key ? "is-key" : ""}">${escapeHtml(col)}</th>`)
+                .join("")}</tr>
+            </thead>
+            <tbody>
+              ${visual.rows
+                .map((row, i) => {
+                  const on = highlight.has(i);
+                  const cls = dim ? (on ? "is-on" : "is-off") : on ? "is-on" : "";
+                  return `<tr class="${cls}">${row
+                    .map((cell, c) => `<td class="${visual.columns[c] === key ? "is-key" : ""}">${escapeHtml(cell)}</td>`)
+                    .join("")}</tr>`;
+                })
+                .join("")}
+            </tbody>
+          </table>
+        </div>`);
+    }
+
+    if (visual.type === "types") {
+      return wrap(
+        `<div class="types">${visual.items
+          .map(
+            (item, i) => `
+            <div class="type-card" ${delayStyle(i)}>
+              <b>${icon(["sheet", "hash", "calendar", "check"][i] || "hash")}${escapeHtml(item.name)}</b>
+              <code>${escapeHtml(item.sample)}</code>
+              <span>${escapeHtml(item.hint)}</span>
+            </div>`,
+          )
+          .join("")}</div>`,
+      );
+    }
+
+    if (visual.type === "flow") {
+      return wrap(
+        `<div class="flow">${visual.items
+          .map((item, i) => {
+            const node = `<div class="node" ${delayStyle(i)}>${icon("play")}<strong>${escapeHtml(item)}</strong></div>`;
+            const arrow = i < visual.items.length - 1 ? `<span class="arrow">→</span>` : "";
+            return node + arrow;
+          })
+          .join("")}</div>`,
+      );
+    }
+
+    if (visual.type === "rel") {
+      return wrap(`
+        <div class="rel">
+          <div class="rel-row">
+            ${visual.left.map((n, i) => `<div class="node gold" ${delayStyle(i)}>${icon("users")}<strong>${escapeHtml(n.title)}</strong><small>${escapeHtml(n.detail || "")}</small></div>`).join("")}
+            <span class="arrow">→</span>
+            ${visual.right.map((n, i) => `<div class="node" ${delayStyle(i + 1)}>${icon("list")}<strong>${escapeHtml(n.title)}</strong><small>${escapeHtml(n.detail || "")}</small></div>`).join("")}
+          </div>
+          ${visual.label ? `<p style="color:rgba(255,255,255,.45);font-size:.78rem">${escapeHtml(visual.label)}</p>` : ""}
+        </div>`);
+    }
+
+    if (visual.type === "rel-1") {
+      return wrap(`
+        <div class="rel">
+          <div class="rel-row">
+            <div class="node gold">${icon("users")}<strong>${escapeHtml(visual.left.title)}</strong><small>${escapeHtml(visual.left.detail)}</small></div>
+            <span class="arrow">↔</span>
+            <div class="node">${icon("key")}<strong>${escapeHtml(visual.right.title)}</strong><small>${escapeHtml(visual.right.detail)}</small></div>
+          </div>
+        </div>`);
+    }
+
+    if (visual.type === "rel-n") {
+      return wrap(`
+        <div class="rel">
+          <div class="node gold">${icon("users")}<strong>${escapeHtml(visual.parent.title)}</strong><small>${escapeHtml(visual.parent.detail || "")}</small></div>
+          <span class="arrow">↓ 1 : N</span>
+          <div class="rel-row">
+            ${visual.children
+              .map((child, i) => `<div class="node" ${delayStyle(i)}>${icon("list")}<strong>${escapeHtml(child.title)}</strong></div>`)
+              .join("")}
+          </div>
+        </div>`);
+    }
+
+    if (visual.type === "rel-nn") {
+      return wrap(`
+        <div class="rel">
+          <div class="rel-row">
+            ${visual.left.map((n, i) => `<div class="node gold" ${delayStyle(i)}>${icon("list")}<strong>${escapeHtml(n.title)}</strong></div>`).join("")}
+          </div>
+          <span class="arrow">N : N</span>
+          <div class="rel-row">
+            ${visual.right.map((n, i) => `<div class="node" ${delayStyle(i)}>${icon("tag")}<strong>${escapeHtml(n.title)}</strong></div>`).join("")}
+          </div>
+        </div>`);
+    }
+
+    if (visual.type === "model") {
+      return wrap(
+        `<div class="model">${visual.rows
+          .map(
+            (row, r) => `
+            <div class="model-line">
+              ${row
+                .map(
+                  (node, i) =>
+                    `<div class="node ${r === 0 ? "gold" : ""}" ${delayStyle(r + i)}>${icon(node.icon || "table")}<strong>${escapeHtml(node.title)}</strong><small>${escapeHtml(node.detail || "")}</small></div>`,
+                )
+                .join('<span class="arrow">→</span>')}
+            </div>
+            ${r < visual.rows.length - 1 ? '<span class="arrow">↓</span>' : ""}`,
+          )
+          .join("")}</div>`,
+      );
+    }
+
+    if (visual.type === "kpis") {
+      return wrap(
+        `<div class="kpis">${visual.items
+          .map(
+            (item, i) => `
+            <div class="kpi" ${delayStyle(i)}>
+              ${icon(item.icon || "chart")}
+              <b>${escapeHtml(item.value)}</b>
+              <span>${escapeHtml(item.label)}</span>
+            </div>`,
+          )
+          .join("")}</div>`,
+      );
+    }
+
+    if (visual.type === "bars") {
+      return wrap(
+        `<div class="bars">${visual.items
+          .map(
+            (item, i) => `
+            <div class="bar-row" ${delayStyle(i)}>
+              <span><b>${escapeHtml(item.label)}</b><b>${escapeHtml(item.value)}</b></span>
+              <div class="bar"><i style="width:${escapeHtml(item.width)}"></i></div>
+            </div>`,
+          )
+          .join("")}</div>`,
+      );
+    }
+
+    if (visual.type === "ticket") {
+      return wrap(`
+        <div class="ticket">
+          <p>${icon("join")}<span>${escapeHtml(visual.kicker)}</span></p>
+          <h3>${escapeHtml(visual.title)}</h3>
+          <ul>${visual.items.map((item) => `<li>— ${escapeHtml(item)}</li>`).join("")}</ul>
+        </div>`);
+    }
+
+    if (visual.type === "chat") {
+      return wrap(
+        `<div class="chat">${visual.messages
+          .map(
+            (msg, i) => `<div class="bubble ${msg.role}" ${delayStyle(i)}>${icon(msg.role === "user" ? "users" : "spark")}<span>${escapeHtml(msg.text)}</span></div>`,
+          )
+          .join("")}</div>`,
+      );
+    }
+
+    if (visual.type === "practice") {
+      return wrap(`
+        <div class="v-stack">
+          <div class="v-card" style="animation-delay:0s">
+            <span class="v-index">${icon("puzzle")}</span>
+            <div>
+              <p>Peça ${escapeHtml(visual.piece)}</p>
+              <small>Prática no projeto</small>
+            </div>
+          </div>
+          ${visual.steps
+            .map(
+              (step, i) => `
+              <div class="v-card" ${delayStyle(i + 1)}>
+                <span class="v-index">${i + 1}</span>
+                <div><p>${escapeHtml(step)}</p></div>
+              </div>`,
+            )
+            .join("")}
+        </div>`);
+    }
+
+    if (visual.type === "quiz") {
+      return wrap(`
+        <div class="lf-mark">
+          <div class="big">${escapeHtml(visual.mark || "Ex")}</div>
+          <p>${escapeHtml(visual.label || "Exercício")}</p>
+        </div>`);
+    }
+
+    return "";
+  }
+
+  function renderCatalog() {
+    els.stage.innerHTML = `
+      <section class="catalog enter">
+        <div class="catalog-visual">
+          <div class="visual-glow"></div>
+          <div class="lf-mark">
+            <div class="big">${escapeHtml(COURSE.catalogMark || "M1")}</div>
+            <p>${escapeHtml(COURSE.catalogMarkSub || COURSE.module)}</p>
+          </div>
+        </div>
+        <div class="catalog-copy">
+          <p class="kicker">${icon(COURSE.catalogIcon || "brain")}<span>${escapeHtml(COURSE.module)} · ${COURSE.lessons.length} aulas</span></p>
+          <h1>${escapeHtml(COURSE.title)}</h1>
+          <p class="lead">${escapeHtml(COURSE.subtitle)}</p>
+          <p class="lead">${escapeHtml(COURSE.catalogLead || "")}</p>
+          <button class="btn" id="start-btn" type="button">Começar aula 01</button>
+          <p class="hint-keys">Navegue com <kbd>←</kbd> <kbd>→</kbd> · índice com <kbd>Esc</kbd></p>
+          <div class="piece-grid">
+            ${COURSE.lessons
+              .map(
+                (lesson) => `
+                <button class="piece-chip" type="button" data-open-lesson="${lesson.number - 1}">
+                  <span>${String(lesson.number).padStart(2, "0")}</span>
+                  <b>${escapeHtml(lesson.piece)}</b>
+                </button>`,
+              )
+              .join("")}
+          </div>
+        </div>
+      </section>`;
+
+    document.getElementById("start-btn").addEventListener("click", () => openLesson(0, 0));
+    els.stage.querySelectorAll("[data-open-lesson]").forEach((btn) => {
+      btn.addEventListener("click", () => openLesson(Number(btn.dataset.openLesson), 0));
+    });
+  }
+
+  const STORAGE_QUIZ = `${storage}-quiz`;
+  const quizAnswers = JSON.parse(localStorage.getItem(STORAGE_QUIZ) || "{}");
+
+  function saveQuiz() {
+    localStorage.setItem(STORAGE_QUIZ, JSON.stringify(quizAnswers));
+  }
+
+  function renderQuizBody(slide) {
+    const chosen = quizAnswers[slide.id];
+    const answered = typeof chosen === "number";
+    const options = slide.exercise.options
+      .map((opt, i) => {
+        let cls = "quiz-option";
+        if (answered) {
+          if (i === slide.exercise.correctIndex) cls += " is-correct";
+          else if (i === chosen) cls += " is-wrong";
+        }
+        return `<button class="${cls}" type="button" data-index="${i}" ${answered ? "disabled" : ""}>${escapeHtml(opt)}</button>`;
+      })
+      .join("");
+    let feedback = "";
+    if (answered) {
+      const ok = chosen === slide.exercise.correctIndex;
+      feedback = `<div class="quiz-feedback ${ok ? "ok" : "no"}">
+        <strong>${ok ? "Certo." : "Ainda não."}</strong>
+        <p>${escapeHtml(slide.exercise.answer)}</p>
+        ${ok ? "" : `<p class="quiz-hint">Dica: ${escapeHtml(slide.exercise.hint)}</p>`}
+      </div>`;
+    }
+    return `<div class="quiz">${options}${feedback}</div>`;
+  }
+
+  function bindQuiz(slide) {
+    if (typeof quizAnswers[slide.id] === "number") return;
+    els.stage.querySelectorAll(".quiz-option").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        quizAnswers[slide.id] = Number(btn.dataset.index);
+        saveQuiz();
+        renderSlide();
+      });
+    });
+  }
+
+  function renderSlide() {
+    const lesson = COURSE.lessons[state.lesson];
+    const slide = lesson.slides[state.slide];
+    const fallbackIcon = slideIconName(slide, lesson);
+    const snippet = slide.snippet
+      ? `<pre class="snippet">${icon("code")}<code>${escapeHtml(slide.snippet)}</code></pre>`
+      : "";
+    const practice = slide.practice
+      ? `<div class="practice-note">${icon("puzzle")}<div><strong>${escapeHtml(lesson.piece)}</strong><p>${escapeHtml(slide.practice)}</p></div></div>`
+      : "";
+    const points = slide.exercise
+      ? renderQuizBody(slide)
+      : `<ul class="points">
+            ${(slide.points || [])
+              .map((point) => `<li>${icon(pointIcon(point, fallbackIcon))}<span>${escapeHtml(pointText(point))}</span></li>`)
+              .join("")}
+          </ul>
+          ${snippet}
+          ${practice}`;
+
+    els.stage.innerHTML = `
+      <article class="slide enter">
+        <div class="visual">
+          <div class="visual-glow"></div>
+          ${renderVisual(slide.visual)}
+        </div>
+        <div class="content">
+          <p class="kicker">${icon(slide.exercise ? "puzzle" : fallbackIcon)}<span>${escapeHtml(slide.kicker)}</span></p>
+          <h2>${escapeHtml(slide.title)}</h2>
+          <p class="lead">${escapeHtml(slide.lead)}</p>
+          ${points}
+        </div>
+      </article>`;
+
+    if (slide.exercise) bindQuiz(slide);
+  }
+
+  function slideKind(slide) {
+    if (slide.exercise) return "Exercício";
+    if (slide.practice) return "Prática";
+    if (/encerramento/i.test(slide.kicker || "")) return "Encerramento";
+    return "Teoria";
+  }
+
+  function topicTitle(slide, lesson) {
+    if (slide.exercise) return `Exercício · ${slide.title}`;
+    if (slide.practice) return `Prática · ${lesson.piece}`;
+    return slide.title;
+  }
+
+  function groupedSlides(lesson) {
+    const groups = [];
+    lesson.slides.forEach((slide, slideIndex) => {
+      const kind = slideKind(slide);
+      const last = groups[groups.length - 1];
+      if (!last || last.kind !== kind) groups.push({ kind, items: [{ slide, slideIndex }] });
+      else last.items.push({ slide, slideIndex });
+    });
+    return groups;
+  }
+
+  function buildNav() {
+    const scroll = els.nav.scrollTop;
+    const chevron = `
+      <svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>`;
+
+    els.nav.innerHTML = COURSE.lessons
+      .map((lesson, lessonIndex) => {
+        const current = state.view === "lesson" && state.lesson === lessonIndex;
+        const total = lesson.slides.length;
+        const position = current ? state.slide + 1 : 0;
+        const groups = groupedSlides(lesson)
+          .map((group) => {
+            const buttons = group.items
+              .map(({ slide, slideIndex }) => {
+                const active = current && state.slide === slideIndex;
+                const practice = slide.practice || slide.exercise ? " practice" : "";
+                return `
+                  <button
+                    class="topic-btn${practice}${active ? " active" : ""}"
+                    type="button"
+                    data-lesson="${lessonIndex}"
+                    data-slide="${slideIndex}"
+                  >
+                    <span class="topic-dot"></span>
+                    <span>${escapeHtml(topicTitle(slide, lesson))}</span>
+                  </button>`;
+              })
+              .join("");
+            return `
+              <div class="acc-group">
+                <p class="acc-label">${escapeHtml(group.kind)}</p>
+                ${buttons}
+              </div>`;
+          })
+          .join("");
+
+        return `
+          <details class="acc-item${current ? " current" : ""}" data-lesson="${lessonIndex}" ${current ? "open" : ""}>
+            <summary>
+              <span class="acc-num">${icon(LESSON_ICONS[lesson.number])}<span>${String(lesson.number).padStart(2, "0")}</span></span>
+              <span class="acc-copy">
+                <span class="acc-title">${escapeHtml(lesson.theme)}</span>
+                <span class="acc-meta">
+                  <span class="acc-count">${position}/${total}</span>
+                </span>
+              </span>
+              ${chevron}
+            </summary>
+            <div class="acc-panel">${groups}</div>
+          </details>`;
+      })
+      .join("");
+
+    els.nav.querySelectorAll("details.acc-item").forEach((item) => {
+      const summary = item.querySelector("summary");
+      summary.addEventListener("click", (event) => {
+        const lessonIndex = Number(item.dataset.lesson);
+        const isCurrent = state.view === "lesson" && state.lesson === lessonIndex;
+        if (isCurrent) return;
+        event.preventDefault();
+        openLesson(lessonIndex, 0);
+      });
+      item.addEventListener("toggle", () => {
+        if (!item.open) return;
+        els.nav.querySelectorAll("details.acc-item").forEach((other) => {
+          if (other !== item) other.open = false;
+        });
+      });
+    });
+
+    els.nav.querySelectorAll(".topic-btn").forEach((btn) => {
+      btn.addEventListener("click", (event) => {
+        event.preventDefault();
+        openLesson(Number(btn.dataset.lesson), Number(btn.dataset.slide));
+        closeSidebar();
+      });
+    });
+
+    els.nav.scrollTop = scroll;
+    const activeTopic = els.nav.querySelector(".topic-btn.active");
+    if (activeTopic) activeTopic.scrollIntoView({ block: "nearest" });
+  }
+
+  function currentTotal() {
+    return COURSE.lessons[state.lesson].slides.length;
+  }
+
+  function atStart() {
+    return state.view === "catalog" || (state.lesson === 0 && state.slide === 0);
+  }
+
+  function atEnd() {
+    return (
+      state.view === "lesson" &&
+      state.lesson === COURSE.lessons.length - 1 &&
+      state.slide === currentTotal() - 1
+    );
+  }
+
+  function updateChrome() {
+    const catalog = state.view === "catalog";
+    els.footer.hidden = catalog;
+    els.fabPrev.hidden = catalog;
+    els.fabNext.hidden = catalog;
+    els.fabPrev.classList.toggle("is-hidden", catalog);
+    els.fabNext.classList.toggle("is-hidden", catalog);
+    els.indexBtn.classList.toggle("active", catalog);
+
+    if (catalog) {
+      els.crumb.textContent = "Visão geral";
+      return;
+    }
+
+    const lesson = COURSE.lessons[state.lesson];
+    const total = currentTotal();
+    const index = state.slide + 1;
+    const kind = slideKind(lesson.slides[state.slide]);
+    els.crumb.textContent = `Aula ${String(lesson.number).padStart(2, "0")} · ${lesson.theme}`;
+    els.footerMeta.textContent = `${kind} · ${index} de ${total} · 🧩 ${lesson.piece}`;
+    els.progress.style.width = `${(index / total) * 100}%`;
+
+    const first = state.lesson === 0 && state.slide === 0;
+    const nextSlide = lesson.slides[state.slide + 1];
+    els.prev.disabled = first;
+    els.fabPrev.disabled = first;
+    els.next.textContent = atEnd()
+      ? "Índice"
+      : state.slide === total - 1
+        ? "Próxima aula"
+        : nextSlide?.practice
+          ? "Prática"
+          : "Próximo";
+  }
+
+  function persist() {
+    localStorage.setItem(STORAGE_PROGRESS, JSON.stringify(state));
+  }
+
+  function syncHash() {
+    if (state.view === "catalog") {
+      history.replaceState(null, "", "#/");
+      return;
+    }
+    history.replaceState(null, "", `#/${state.lesson + 1}/${state.slide + 1}`);
+  }
+
+  function paint() {
+    if (state.view === "catalog") renderCatalog();
+    else renderSlide();
+    buildNav();
+    updateChrome();
+    persist();
+    syncHash();
+  }
+
+  function openCatalog() {
+    state.view = "catalog";
+    paint();
+  }
+
+  function openLesson(lessonIndex, slideIndex) {
+    state.view = "lesson";
+    state.lesson = lessonIndex;
+    state.slide = slideIndex;
+    paint();
+  }
+
+  function next() {
+    if (state.view === "catalog") {
+      openLesson(0, 0);
+      return;
+    }
+    if (state.slide < currentTotal() - 1) {
+      state.slide += 1;
+      paint();
+      return;
+    }
+    if (state.lesson < COURSE.lessons.length - 1) {
+      openLesson(state.lesson + 1, 0);
+      return;
+    }
+    openCatalog();
+  }
+
+  function prev() {
+    if (state.view === "catalog") return;
+    if (state.slide > 0) {
+      state.slide -= 1;
+      paint();
+      return;
+    }
+    if (state.lesson > 0) {
+      const previous = COURSE.lessons[state.lesson - 1];
+      openLesson(state.lesson - 1, previous.slides.length - 1);
+      return;
+    }
+    openCatalog();
+  }
+
+  function isMobileNav() {
+    return window.matchMedia("(max-width: 820px)").matches;
+  }
+
+  function closeSidebar() {
+    els.sidebar.classList.remove("open");
+    els.scrim.hidden = true;
+  }
+
+  function setSidebarHidden(hidden) {
+    if (isMobileNav()) {
+      if (hidden) closeSidebar();
+      else {
+        els.sidebar.classList.add("open");
+        els.scrim.hidden = false;
+      }
+      return;
+    }
+    els.app.classList.toggle("sidebar-hidden", hidden);
+    localStorage.setItem(STORAGE_SIDEBAR, hidden ? "hidden" : "shown");
+    closeSidebar();
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem(STORAGE_THEME, theme);
+  }
+
+  function parseHash() {
+    const hash = location.hash.replace(/^#/, "");
+    if (!hash || hash === "/") return { view: "catalog" };
+    const parts = hash.split("/").filter(Boolean);
+    const lesson = Number(parts[0]) - 1;
+    const slide = Number(parts[1] || 1) - 1;
+    if (Number.isNaN(lesson) || !COURSE.lessons[lesson]) return { view: "catalog" };
+    const max = COURSE.lessons[lesson].slides.length - 1;
+    return { view: "lesson", lesson, slide: Math.min(Math.max(slide, 0), max) };
+  }
+
+  function restore() {
+    const theme = localStorage.getItem(STORAGE_THEME);
+    applyTheme(theme === "dark" ? "dark" : "light");
+    if (!isMobileNav() && localStorage.getItem(STORAGE_SIDEBAR) === "hidden") {
+      els.app.classList.add("sidebar-hidden");
+    }
+
+    if (location.hash) {
+      const fromHash = parseHash();
+      if (fromHash.view === "lesson") {
+        state.view = "lesson";
+        state.lesson = fromHash.lesson;
+        state.slide = fromHash.slide;
+      } else {
+        state.view = "catalog";
+      }
+      return;
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_PROGRESS) || "null");
+      if (saved?.view) Object.assign(state, saved);
+    } catch {
+      /* ignore broken progress */
+    }
+  }
+
+  els.prev.addEventListener("click", prev);
+  els.next.addEventListener("click", next);
+  els.fabPrev.addEventListener("click", prev);
+  els.fabNext.addEventListener("click", next);
+  els.indexBtn.addEventListener("click", () => {
+    openCatalog();
+    closeSidebar();
+  });
+  els.hideSidebarBtn.addEventListener("click", () => setSidebarHidden(true));
+  els.menuBtn.addEventListener("click", () => {
+    if (isMobileNav()) {
+      setSidebarHidden(false);
+      return;
+    }
+    setSidebarHidden(!els.app.classList.contains("sidebar-hidden"));
+  });
+  els.scrim.addEventListener("click", closeSidebar);
+  els.themeBtn.addEventListener("click", () => {
+    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  });
+  els.fsBtn.addEventListener("click", () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  });
+
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight" || event.key === " ") {
+      event.preventDefault();
+      next();
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      prev();
+    } else if (event.key === "Escape") {
+      openCatalog();
+      closeSidebar();
+    }
+  });
+
+  window.addEventListener("hashchange", () => {
+    const fromHash = parseHash();
+    if (fromHash.view === "catalog") openCatalog();
+    else openLesson(fromHash.lesson, fromHash.slide);
+  });
+
+  let touchX = null;
+  els.stage.addEventListener("touchstart", (event) => {
+    touchX = event.changedTouches[0].screenX;
+  });
+  els.stage.addEventListener("touchend", (event) => {
+    if (touchX === null) return;
+    const delta = event.changedTouches[0].screenX - touchX;
+    touchX = null;
+    if (delta < -50) next();
+    if (delta > 50) prev();
+  });
+
+  restore();
+  paint();
+})();
+
+    </script>
+  </body>
+</html>
