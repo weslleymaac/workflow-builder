@@ -1,0 +1,3328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Módulo 3 · Segurança e evolução</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+:root {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --background: 40 18% 97%;
+  --foreground: 30 10% 12%;
+  --card: 40 24% 99%;
+  --muted: 40 10% 94%;
+  --muted-foreground: 30 6% 42%;
+  --border: 36 10% 88%;
+  --primary: 215 32% 16%;
+  --primary-foreground: 40 30% 98%;
+  --energy: 36 42% 48%;
+  --gold: #d4b483;
+  --navy: #0f1c2e;
+  --navy-soft: #152338;
+  --radius: 0.75rem;
+  --shadow: 0 10px 30px -24px hsl(30 10% 12% / 0.35);
+}
+
+[data-theme="dark"] {
+  --background: 215 28% 8%;
+  --foreground: 40 18% 94%;
+  --card: 215 24% 11%;
+  --muted: 215 16% 14%;
+  --muted-foreground: 40 8% 68%;
+  --border: 215 14% 18%;
+  --primary: 38 42% 62%;
+  --primary-foreground: 215 28% 8%;
+  --energy: 38 42% 62%;
+  --shadow: 0 12px 32px -24px hsl(0 0% 0% / 0.6);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+.app {
+  display: flex;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.sidebar {
+  display: flex;
+  width: 300px;
+  flex-shrink: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border-right: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  transition: width 0.22s ease, border-color 0.22s ease, opacity 0.22s ease;
+}
+
+.app.sidebar-hidden .sidebar {
+  width: 0;
+  opacity: 0;
+  pointer-events: none;
+  border-right-color: transparent;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 1.1rem 0.7rem 0.85rem 1.15rem;
+}
+
+.brand-name {
+  min-width: 0;
+  flex: 1;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.index-btn {
+  margin: 0 0.9rem 0.6rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.45rem 0.8rem;
+  text-align: left;
+}
+
+.index-btn:hover,
+.index-btn.active {
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+
+.lesson-nav {
+  flex: 1;
+  overflow: auto;
+  padding: 0.15rem 0.55rem 1.2rem;
+}
+
+.acc-item {
+  border: 0;
+  border-radius: 0.85rem;
+}
+
+.acc-item + .acc-item {
+  margin-top: 0.15rem;
+}
+
+.acc-item[open] {
+  background: hsl(var(--muted) / 0.65);
+}
+
+.acc-item summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  list-style: none;
+  cursor: pointer;
+  border-radius: 0.85rem;
+  padding: 0.62rem 0.55rem;
+  user-select: none;
+}
+
+.acc-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.acc-item summary:hover {
+  background: hsl(var(--muted));
+}
+
+.acc-item.current:not([open]) summary,
+.acc-item[open] summary {
+  background: transparent;
+}
+
+.acc-num {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--gold);
+  margin-top: 0.05rem;
+  min-width: 1.4rem;
+}
+
+.acc-num .ico {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.acc-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.acc-title {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.acc-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.2rem;
+}
+
+.acc-count {
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.62rem;
+  font-weight: 600;
+  padding: 0.08rem 0.4rem;
+}
+
+.acc-chevron {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  color: hsl(var(--muted-foreground));
+  transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.acc-item[open] .acc-chevron {
+  transform: rotate(180deg);
+}
+
+.acc-panel {
+  padding: 0 0.4rem 0.7rem 0.55rem;
+}
+
+.acc-group {
+  margin-top: 0.45rem;
+}
+
+.acc-group:first-child {
+  margin-top: 0;
+}
+
+.acc-label {
+  margin: 0 0 0.28rem 0.35rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+}
+
+.topic-btn {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 0.45rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.35;
+  padding: 0.48rem 0.7rem;
+  text-align: left;
+}
+
+.topic-btn + .topic-btn {
+  margin-top: 0.12rem;
+}
+
+.topic-btn:hover {
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+
+.topic-btn.active {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.topic-btn.practice:not(.active) {
+  color: hsl(var(--foreground) / 0.78);
+}
+
+.topic-dot {
+  margin-top: 0.42rem;
+  height: 0.32rem;
+  width: 0.32rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.topic-btn.active .topic-dot {
+  opacity: 1;
+  background: var(--gold);
+}
+
+.workspace {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid hsl(var(--border));
+  padding: 0.75rem 1.1rem;
+}
+
+.crumb {
+  flex: 1;
+  font-size: 0.88rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.top-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.icon-btn {
+  display: flex;
+  height: 2.25rem;
+  width: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+
+.menu-btn {
+  display: none;
+}
+
+.app.sidebar-hidden .menu-btn {
+  display: flex;
+}
+
+.stage {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.slide {
+  display: grid;
+  height: 100%;
+  min-height: 0;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.slide.enter {
+  animation: fade-in 0.42s ease both;
+}
+
+.visual {
+  position: relative;
+  display: flex;
+  min-height: 240px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--navy);
+  color: #f2eee8;
+}
+
+.visual-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 22%, rgba(212, 180, 131, 0.1), transparent 56%);
+}
+
+.visual-inner {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 34rem);
+  padding: 1.5rem;
+  container-type: inline-size;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: auto;
+  background: hsl(var(--background));
+  padding: 1.6rem 1.8rem 2rem;
+}
+
+.ico {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+}
+
+.kicker .ico {
+  color: hsl(var(--energy));
+}
+
+.content h2 {
+  margin-top: 0.7rem;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.lead {
+  margin-top: 1rem;
+  max-width: 38rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: hsl(var(--muted-foreground));
+}
+
+.points {
+  margin-top: 1.3rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  list-style: none;
+  font-size: 0.97rem;
+  line-height: 1.55;
+  color: hsl(var(--foreground) / 0.88);
+}
+
+.points .ico {
+  margin-top: 0.22rem;
+  color: hsl(var(--energy));
+}
+
+.snippet {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin-top: 1.25rem;
+  overflow-x: auto;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.9rem;
+  background: hsl(var(--muted) / 0.55);
+  color: hsl(var(--foreground));
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  padding: 0.9rem 1rem;
+}
+
+.snippet .ico {
+  margin-top: 0.15rem;
+  color: hsl(var(--energy));
+}
+
+.snippet code {
+  font-family: inherit;
+  white-space: pre;
+}
+
+.practice-note {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.3rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 1rem;
+  background: hsl(var(--muted) / 0.45);
+  padding: 0.9rem 1rem;
+}
+
+.practice-note .ico {
+  margin-top: 0.15rem;
+  color: hsl(var(--energy));
+}
+
+.practice-note strong {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: hsl(var(--energy));
+}
+
+.practice-note p {
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  color: hsl(var(--foreground) / 0.88);
+}
+
+.deck-footer {
+  border-top: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  padding: 0.75rem 1.2rem 0.9rem;
+}
+
+.progress-track {
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: hsl(var(--border));
+  margin-bottom: 0.7rem;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: hsl(var(--energy));
+  transition: width 0.4s ease;
+}
+
+.footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-meta {
+  font-size: 0.85rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.footer-nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+}
+
+.btn.ghost {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px hsl(var(--border));
+  color: hsl(var(--foreground));
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.nav-fab {
+  position: fixed;
+  top: 50%;
+  z-index: 6;
+  display: flex;
+  height: 44px;
+  width: 44px;
+  transform: translateY(-50%);
+  align-items: center;
+  justify-content: center;
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  background: hsl(var(--card) / 0.92);
+  color: hsl(var(--foreground));
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+.nav-fab.left {
+  left: 16px;
+}
+
+.nav-fab.right {
+  right: 16px;
+}
+
+.app:not(.sidebar-hidden) .nav-fab.left {
+  left: calc(300px + 16px);
+}
+
+@media (max-width: 1280px) {
+  .nav-fab {
+    display: none;
+  }
+
+  .sidebar {
+    width: 300px;
+  }
+}
+
+.nav-fab:hover:not(:disabled) {
+  background: hsl(var(--muted));
+}
+
+.nav-fab:disabled {
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.nav-fab.is-hidden {
+  display: none;
+}
+
+.sidebar-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  background: rgb(0 0 0 / 0.35);
+}
+
+.catalog {
+  display: grid;
+  height: 100%;
+  min-height: 0;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.catalog-visual {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.catalog-copy {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: auto;
+  padding: 2rem 2.4rem 1.5rem;
+}
+
+.catalog-copy .btn {
+  margin-top: 1.2rem;
+  width: fit-content;
+}
+
+.catalog-copy h1 {
+  margin-top: 0.7rem;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.piece-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  margin-top: 1.2rem;
+}
+
+.piece-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.7rem;
+  background: hsl(var(--card));
+  cursor: pointer;
+  padding: 0.42rem 0.55rem;
+  text-align: left;
+}
+
+.piece-chip:hover {
+  border-color: hsl(var(--energy) / 0.45);
+}
+
+.piece-chip span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: hsl(var(--energy));
+}
+
+.piece-chip b {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.v-stack {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.v-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 0.9rem;
+  background: rgb(255 255 255 / 0.06);
+  opacity: 0;
+  padding: 0.85rem 1rem;
+  animation: rise 0.45s ease forwards;
+}
+
+.v-index {
+  display: flex;
+  height: 2.1rem;
+  width: 2.1rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.6rem;
+  background: rgb(212 180 131 / 0.15);
+  color: var(--gold);
+}
+
+.v-index .ico {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.v-card p {
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.v-card small {
+  display: block;
+  margin-top: 0.1rem;
+  color: rgb(255 255 255 / 0.55);
+  font-size: 0.75rem;
+}
+
+.v-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.v-pane {
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.05);
+  padding: 1rem;
+  animation: rise 0.45s ease both;
+}
+
+.v-pane h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.v-pane li {
+  margin-top: 0.55rem;
+  list-style: none;
+  font-size: 0.82rem;
+  color: rgb(255 255 255 / 0.82);
+}
+
+.db {
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.04);
+  animation: rise 0.4s ease both;
+}
+
+.db header,
+.db-name {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.45rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  padding: 0.55rem 0.75rem;
+}
+
+.db table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.db th,
+.db td {
+  border-bottom: 1px solid rgb(255 255 255 / 0.06);
+  font-size: 0.78rem;
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+}
+
+.db th {
+  color: rgb(255 255 255 / 0.45);
+  font-weight: 500;
+}
+
+.db td {
+  color: rgb(255 255 255 / 0.88);
+}
+
+.db tr.is-on td {
+  background: rgb(212 180 131 / 0.12);
+}
+
+.db tr.is-off td {
+  color: rgb(255 255 255 / 0.28);
+}
+
+.db th.is-key,
+.db td.is-key {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.types {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.type-card {
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 0.95rem;
+  background: rgb(255 255 255 / 0.05);
+  padding: 0.9rem;
+  animation: rise 0.45s ease both;
+}
+
+.type-card b {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--gold);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.type-card code {
+  display: block;
+  margin-top: 0.35rem;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+}
+
+.type-card span {
+  display: block;
+  margin-top: 0.25rem;
+  color: rgb(255 255 255 / 0.55);
+  font-size: 0.75rem;
+}
+
+.rel {
+  display: grid;
+  gap: 0.8rem;
+  justify-items: center;
+}
+
+.rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.node {
+  display: flex;
+  min-width: 7.2rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 0.9rem;
+  background: rgb(255 255 255 / 0.06);
+  padding: 0.7rem 0.8rem;
+  text-align: center;
+  animation: rise 0.4s ease both;
+}
+
+.node .ico {
+  color: var(--gold);
+}
+
+.node strong {
+  display: block;
+  font-size: 0.88rem;
+}
+
+.node small {
+  color: rgb(255 255 255 / 0.5);
+  font-size: 0.72rem;
+}
+
+.node.gold {
+  border-color: rgb(212 180 131 / 0.4);
+  background: rgb(212 180 131 / 0.12);
+}
+
+.arrow {
+  color: var(--gold);
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+
+.kpi {
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.05);
+  padding: 1rem;
+  animation: rise 0.4s ease both;
+}
+
+.kpi .ico {
+  color: var(--gold);
+  margin-bottom: 0.35rem;
+}
+
+.kpi b {
+  display: block;
+  color: var(--gold);
+  font-size: 1.6rem;
+  letter-spacing: -0.04em;
+}
+
+.kpi span {
+  color: rgb(255 255 255 / 0.62);
+  font-size: 0.78rem;
+}
+
+.bars {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.bar-row span {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: rgb(255 255 255 / 0.7);
+}
+
+.bar {
+  height: 8px;
+  margin-top: 0.35rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gold);
+  transform-origin: left;
+  animation: grow 0.7s ease both;
+}
+
+.ticket {
+  width: min(100%, 22rem);
+  border: 1px solid rgb(212 180 131 / 0.35);
+  border-radius: 1.1rem;
+  background: linear-gradient(180deg, rgb(212 180 131 / 0.12), rgb(255 255 255 / 0.04));
+  padding: 1.2rem 1.3rem;
+  animation: rise 0.45s ease both;
+}
+
+.ticket p {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: rgb(255 255 255 / 0.5);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ticket p .ico {
+  color: var(--gold);
+}
+
+.ticket h3 {
+  margin-top: 0.45rem;
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+}
+
+.ticket ul {
+  margin-top: 0.9rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.ticket li {
+  list-style: none;
+  color: rgb(255 255 255 / 0.82);
+  font-size: 0.9rem;
+}
+
+.chat {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.bubble {
+  display: flex;
+  max-width: 92%;
+  align-items: flex-start;
+  gap: 0.5rem;
+  border-radius: 1rem;
+  padding: 0.8rem 0.95rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  animation: rise 0.4s ease both;
+}
+
+.bubble .ico {
+  margin-top: 0.12rem;
+  color: var(--gold);
+}
+
+.bubble.user {
+  justify-self: end;
+  background: rgb(212 180 131 / 0.16);
+  color: #f6ead4;
+}
+
+.bubble.bot {
+  background: rgb(255 255 255 / 0.07);
+  color: rgb(255 255 255 / 0.88);
+}
+
+.project-board {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.project-board .db th,
+.project-board .db td {
+  font-size: 0.72rem;
+  padding: 0.4rem 0.6rem;
+}
+
+.pill-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+
+.pill-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.pill {
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.06);
+  color: rgb(255 255 255 / 0.88);
+  font-size: 0.7rem;
+  padding: 0.28rem 0.55rem;
+}
+
+.flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.flow .node {
+  min-width: 0;
+}
+
+.model {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.model-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.lf-mark {
+  text-align: center;
+}
+
+.lf-mark .big {
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  color: var(--gold);
+}
+
+.lf-mark p {
+  margin-top: 0.6rem;
+  color: rgb(255 255 255 / 0.45);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.hint-keys {
+  margin-top: 1.2rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.8rem;
+}
+
+kbd {
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.4rem;
+  background: hsl(var(--card));
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.05rem 0.35rem;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@container (max-width: 420px) {
+  .v-compare,
+  .types,
+  .kpis,
+  .pill-groups,
+  .rls-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .rel-row {
+    flex-direction: column;
+  }
+
+  .flow {
+    flex-direction: column;
+  }
+
+  .visual-inner {
+    padding: 1.1rem;
+  }
+}
+
+@media (max-width: 820px) {
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 20;
+    width: 300px;
+    transform: translateX(-105%);
+    transition: transform 0.22s ease;
+  }
+
+  .app.sidebar-hidden .sidebar {
+    width: 300px;
+    opacity: 1;
+    pointer-events: auto;
+    border-right-color: hsl(var(--border));
+  }
+
+  .sidebar.open {
+    transform: none;
+  }
+
+  .menu-btn,
+  .app.sidebar-hidden .menu-btn {
+    display: flex;
+  }
+
+  .slide,
+  .catalog {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-fab.left {
+    left: 10px;
+  }
+
+  .content,
+  .catalog-copy {
+    padding: 1.4rem 1.2rem 2rem;
+  }
+
+  .piece-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.login-ui {
+  width: min(100%, 17.5rem);
+  display: grid;
+  gap: 0.7rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 1.1rem;
+  background: rgb(255 255 255 / 0.05);
+  padding: 1.15rem 1.1rem 1rem;
+  animation: rise 0.45s ease both;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--gold);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.login-ui label {
+  display: grid;
+  gap: 0.28rem;
+  color: rgb(255 255 255 / 0.55);
+  font-size: 0.72rem;
+}
+
+.login-ui input {
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 0.55rem;
+  background: rgb(0 0 0 / 0.25);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 0.5rem 0.65rem;
+}
+
+.login-ui button {
+  margin-top: 0.15rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: var(--gold);
+  color: var(--navy);
+  font: 600 0.86rem var(--font-sans);
+  padding: 0.55rem;
+}
+
+.login-link {
+  color: rgb(255 255 255 / 0.5);
+  font-size: 0.75rem;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.rls-board,
+.cron-board {
+  width: min(100%, 22rem);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.rls-policy,
+.cron-board p {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.rls-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.rls-col {
+  border-radius: 0.95rem;
+  padding: 0.85rem 0.8rem;
+  animation: rise 0.45s ease both;
+}
+
+.rls-col.ok {
+  border: 1px solid rgb(120 200 150 / 0.35);
+  background: rgb(80 160 110 / 0.12);
+}
+
+.rls-col.no {
+  border: 1px solid rgb(220 140 100 / 0.35);
+  background: rgb(180 90 60 / 0.14);
+}
+
+.rls-col h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rls-col ul,
+.cron-board ol {
+  display: grid;
+  gap: 0.3rem;
+  padding-left: 1rem;
+  color: rgb(255 255 255 / 0.82);
+  font-size: 0.82rem;
+}
+
+.cron-board {
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 1.1rem;
+  background: rgb(255 255 255 / 0.05);
+  padding: 1.1rem;
+  animation: rise 0.45s ease both;
+}
+
+.cron-clock {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--gold);
+}
+
+.cron-clock b {
+  font-size: 1.8rem;
+  letter-spacing: 0.04em;
+}
+
+.edge-board {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.scene {
+  width: min(100%, 26rem);
+  display: grid;
+  gap: 0.85rem;
+  justify-items: center;
+}
+
+.comic-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.scene-kicker,
+.scene-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-align: center;
+}
+
+.scene-kicker {
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.scene-caption {
+  color: rgb(255 255 255 / 0.62);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  max-width: 22rem;
+}
+
+.scene-parts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.scene-part,
+.comic-panel {
+  position: relative;
+  display: flex;
+  width: 7.6rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.06);
+  padding: 0.85rem 0.6rem 0.8rem;
+  text-align: center;
+  animation: rise 0.45s ease both;
+}
+
+.scene-art,
+.comic-art {
+  display: flex;
+  height: 2.6rem;
+  width: 2.6rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgb(212 180 131 / 0.16);
+  color: var(--gold);
+}
+
+.scene-art .ico,
+.comic-art .ico {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.scene-part strong,
+.comic-panel strong {
+  font-size: 0.82rem;
+  line-height: 1.25;
+}
+
+.scene-part small,
+.comic-panel small {
+  color: rgb(255 255 255 / 0.55);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.comic-num {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.5rem;
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide.enter,
+  .v-card,
+  .v-pane,
+  .type-card,
+  .node,
+  .kpi,
+  .bar i,
+  .ticket,
+  .bubble,
+  .db,
+  .login-ui,
+  .rls-col,
+  .cron-board,
+  .scene-part,
+  .comic-panel {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class="app" id="app">
+      <aside class="sidebar" id="sidebar" aria-label="Aulas do curso">
+        <div class="brand">
+          <p class="brand-name">Módulo 3</p>
+          <button class="icon-btn" id="hide-sidebar-btn" type="button" aria-label="Ocultar aulas" title="Ocultar aulas">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M15 6 9 12l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+        <button class="index-btn" id="index-btn" type="button">Visão geral</button>
+        <nav class="lesson-nav" id="lesson-nav"></nav>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Mostrar aulas" title="Mostrar aulas">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </button>
+          <p class="crumb" id="crumb">Visão geral</p>
+          <div class="top-actions">
+            <button class="icon-btn" id="theme-btn" type="button" aria-label="Alternar tema">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />
+                <path
+                  d="M12 3v1.5M12 19.5V21M4.9 4.9l1.1 1.1M18 18l1.1 1.1M3 12h1.5M19.5 12H21M4.9 19.1 6 18M18 6l1.1-1.1"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+            <button class="icon-btn" id="fs-btn" type="button" aria-label="Tela cheia">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <main class="stage" id="stage" aria-live="polite"></main>
+
+        <footer class="deck-footer" id="footer" hidden>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="footer-row">
+            <p class="footer-meta" id="footer-meta"></p>
+            <div class="footer-nav">
+              <button class="btn ghost" id="prev-btn" type="button">Anterior</button>
+              <button class="btn" id="next-btn" type="button">Próximo</button>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <button class="nav-fab left" id="fab-prev" type="button" aria-label="Slide anterior">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M15 6 9 12l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <button class="nav-fab right" id="fab-next" type="button" aria-label="Próximo slide">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <div class="sidebar-scrim" id="scrim" hidden></div>
+
+    <script>
+function slides4(theme, icon, parts) {
+  const make = (title, data) => ({
+    title,
+    kicker: theme,
+    icon: data.icon || icon,
+    lead: data.lead,
+    points: data.points,
+    visual: data.visual,
+  });
+  return [
+    make("O que é?", parts.what),
+    make("Pra que serve?", parts.why),
+    make("Como funciona?", parts.how),
+    make("Exemplo", parts.example),
+  ];
+}
+
+const COURSE = {
+  module: "Módulo 3",
+  title: "Segurança e evolução",
+  subtitle: "Mudar o caderno com receita, dar crachá, esconder as chaves e trancar por andar. 11 temas · 3h.",
+  duration: "3h",
+  storageKey: "lf-m3",
+  theoryMin: 12,
+  practiceMin: 5,
+  catalogLead:
+    "Onze temas, nesta ordem. Cada um tem 4 slides: o que é, pra que serve, como funciona e um exemplo com analogia. Cerca de 16 minutos por tema.",
+  catalogMark: "M3",
+  catalogMarkSub: "Módulo 3",
+  lessons: [
+    {
+      number: 1,
+      theme: "Migrations",
+      piece: "Receita",
+      slides: slides4("Migrations", "sheet", {
+        what: {
+          lead: "Migration é a receita da reforma, escrita no papel. O clique “mudei o caderno” some da memória. A receita fica e dá para repetir na casa do colega.",
+          points: [
+            { icon: "sheet", text: "Um recado por reforma." },
+            { icon: "calendar", text: "Com data no nome, para achar depois." },
+            { icon: "play", text: "Alguém segue a receita e a casa muda igual." },
+            { icon: "users", text: "O time vê o histórico. Não depende da sua memória." },
+          ],
+          visual: {
+            type: "stack",
+            items: [
+              { icon: "sheet", title: "Receita", detail: "o que mudou" },
+              { icon: "folder", title: "Caderno da obra", detail: "o histórico" },
+              { icon: "database", title: "A casa", detail: "fica igual à receita" },
+            ],
+          },
+        },
+        why: {
+          icon: "users",
+          lead: "Serve para o organizador existir do mesmo jeito na sua mesa, na do colega e na casa aberta ao público. Sem receita, cada um tem um móvel diferente.",
+          points: [
+            { icon: "warning", text: "Clique “só um pouquinho” não se repete." },
+            { icon: "check", text: "Receita escrita se repete." },
+            { icon: "search", text: "Dá para ler antes de pregar a prateleira." },
+            { icon: "spark", text: "A IA pode rascunhar. Você lê antes de confiar." },
+          ],
+          visual: {
+            type: "compare",
+            left: { icon: "warning", title: "Só o clique", items: ["Some da memória", "Sua casa ≠ a do colega", "Ninguém revisa"] },
+            right: { icon: "sheet", title: "A receita", items: ["Histórico no caderno", "A mesma reforma em todo lugar", "Dá para ler antes"] },
+          },
+        },
+        how: {
+          icon: "play",
+          lead: "Você escreve o recado da mudança. Lê. Guarda no caderno da obra. Aplica. Daqui para frente o recado é a verdade — mesmo que a prateleira já esteja no seu armário.",
+          points: [
+            { icon: "plus", text: "Crie o recado da mudança." },
+            { icon: "search", text: "Leia: está claro o que entra e o que já existia?" },
+            { icon: "folder", text: "Guarde no histórico." },
+            { icon: "check", text: "Não faça reforma sem recado novo." },
+          ],
+          visual: {
+            type: "flow",
+            items: ["Escreve", "Lê", "Guarda", "Aplica"],
+          },
+        },
+        example: {
+          icon: "flag",
+          lead: "O organizador vai ganhar “prioridade” nas tarefas: baixa, normal, urgente. Em vez de só clicar no armário, você escreve a receita. A casa do colega segue o mesmo recado e ganha a prateleira sem mágica.",
+          points: [
+            { icon: "sheet", text: "Receita: “acrescente prioridade, padrão normal”." },
+            { icon: "check", text: "O que já existia não cai no chão: vira normal." },
+            { icon: "users", text: "A outra casa fica igual." },
+            { icon: "building", text: "As próximas aulas (crachá, ficha, tranca) também entram por receita." },
+          ],
+          visual: {
+            type: "comic",
+            panels: [
+              { icon: "table", title: "Sua casa", text: "Você prega a prateleira." },
+              { icon: "sheet", title: "A receita", text: "Escrita, com data." },
+              { icon: "users", title: "A casa do colega", text: "Segue o recado. Fica igual." },
+            ],
+            caption: "Migration é receita de reforma. Clique some. Receita fica.",
+          },
+        },
+      }),
+    },
+    {
+      number: 2,
+      theme: "Usuários no Auth",
+      piece: "Crachá",
+      slides: slides4("Usuários no Auth", "users", {
+        what: {
+          lead: "Auth é a lista da recepção: quem tem crachá para entrar. E-mail e senha. Ainda não é a ficha do funcionário. É só a porta da rua.",
+          points: [
+            { icon: "mail", text: "O crachá tem o e-mail da pessoa." },
+            { icon: "key", text: "A senha prova que o crachá é dela." },
+            { icon: "lock", text: "Essa lista mora na entrada, não no caderno de tarefas." },
+            { icon: "warning", text: "Ter o nome num papel não é ter crachá. Sem crachá, a pessoa é visita." },
+          ],
+          visual: {
+            type: "scene",
+            icon: "lock",
+            headline: "A lista da recepção",
+            parts: [
+              { icon: "mail", title: "E-mail", detail: "quem você diz ser" },
+              { icon: "key", title: "Senha", detail: "a prova" },
+              { icon: "check", title: "Crachá", detail: "pode entrar" },
+            ],
+            caption: "Auth guarda crachás. Ainda não guarda o andar nem o papel.",
+          },
+        },
+        why: {
+          icon: "lock",
+          lead: "Serve para o organizador deixar de ser uma sala com a porta aberta. Só entra quem está na lista da recepção. Sem essa lista, as próximas aulas não têm para quem olhar.",
+          points: [
+            { icon: "users", text: "O porteiro precisa de nomes." },
+            { icon: "shield", text: "Visita não lê tarefa de ninguém." },
+            { icon: "building", text: "Andar e chefe vêm depois, na ficha." },
+            { icon: "check", text: "Três crachás de teste bastam para o módulo inteiro." },
+          ],
+          visual: {
+            type: "compare",
+            left: { icon: "warning", title: "Sem lista", items: ["Porta aberta", "Qualquer um entra", "Ninguém sabe quem é"] },
+            right: { icon: "users", title: "Com Auth", items: ["Só quem tem crachá", "Ana entra como Ana", "Dá para aplicar regra depois"] },
+          },
+        },
+        how: {
+          icon: "plus",
+          lead: "A chefe cadastra as pessoas na entrada: e-mail e senha de teste. Cada uma ganha um crachá. Ainda não preenchemos departamento. Isso é a ficha, daqui a duas aulas.",
+          points: [
+            { icon: "plus", text: "Criar a conta na recepção (Auth)." },
+            { icon: "mail", text: "E-mail único por pessoa." },
+            { icon: "key", text: "Senha só dela — não vai para o mural." },
+            { icon: "list", text: "Três contas: Ana, João e Maria." },
+          ],
+          visual: {
+            type: "flow",
+            items: ["Cadastrar", "E-mail + senha", "Crachá pronto", "Pode entrar"],
+          },
+        },
+        example: {
+          icon: "users",
+          lead: "Três crachás na recepção. Ana, João e Maria conseguem entrar. Ainda são só “pessoas da porta”. O andar e o papel (funcionária ou chefe) ainda não existem nessa lista.",
+          points: [
+            { icon: "users", text: "Ana — ana@email.com." },
+            { icon: "users", text: "João — joao@email.com." },
+            { icon: "users", text: "Maria — maria@email.com." },
+            { icon: "warning", text: "A senha de teste não se cola no grupo do time." },
+          ],
+          visual: {
+            type: "comic",
+            panels: [
+              { icon: "lock", title: "A recepção", text: "Lista de quem pode entrar." },
+              { icon: "users", title: "Três crachás", text: "Ana, João e Maria." },
+              { icon: "table", title: "A ficha?", text: "Ainda não. Próximas aulas." },
+            ],
+            caption: "Auth é crachá. Ficha do funcionário é outro caderno.",
+          },
+        },
+      }),
+    },
+    {
+      number: 3,
+      theme: "Autenticação e autorização",
+      piece: "Porta e sala",
+      slides: slides4("Autenticação e autorização", "key", {
+        what: {
+          lead: "São duas perguntas diferentes. Autenticação: “quem é você?” — o porteiro. Autorização: “o que você pode fazer?” — a sala. Entrar no prédio não abre todas as portas.",
+          points: [
+            { icon: "lock", text: "Autenticação: crachá e senha na porta da rua." },
+            { icon: "key", text: "Autorização: qual andar, qual gaveta." },
+            { icon: "flag", text: "Funcionária vê o próprio andar. Chefe vê o prédio." },
+            { icon: "warning", text: "As duas caminham juntas, mas não são a mesma coisa." },
+          ],
+          visual: {
+            type: "compare",
+            left: { icon: "lock", title: "Autenticação", items: ["Quem é você?", "Crachá na porta", "Pode entrar"] },
+            right: { icon: "key", title: "Autorização", items: ["O que pode fazer?", "Qual sala?", "A porta da sala responde"] },
+          },
+        },
+        why: {
+          icon: "building",
+          lead: "Serve para gente de andares diferentes usar o mesmo organizador sem virar uma casa sem paredes. A chefe existe. Não é o crachá padrão.",
+          points: [
+            { icon: "users", text: "Ana trabalha. Não administra o prédio." },
+            { icon: "shield", text: "Maria administra. Vê os três andares." },
+            { icon: "warning", text: "Se todo mundo entra em tudo, o porteiro quase não adiantou." },
+            { icon: "check", text: "Primeiro entra. Depois a sala decide." },
+          ],
+          visual: {
+            type: "scene",
+            icon: "building",
+            headline: "Mesmo prédio, salas diferentes",
+            parts: [
+              { icon: "lock", title: "Porta da rua", detail: "crachá" },
+              { icon: "users", title: "Funcionária", detail: "só o próprio andar" },
+              { icon: "shield", title: "Chefe", detail: "o prédio todo" },
+            ],
+            caption: "Crachá de entrada ≠ chave de todas as salas.",
+          },
+        },
+        how: {
+          icon: "list",
+          lead: "A tela de entrar é simples: e-mail, senha, Entrar. Se bater, você está dentro. A autorização ainda precisa da ficha (andar e papel) — isso vem no próximo tema. Por enquanto, grave as duas perguntas.",
+          points: [
+            { icon: "mail", text: "Campo e-mail." },
+            { icon: "key", text: "Campo senha." },
+            { icon: "check", text: "Botão Entrar: o porteiro confere." },
+            { icon: "building", text: "A sala pergunta o andar depois, na ficha." },
+          ],
+          visual: { type: "login" },
+        },
+        example: {
+          icon: "flag",
+          lead: "Ana mostra o crachá. O porteiro deixa entrar. Ela tenta a sala do Financeiro. A porta não abre — ainda falta a regra do andar, mas a ideia já está: estar dentro ≠ abrir tudo. Maria, com outro tipo de crachá, abre.",
+          points: [
+            { icon: "lock", text: "As duas passaram na porta da rua." },
+            { icon: "warning", text: "Ana no Financeiro: a sala diz não." },
+            { icon: "shield", text: "Maria no Financeiro: a sala diz sim." },
+            { icon: "check", text: "A diferença não é “estar logada”. É o que o crachá libera." },
+          ],
+          visual: {
+            type: "comic",
+            panels: [
+              { icon: "lock", title: "As duas entram", text: "Porteiro liberou." },
+              { icon: "warning", title: "Ana no Financeiro", text: "A porta da sala não abre." },
+              { icon: "check", title: "Maria no Financeiro", text: "A porta abre." },
+            ],
+            caption: "Estar dentro do prédio não abre todas as salas.",
+          },
+        },
+      }),
+    },
+    {
+      number: 4,
+      theme: "Perfil junto com o Auth",
+      piece: "Ficha",
+      slides: slides4("Perfil junto com o Auth", "table", {
+        what: {
+          lead: "O crachá (Auth) sabe o e-mail. A ficha (perfil) sabe o resto: nome, andar, papel. São dois cadernos que se dão as mãos. Um sozinho não conta a história.",
+          points: [
+            { icon: "lock", text: "Auth: “posso entrar?”" },
+            { icon: "table", text: "Perfil: “quem sou no organizador?”" },
+            { icon: "link", text: "A ficha guarda o número do crachá, para não misturar Anas." },
+            { icon: "building", text: "Departamento e papel (chefe ou funcionária) moram na ficha." },
+          ],
+          visual: {
+            type: "compare",
+            left: { icon: "lock", title: "Crachá (Auth)", items: ["E-mail", "Senha", "Pode entrar"] },
+            right: { icon: "table", title: "Ficha (perfil)", items: ["Nome", "Andar", "Papel", "Número do crachá"] },
+          },
+        },
+        why: {
+          icon: "building",
+          lead: "Serve porque a recepção não precisa saber se Ana é de Marketing. E o organizador não deveria guardar senha na ficha. Cada caderno cuida do que é dele. Juntos, dão a regra das salas.",
+          points: [
+            { icon: "key", text: "Senha fica na entrada. Não na ficha." },
+            { icon: "flag", text: "Chefe ou funcionária fica na ficha. Não no crachá." },
+            { icon: "building", text: "Andar fica na ficha. É o que a sala vai ler." },
+            { icon: "users", text: "A tela de pessoa mostra a ficha, não a senha." },
+          ],
+          visual: {
+            type: "scene",
+            icon: "link",
+            headline: "Dois cadernos, uma pessoa",
+            parts: [
+              { icon: "lock", title: "Recepção", detail: "crachá" },
+              { icon: "link", title: "O fio", detail: "mesmo número" },
+              { icon: "table", title: "RH", detail: "ficha" },
+            ],
+            caption: "Sem o fio, o porteiro não acha o andar.",
+          },
+        },
+        how: {
+          icon: "link",
+          lead: "Cada ficha leva o número do crachá. Quando a Ana entra, o organizador pega esse número, acha a ficha e lê: Marketing, funcionária. A tela de pessoa mostra nome, departamento e papel. A senha não aparece.",
+          points: [
+            { icon: "plus", text: "Lista perfil: nome, departamento, papel, número do crachá." },
+            { icon: "users", text: "Ana: Marketing, funcionária." },
+            { icon: "users", text: "João: Financeiro, funcionário." },
+            { icon: "shield", text: "Maria: RH, chefe." },
+          ],
+          visual: {
+            type: "flow",
+            items: ["Entra", "Número do crachá", "Acha a ficha", "Lê o andar"],
+          },
+        },
+        example: {
+          icon: "users",
+          lead: "Ana entra com o crachá. O organizador segue o fio e acha a ficha: Ana, Marketing, funcionária. Sem essa ficha, ela entra no prédio e o elevador não sabe em que andar parar.",
+          points: [
+            { icon: "lock", text: "Crachá: ana@email.com." },
+            { icon: "table", text: "Ficha: Ana · Marketing · funcionária." },
+            { icon: "link", text: "O mesmo número liga os dois." },
+            { icon: "check", text: "Na tela de pessoa, o departamento aparece. A senha, não." },
+          ],
+          visual: {
+            type: "comic",
+            panels: [
+              { icon: "lock", title: "Crachá", text: "Ana na recepção." },
+              { icon: "link", title: "O fio", text: "Mesmo número nos dois cadernos." },
+              { icon: "building", title: "A ficha", text: "Marketing, funcionária." },
+            ],
+            caption: "Perfil é a ficha. Auth é o crachá. O fio é o mesmo número.",
+          },
+        },
+      }),
+    },
+    {
+      number: 5,
+      theme: "Trigger: espelho do crachá",
+      piece: "Espelho",
+      slides: slides4("Trigger: espelho do crachá", "eye", {
+        what: {
+          lead: "Trigger, aqui, é um espelho. Quando nasce um crachá na recepção, nasce sozinha uma ficha no fichário. Ninguém precisa lembrar de copiar à mão. O caderno observa e espelha.",
+          points: [
+            { icon: "lock", text: "Lado A: lista de crachás (Auth)." },
+            { icon: "table", text: "Lado B: fichas (perfil)." },
+            { icon: "eye", text: "O espelho: “nasceu crachá? nasce ficha.”" },
+            { icon: "warning", text: "Sem espelho, alguém entra e o organizador não acha a ficha. O elevador fica mudo." },
+          ],
+          visual: {
+            type: "scene",
+            icon: "eye",
+            headline: "Dois lados do espelho",
+            parts: [
+              { icon: "users", title: "Crachá novo", detail: "na recepção" },
+              { icon: "eye", title: "O espelho", detail: "copia na hora" },
+              { icon: "table", title: "Ficha nova", detail: "no fichário" },
+            ],
+            caption: "O espelho não inventa o andar. Ele cria o papel em branco, já ligado ao crachá.",
+          },
+        },
+        why: {
+          icon: "check",
+          lead: "Serve para não esquecer a ficha. Cadastrar só na recepção e esquecer o RH é o furo mais comum: a pessoa entra e o organizador não sabe o andar. O espelho fecha esse buraco.",
+          points: [
+            { icon: "warning", text: "Crachá sem ficha: entra e não vê nada — ou vê tudo errado." },
+            { icon: "users", text: "A chefe cadastra uma vez, na entrada." },
+            { icon: "table", text: "A ficha já aparece, pronta para preencher andar e papel." },
+            { icon: "shield", text: "Menos passo manual, menos furo." },
+          ],
+          visual: {
+            type: "compare",
+            left: { icon: "warning", title: "Na mão", items: ["Cadastra o crachá", "Esquece a ficha", "Elevador mudo"] },
+            right: { icon: "eye", title: "Com espelho", items: ["Cadastra o crachá", "A ficha nasce", "Só falta o andar"] },
+          },
+        },
+        how: {
+          icon: "play",
+          lead: "O caderno fica de olho na lista da recepção. Nasceu alguém? Ele cria a ficha com o mesmo número e o e-mail. Andar e papel a chefe preenche depois, na tela de pessoa. Se o crachá sumir, a ficha também pode ir embora — combinado na receita.",
+          points: [
+            { icon: "plus", text: "Nasceu crachá → nasce ficha." },
+            { icon: "mail", text: "A ficha já traz o e-mail." },
+            { icon: "building", text: "Departamento e papel: a chefe completa." },
+            { icon: "sheet", text: "Esse espelho entra por receita (migration), não por clique solto." },
+          ],
+          visual: {
+            type: "flow",
+            items: ["Crachá nasce", "Espelho vê", "Ficha nasce", "Chefe completa o andar"],
+          },
+        },
+        example: {
+          icon: "users",
+          lead: "Maria cadastra Ana na recepção. No mesmo instante, o fichário ganha uma folha: Ana, e-mail dela, número do crachá. Maria abre a tela de pessoa, marca Marketing e funcionária. Sem o espelho, essa folha não existiria.",
+          points: [
+            { icon: "lock", text: "1. Crachá da Ana na recepção." },
+            { icon: "eye", text: "2. O espelho copia." },
+            { icon: "table", text: "3. Ficha aparece." },
+            { icon: "building", text: "4. Maria preenche o andar." },
+          ],
+          visual: {
+            type: "comic",
+            panels: [
+              { icon: "plus", title: "Crachá novo", text: "Maria cadastra a Ana." },
+              { icon: "eye", title: "O espelho", text: "Copia para o fichário." },
+              { icon: "table", title: "A ficha", text: "Ana já tem papel. Falta o andar." },
+            ],
+            caption: "Trigger é espelho: crachá nasce, ficha nasce. Ninguém copia à mão.",
+          },
+        },
+      }),
+    },
+    {
+      number: 6,
+      theme: "Níveis de acesso e RLS",
+      piece: "Tranca",
+      slides: slides4("Níveis de acesso e RLS", "shield", {
+        what: {
+          lead: "Nível de acesso é o tipo de chave: funcionária ou chefe. RLS é um porteiro sentado em cada pasta, não só na porta da rua. Cada linha pergunta: “esta pessoa pode ver isto?”. Se ninguém falou sim, a resposta é não.",
+          points: [
+            { icon: "users", text: "Funcionária: só o próprio andar." },
+            { icon: "shield", text: "Chefe: o prédio todo." },
+            { icon: "folder", text: "Cada pasta decide sozinha." },
+            { icon: "building", text: "O andar vem da ficha, não da tela escondendo botão." },
+          ],
+          visual: {
+            type: "rls",
+            policy: "mesmo andar, ou é a chefe",
+            allowed: ["Ana lê Marketing"],
+            blocked: ["Ana não lê Financeiro"],
+          },
+        },
+        why: {
+          icon: "filter",
+          lead: "Serve para o Marketing não folhear o caixa, e o Financeiro não ler a campanha. A tela pode esconder a gaveta com um pano. O porteiro da pasta recusa mesmo quem olha pela janela.",
+          points: [
+            { icon: "eye", text: "A tela esconde. A pasta recusa." },
+            { icon: "users", text: "Quem é do mesmo andar vê as mesmas tarefas." },
+            { icon: "key", text: "Chave pequena: se a senha da Ana vazar, o Financeiro continua fechado." },
+            { icon: "warning", text: "Tranca desligada = porta aberta, mesmo com crachá." },
+          ],
+          visual: {
+            type: "compare",
+            left: { icon: "eye", title: "Só o pano na gaveta", items: ["A tela esconde", "A janela ainda abre", "Falso seguro"] },
+            right: { icon: "shield", title: "Porteiro na pasta", items: ["Cada linha pergunta", "Janela também recusa", "Mesma regra para todos"] },
+          },
+        },
+        how: {
+          icon: "list",
+          lead: "A pessoa entra. O organizador acha a ficha pelo número do crachá. Lê o papel e o andar. Chefe? Abre tudo. Funcionária? Só tarefas do mesmo departamento. Pessoas do mesmo andar se vêem. Outro andar, não.",
+          points: [
+            { icon: "lock", text: "Tranca ligada nas listas de perfil e de tarefas." },
+            { icon: "link", text: "“Quem pediu?” → ficha pelo crachá." },
+            { icon: "building", text: "Mesmo andar → abre." },
+            { icon: "shield", text: "Chefe → abre tudo." },
+          ],
+          visual: {
+            type: "flow",
+            items: ["Entra", "Acha a ficha", "Andar ou chefe?", "Abre ou fecha"],
+          },
+        },
+        example: {
+          icon: "users",
+          lead: "Ana pede a lista. Cada pasta olha a ficha: Marketing, funcionária. Só “Criar relatório” passa. João só vê “Fazer reunião”. Maria, chefe, vê as duas e “Estudar IA”. É o mesmo caderno. São três olhares.",
+          points: [
+            { icon: "users", text: "Ana: só Marketing." },
+            { icon: "users", text: "João: só Financeiro." },
+            { icon: "shield", text: "Maria: o caderno inteiro." },
+            { icon: "check", text: "Se Ana vir a reunião do João, a tranca está frouxa." },
+          ],
+          visual: {
+            type: "comic",
+            panels: [
+              { icon: "folder", title: "Pasta 1", text: "“Ana? Marketing. Pode.”" },
+              { icon: "folder", title: "Pasta 2", text: "“Ana? Financeiro. Não.”" },
+              { icon: "shield", title: "Pasta 2 de novo", text: "“Maria? Chefe. Pode.”" },
+            ],
+            caption: "Nível é o tipo de chave. RLS é o porteiro em cada pasta.",
+          },
+        },
+      }),
+    },
+    {
+      number: 7,
+      theme: "E-mail e recuperação de senha",
+      piece: "Chave nova",
+      slides: slides4("E-mail e recuperação de senha", "mail", {
+        what: {
+          lead: "Esquecer a senha é perder a chave de casa. Recuperação é pedir uma chave nova pelo correio — no e-mail que só você abre. Ninguém da empresa precisa ver a chave velha nem a nova.",
+          points: [
+            { icon: "mail", text: "O recado vai para o e-mail da pessoa." },
+            { icon: "link", text: "Ela abre o link e escolhe uma senha nova." },
+            { icon: "shield", text: "A chefe não precisa “resetar na mão”." },
+            { icon: "warning", text: "Mandar senha no grupo do time é entregar a chave na rua." },
+          ],
+          visual: {
+            type: "flow",
+            items: ["Perdi a chave", "Recado no e-mail", "Abre o link", "Chave nova"],
+          },
+        },
+        why: {
+          icon: "key",
+          lead: "Serve para a pessoa voltar sozinha, num sábado, sem ligar para a Maria. E para ninguém da equipe ficar sabendo a senha de ninguém. O próprio serviço da recepção manda o recado.",
+          points: [
+            { icon: "users", text: "João esqueceu. João resolve." },
+            { icon: "shield", text: "A senha nova não passa pelo grupo." },
+            { icon: "mail", text: "O e-mail prova: “essa caixa ainda é minha”." },
+            { icon: "check", text: "Menos gente com poder de abrir a casa dos outros." },
+          ],
+          visual: {
+            type: "compare",
+            left: { icon: "warning", title: "Jeito frágil", items: ["Pede senha no zap", "A chefe troca", "Meia empresa fica sabendo"] },
+            right: { icon: "mail", title: "Jeito certo", items: ["Recado no e-mail", "Só ela abre", "Chave nova, só dela"] },
+          },
+        },
+        how: {
+          icon: "link",
+          lead: "Ela clica em “esqueci a senha”, digita o e-mail e espera a carta. Abre o link, escolhe a senha nova. A antiga deixa de abrir a porta. A ficha e o andar continuam iguais — mudou só a chave.",
+          points: [
+            { icon: "mail", text: "O recado sai da própria recepção (Auth)." },
+            { icon: "link", text: "O link só funciona no endereço combinado." },
+            { icon: "key", text: "Senha nova entra. Senha velha sai." },
+            { icon: "table", text: "A ficha não se mexeu. Só o crachá." },
+          ],
+          visual: {
+            type: "stack",
+            items: [
+              { icon: "mail", title: "Pedido", detail: "esqueci a senha" },
+              { icon: "link", title: "Carta", detail: "chega no e-mail" },
+              { icon: "key", title: "Chave nova", detail: "ela escolhe" },
+              { icon: "check", title: "Porta abre", detail: "de novo" },
+            ],
+          },
+        },
+        example: {
+          icon: "users",
+          lead: "Sexta, 19h. João esqueceu a senha. Não liga para a Maria. Clica em “esqueci”, abre o e-mail, troca. Segunda ele entra. A ficha dele continua Financeiro. Ana nem ficou sabendo.",
+          points: [
+            { icon: "mail", text: "O recado chega na caixa do João." },
+            { icon: "lock", text: "A senha velha não abre mais." },
+            { icon: "check", text: "A nova abre. O andar continua o mesmo." },
+            { icon: "shield", text: "A chave não passou por nenhuma conversa do time." },
+          ],
+          visual: {
+            type: "comic",
+            panels: [
+              { icon: "warning", title: "Perdeu a chave", text: "João não entra." },
+              { icon: "mail", title: "Carta no e-mail", text: "“Aqui está o link.”" },
+              { icon: "key", title: "Chave nova", text: "Segunda ele entra sozinho." },
+            ],
+            caption: "Recuperar senha é pedir chave nova pelo correio. Não é gritar a senha no corredor.",
+          },
+        },
+      }),
+    },
+    {
+      number: 8,
+      theme: "Variáveis de ambiente (.env)",
+      piece: "Cofre",
+      slides: slides4("Variáveis de ambiente (.env)", "folder", {
+        what: {
+          lead: "Env é o cofre da casa: um papel escondido com o endereço do caderno e as chaves. Não é a senha da Ana. É o que o organizador usa para achar o prédio e abrir a porta certa.",
+          points: [
+            { icon: "users", text: "Senha da Ana: chave dela. Fica na cabeça dela." },
+            { icon: "key", text: "Chave comum do app: fala com o caderno, ainda com tranca." },
+            { icon: "shield", text: "Chave-mestra: abre tudo. Só nos bastidores, nunca na tela." },
+            { icon: "folder", text: "O papel .env é a gaveta trancada onde essas chaves do prédio moram." },
+          ],
+          visual: {
+            type: "scene",
+            icon: "folder",
+            headline: "Três coisas, três lugares",
+            parts: [
+              { icon: "users", title: "Senha da pessoa", detail: "só ela conhece" },
+              { icon: "key", title: "Chave comum", detail: "o app, com tranca" },
+              { icon: "shield", title: "Chave-mestra", detail: "só o cofre dos bastidores" },
+            ],
+            caption: "Env guarda as chaves do prédio. Não a senha de ninguém.",
+          },
+        },
+        why: {
+          icon: "shield",
+          lead: "Serve para o organizador funcionar sem pregar as chaves no mural. Se o código vazar, a casa continua de pé — desde que o cofre não tenha ido junto. A chave-mestra na tela é um desastre.",
+          points: [
+            { icon: "lock", text: "Senha da Ana vazou: ela troca. A casa continua." },
+            { icon: "warning", text: "Chave-mestra no mural: alguém manda no prédio inteiro." },
+            { icon: "folder", text: "Print, grupo do time e caderno público não são cofre." },
+            { icon: "zap", text: "O zelador (próximas aulas) lê a mestra no corredor, não na mesa da Ana." },
+          ],
+          visual: {
+            type: "compare",
+            left: { icon: "warning", title: "No mural", items: ["Chave colada no código", "Mestra na tela", "Senha no grupo"] },
+            right: { icon: "check", title: "No cofre", items: ["Papel .env escondido", "App só com chave comum", "Mestra nos bastidores"] },
+          },
+        },
+        how: {
+          icon: "list",
+          lead: "Na sua mesa, o papel se chama .env. Lá entram o endereço do caderno e a chave comum. A chave-mestra não vai nesse papel se ele viaja com a tela. Em produção, o cofre é o do provedor. O papel escondido não entra no caderno da obra.",
+          points: [
+            { icon: "sheet", text: "Endereço do projeto + chave comum no .env." },
+            { icon: "eye", text: "A tela pode usar a chave comum. A tranca (RLS) ainda vale." },
+            { icon: "server", text: "A mestra só no corredor: Cron e Edge, daqui a pouco." },
+            { icon: "warning", text: "Vazou? Troca a fechadura no painel. Não espera segunda-feira." },
+          ],
+          visual: {
+            type: "flow",
+            items: ["Abrir o cofre", "Endereço + chave comum", "Mestra nos bastidores", "Nunca no mural"],
+          },
+        },
+        example: {
+          icon: "key",
+          lead: "Ana abre o organizador. O app lê o papel escondido, acha o prédio e usa a chave comum. Ela entra com a senha dela. O zelador, quando precisar, pega a mestra no cofre do corredor. Ninguém cola chave no grupo do time.",
+          points: [
+            { icon: "folder", text: "Na pasta do projeto: um arquivo .env, fora do mural." },
+            { icon: "key", text: "Lá dentro: endereço e chave comum." },
+            { icon: "search", text: "Se a mestra aparecer na tela, está errado." },
+            { icon: "check", text: "Ana nunca vê esse papel. Só a senha dela." },
+          ],
+          visual: {
+            type: "comic",
+            panels: [
+              { icon: "folder", title: "O cofre", text: "Papel .env, gaveta trancada." },
+              { icon: "key", title: "A tela", text: "Só a chave comum, com tranca." },
+              { icon: "warning", title: "O mural", text: "Chave-mestra não entra." },
+            ],
+            caption: "Env é o cofre. Mural não é lugar de chave.",
+          },
+        },
+      }),
+    },
+    {
+      number: 9,
+      theme: "Cron",
+      piece: "Despertador",
+      slides: slides4("Cron", "clock", {
+        what: {
+          lead: "Cron é o despertador do caderno. Todo dia, na mesma hora, alguém invisível faz um serviço. Ninguém clica. É o faxineiro que passa às 8h.",
+          points: [
+            { icon: "clock", text: "Hora marcada: 08:00, por exemplo." },
+            { icon: "list", text: "Serviço: achar o que passou do prazo." },
+            { icon: "flag", text: "Efeito: marcar “atrasada”." },
+            { icon: "shield", text: "A tranca dos andares continua: cada um só vê as próprias atrasadas." },
+          ],
+          visual: {
+            type: "cron",
+            time: "08:00",
+            title: "O faxineiro da manhã",
+            steps: ["Olha o que venceu", "Marca atrasada", "A lista já acorda pronta"],
+          },
+        },
+        why: {
+          icon: "list",
+          lead: "Serve para o time abrir o organizador e já ver o que estourou o prazo. Sem planilha à parte. Sem alguém lembrar de peneirar “pendente de ontem”.",
+          points: [
+            { icon: "calendar", text: "Prazo existe para ser cobrado." },
+            { icon: "users", text: "Ana não precisa varrer a lista às 7h59." },
+            { icon: "building", text: "Cada andar ainda só vê o próprio corredor." },
+            { icon: "check", text: "O relógio trabalha. O time decide o que fazer." },
+          ],
+          visual: {
+            type: "compare",
+            left: { icon: "users", title: "Na mão", items: ["Alguém filtra", "Alguém esquece", "Prazo vira enfeite"] },
+            right: { icon: "clock", title: "No despertador", items: ["08:00 todo dia", "A lista já acorda certa", "Ninguém precisa lembrar"] },
+          },
+        },
+        how: {
+          icon: "play",
+          lead: "Às 8h ele percorre as tarefas ainda pendentes com data de ontem (ou antes) e escreve atrasada. Não usa o crachá da Ana. É o serviço da casa. Você experimenta uma vez na mão antes de deixar no relógio.",
+          points: [
+            { icon: "filter", text: "Pendente e a data já passou." },
+            { icon: "flag", text: "Vira atrasada." },
+            { icon: "clock", text: "Agenda 08:00." },
+            { icon: "search", text: "Olha se rodou — ou dispara uma vez agora, de teste." },
+          ],
+          visual: {
+            type: "flow",
+            items: ["08:00", "Olha as datas", "Marca atrasada", "Lista pronta"],
+          },
+        },
+        example: {
+          icon: "calendar",
+          lead: "A reunião do João era para ontem e continuava “pendente”. Às 8h o faxineiro escreve atrasada. João abre o Financeiro e já vê. O relatório da Ana, com data de hoje, segue pendente. Ana não vê a reunião do João.",
+          points: [
+            { icon: "flag", text: "Reunião de ontem → atrasada." },
+            { icon: "check", text: "Relatório de hoje → pendente." },
+            { icon: "clock", text: "O relógio fez o trabalho." },
+            { icon: "shield", text: "A tranca dos andares continua valendo." },
+          ],
+          visual: {
+            type: "comic",
+            panels: [
+              { icon: "calendar", title: "Ontem", text: "Reunião do João ainda pendente." },
+              { icon: "clock", title: "08:00", text: "O faxineiro passa." },
+              { icon: "flag", title: "Hoje de manhã", text: "Já aparece atrasada." },
+            ],
+            caption: "Cron é despertador. O caderno acorda já arrumado.",
+          },
+        },
+      }),
+    },
+    {
+      number: 10,
+      theme: "Edge Function",
+      piece: "Zelador",
+      slides: slides4("Edge Function", "zap", {
+        what: {
+          lead: "Pense num zelador no corredor, não na sua sala. Quando acontece algo importante, ele corre e avisa. Trabalha nos bastidores. A chave-mestra, se precisar, fica com ele — não na mesa da Ana.",
+          points: [
+            { icon: "server", text: "Não é a tela. É o corredor." },
+            { icon: "lock", text: "Você chama o zelador com o crachá na mão." },
+            { icon: "shield", text: "Ele confere: “é do seu andar? é urgente?”." },
+            { icon: "warning", text: "Entregar a chave-mestra para a tela “ficar fácil” não é zelador. É furto." },
+          ],
+          visual: {
+            type: "scene",
+            icon: "zap",
+            headline: "O zelador do corredor",
+            parts: [
+              { icon: "flag", title: "Aconteceu", detail: "tarefa urgente" },
+              { icon: "zap", title: "Zelador", detail: "confere o crachá" },
+              { icon: "mail", title: "Avisa", detail: "a chefe" },
+            ],
+            caption: "O trabalho extra mora no corredor, não na tela.",
+          },
+        },
+        why: {
+          icon: "mail",
+          lead: "Serve para o organizador reagir sozinho — um aviso, um recado — sem deixar a chave-mestra na recepção. A tela pede. O zelador decide se vai. A tranca do andar continua valendo.",
+          points: [
+            { icon: "zap", text: "Algo nasceu: tarefa urgente." },
+            { icon: "shield", text: "O segredo fica com o zelador." },
+            { icon: "building", text: "Ele recusa quem não é do andar e não é chefe." },
+            { icon: "clock", text: "O despertador das 8h também pode chamar esse zelador." },
+          ],
+          visual: {
+            type: "compare",
+            left: { icon: "warning", title: "Na sua sala", items: ["Chave-mestra na mesa", "Qualquer um dispara", "Fácil de trapacear"] },
+            right: { icon: "zap", title: "No corredor", items: ["Crachá conferido", "Segredo escondido", "Recusa no bastidor"] },
+          },
+        },
+        how: {
+          icon: "list",
+          lead: "Ana cria uma tarefa urgente. O organizador chama o zelador. Ele olha o crachá, acha a ficha, confere o andar e, se for urgente, toca a sirene para a chefe.",
+          points: [
+            { icon: "lock", text: "Confere quem chamou." },
+            { icon: "table", text: "Lê a ficha e o andar." },
+            { icon: "flag", text: "Se for urgente, avisa." },
+            { icon: "warning", text: "Se não for do andar e não for chefe, ele diz não." },
+          ],
+          visual: {
+            type: "flow",
+            items: ["Urgente", "Chama o zelador", "Confere o andar", "Avisa a chefe"],
+          },
+        },
+        example: {
+          icon: "flag",
+          lead: "Ana marca o relatório como urgente. O zelador toca a sirene. Maria recebe o recado. João, de outro andar, não é chamado — e se tentar fingir a sirene, o zelador recusa.",
+          points: [
+            { icon: "flag", text: "Relatório urgente no Marketing." },
+            { icon: "mail", text: "Maria é avisada." },
+            { icon: "shield", text: "João não dispara a sirene dos outros." },
+            { icon: "check", text: "A chave-mestra nem apareceu na tela da Ana." },
+          ],
+          visual: {
+            type: "comic",
+            panels: [
+              { icon: "flag", title: "Urgente", text: "Ana marca o relatório." },
+              { icon: "zap", title: "Zelador", text: "Confere: Marketing, urgente." },
+              { icon: "mail", title: "Sirene", text: "Maria recebe o recado." },
+            ],
+            caption: "Edge Function é o zelador no corredor. Ele avisa. A chave-mestra fica com ele.",
+          },
+        },
+      }),
+    },
+    {
+      number: 11,
+      theme: "Índices",
+      piece: "Sumário",
+      slides: slides4("Índices", "book", {
+        what: {
+          lead: "Índice é o sumário do livro. Sem sumário, você folheia página por página atrás de “Marketing”. Com sumário, abre no capítulo certo.",
+          points: [
+            { icon: "book", text: "O caderno é o livro." },
+            { icon: "list", text: "O índice é o sumário." },
+            { icon: "search", text: "O que você procura é o capítulo: andar, atrasada, quem entrou." },
+            { icon: "warning", text: "Sumário demais deixa guardar página mais lento. Comece pelo que você já busca todo dia." },
+          ],
+          visual: {
+            type: "scene",
+            icon: "book",
+            headline: "Livro e sumário",
+            parts: [
+              { icon: "book", title: "O livro", detail: "todas as tarefas" },
+              { icon: "list", title: "O sumário", detail: "página do capítulo" },
+              { icon: "search", title: "O capítulo", detail: "andar, atrasadas, crachá" },
+            ],
+            caption: "Ninguém folheia 400 páginas se tem sumário.",
+          },
+        },
+        why: {
+          icon: "clock",
+          lead: "Serve para o porteiro da pasta, o faxineiro das 8h e a lista da Ana não folhearem o organizador inteiro. Vinte páginas disfarçam. Vinte mil cobram o sumário.",
+          points: [
+            { icon: "users", text: "Achar a ficha de quem acabou de entrar: capítulo “número do crachá”." },
+            { icon: "building", text: "Listar o andar: capítulo “Marketing”." },
+            { icon: "clock", text: "O faxineiro: capítulo “pendente + data velha”." },
+            { icon: "check", text: "O que você já peneira todo dia pede sumário." },
+          ],
+          visual: {
+            type: "compare",
+            left: { icon: "search", title: "Sem sumário", items: ["Folheia tudo", "Ok com 20 páginas", "Dói com 20 mil"] },
+            right: { icon: "book", title: "Com sumário", items: ["Abre o capítulo", "Faxineiro mais rápido", "Entrada acha a ficha"] },
+          },
+        },
+        how: {
+          icon: "list",
+          lead: "Você cria o sumário nas informações que já usa para peneirar. Pede de novo. Se abriu no capítulo, o sumário trabalhou. A receita da reforma também guarda esse sumário.",
+          points: [
+            { icon: "link", text: "Sumário do número do crachá na ficha." },
+            { icon: "building", text: "Sumário de departamento, se a lista filtra por andar." },
+            { icon: "calendar", text: "Sumário de status + data para o faxineiro." },
+            { icon: "sheet", text: "Deixe na receita, não só na memória." },
+          ],
+          visual: {
+            type: "flow",
+            items: ["O que você já busca", "Cria o sumário", "Procura de novo", "Guarda na receita"],
+          },
+        },
+        example: {
+          icon: "clock",
+          lead: "O faxineiro das 8h procura “pendente de ontem”. Sem sumário, folheia o caderno. Com sumário em status e data, abre o capítulo das atrasadas. Quando a Ana entra, o sumário do crachá acha a ficha dela na hora.",
+          points: [
+            { icon: "clock", text: "As 8h usam status e data." },
+            { icon: "lock", text: "A entrada usa o número do crachá." },
+            { icon: "eye", text: "Depois do sumário, o folhear muda." },
+            { icon: "sheet", text: "Os sumários entram no caderno da obra (migration)." },
+          ],
+          visual: {
+            type: "comic",
+            panels: [
+              { icon: "book", title: "Sem sumário", text: "Folheia página por página." },
+              { icon: "list", title: "O sumário", text: "“Atrasadas: página 12.”" },
+              { icon: "clock", title: "Às 8h", text: "O faxineiro abre no capítulo certo." },
+            ],
+            caption: "Índice é sumário de livro. Não é mágica. É o capítulo certo.",
+          },
+        },
+      }),
+    },
+  ],
+};
+(function () {
+  const storage = COURSE.storageKey || "lf-m3";
+  const STORAGE_THEME = `${storage}-theme`;
+  const STORAGE_PROGRESS = `${storage}-progress`;
+  const STORAGE_SIDEBAR = `${storage}-sidebar`;
+
+  const els = {
+    app: document.getElementById("app"),
+    sidebar: document.getElementById("sidebar"),
+    hideSidebarBtn: document.getElementById("hide-sidebar-btn"),
+    nav: document.getElementById("lesson-nav"),
+    stage: document.getElementById("stage"),
+    crumb: document.getElementById("crumb"),
+    footer: document.getElementById("footer"),
+    footerMeta: document.getElementById("footer-meta"),
+    progress: document.getElementById("progress-fill"),
+    prev: document.getElementById("prev-btn"),
+    next: document.getElementById("next-btn"),
+    fabPrev: document.getElementById("fab-prev"),
+    fabNext: document.getElementById("fab-next"),
+    indexBtn: document.getElementById("index-btn"),
+    menuBtn: document.getElementById("menu-btn"),
+    themeBtn: document.getElementById("theme-btn"),
+    fsBtn: document.getElementById("fs-btn"),
+    scrim: document.getElementById("scrim"),
+  };
+
+  const state = {
+    view: "catalog",
+    lesson: 0,
+    slide: 0,
+  };
+
+  function escapeHtml(value) {
+    return String(value)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  function delayStyle(index) {
+    return `style="animation-delay:${index * 0.08}s"`;
+  }
+
+  const ICONS = {
+    database:
+      '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+    table:
+      '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/>',
+    users:
+      '<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.2"/><path d="M16 19a4.5 4.5 0 0 0 5-4.2"/>',
+    list: '<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',
+    tag: '<path d="M12 4 20 12l-8 8-8-8V4z"/><circle cx="9" cy="9" r="1.2"/>',
+    calendar:
+      '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    flag: '<path d="M5 21V4m0 0h11l-2 3.5L16 11H5"/>',
+    filter: '<path d="M4 5h16l-6 8v5l-4 2v-7z"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="M11.5 12.5 21 3m-5 1 4 4"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7L12.7 18"/>',
+    spark:
+      '<path d="M12 3v4M12 17v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M3 12h4M17 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/>',
+    book: '<path d="M4 5a3 3 0 0 1 3-1h13v16H7a3 3 0 0 0-3 3z"/><path d="M7 4v16"/>',
+    sheet: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+    shield: '<path d="M12 3 5 6v6c0 4 3 6.5 7 9 4-2.5 7-5 7-9V6z"/>',
+    folder: '<path d="M3 7h6l2 2h10v11H3z"/><path d="M3 7V5h5l2 2"/>',
+    puzzle:
+      '<path d="M8 4h4a2 2 0 1 1 4 0h2v4a2 2 0 1 1 0 4v6H8v-4a2 2 0 1 0-4 0H4V8h4a2 2 0 1 0 0-4z"/>',
+    chart: '<path d="M4 20V5M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-8"/>',
+    code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/>',
+    eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    sort: '<path d="M8 6v12M5 9l3-3 3 3M16 18V6m3 9-3 3-3-3"/>',
+    layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+    join: '<circle cx="6" cy="8" r="2.5"/><circle cx="6" cy="16" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.3 8.8 15.5 11.4M8.3 15.2l7.2-2.6"/>',
+    map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+    hash: '<path d="M5 9h14M5 15h14M9 4 7 20M17 4l-2 16"/>',
+    play: '<path d="m7 4 13 8L7 20z"/>',
+    brain:
+      '<path d="M8 8a3 3 0 0 1 3-3 3 3 0 0 1 5.2 2A3 3 0 0 1 19 10c0 4-3 8-7 8s-7-4-7-8a3 3 0 0 1 3-2z"/>',
+    warning: '<path d="M12 3 2 20h20z"/><path d="M12 9v5M12 17h.01"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    activity: '<path d="M4 14h4l2-6 4 12 2-6h4"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    clock: '<circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/>',
+    zap: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    building: '<path d="M4 21V5l8-2 8 2v16"/><path d="M9 21v-6h6v6M9 8h.01M15 8h.01M9 12h.01M15 12h.01M12 8h.01M12 12h.01"/>',
+    server: '<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>',
+    home: '<path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/>',
+  };
+
+  const LESSON_ICONS = {
+    1: "sheet",
+    2: "users",
+    3: "key",
+    4: "table",
+    5: "eye",
+    6: "shield",
+    7: "mail",
+    8: "folder",
+    9: "clock",
+    10: "zap",
+    11: "book",
+  };
+
+  const STACK_ICONS = ["database", "search", "link", "shield", "table", "key"];
+
+  function icon(name) {
+    const inner = ICONS[name];
+    if (!inner) return "";
+    return `<svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">${inner}</svg>`;
+  }
+
+  function slideIconName(slide, lesson) {
+    return slide.icon || LESSON_ICONS[lesson.number] || "spark";
+  }
+
+  function pointText(point) {
+    return typeof point === "string" ? point : point.text;
+  }
+
+  function pointIcon(point, fallback) {
+    return typeof point === "string" ? fallback : point.icon || fallback;
+  }
+
+  function miniTable(name, columns, rows, headingIcon) {
+    return `
+      <div class="db">
+        <header>${icon(headingIcon)}<span>${escapeHtml(name)}</span></header>
+        <table>
+          <thead><tr>${columns.map((col) => `<th>${escapeHtml(col)}</th>`).join("")}</tr></thead>
+          <tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
+        </table>
+      </div>`;
+  }
+
+  function renderVisual(visual) {
+    if (!visual) return "";
+    const wrap = (html) => `<div class="visual-inner">${html}</div>`;
+
+    if (visual.type === "project") {
+      return wrap(`
+        <div class="project-board">
+          ${miniTable("pessoas", visual.people.columns, visual.people.rows, "users")}
+          ${miniTable("atividades", visual.activities.columns, visual.activities.rows, "list")}
+          <div class="pill-groups">
+            <div>
+              <p class="pill-label">${icon("tag")}<span>Categorias</span></p>
+              <div class="pills">${visual.categories.map((item) => `<span class="pill">${escapeHtml(item)}</span>`).join("")}</div>
+            </div>
+            <div>
+              <p class="pill-label">${icon("flag")}<span>Status</span></p>
+              <div class="pills">${visual.statuses.map((item) => `<span class="pill">${escapeHtml(item)}</span>`).join("")}</div>
+            </div>
+          </div>
+        </div>`);
+    }
+
+    if (visual.type === "stack") {
+      return wrap(
+        `<div class="v-stack">${visual.items
+          .map(
+            (item, i) => `
+            <div class="v-card" ${delayStyle(i)}>
+              <span class="v-index">${icon(item.icon || STACK_ICONS[i % STACK_ICONS.length])}</span>
+              <div>
+                <p>${escapeHtml(item.title)}</p>
+                ${item.detail ? `<small>${escapeHtml(item.detail)}</small>` : ""}
+              </div>
+            </div>`,
+          )
+          .join("")}</div>`,
+      );
+    }
+
+    if (visual.type === "compare") {
+      const pane = (side, i, fallbackIcon) => `
+        <div class="v-pane" ${delayStyle(i)}>
+          <h3>${icon(side.icon || fallbackIcon)}<span>${escapeHtml(side.title)}</span></h3>
+          <ul>${side.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+        </div>`;
+      return wrap(`<div class="v-compare">${pane(visual.left, 0, "sheet")}${pane(visual.right, 1, "database")}</div>`);
+    }
+
+    if (visual.type === "table") {
+      const key = visual.key;
+      const highlight = new Set(visual.highlightRows || []);
+      const dim = visual.dimOthers;
+      return wrap(`
+        <div class="db">
+          <header>${icon("table")}<span>${escapeHtml(visual.name)}</span></header>
+          <table>
+            <thead>
+              <tr>${visual.columns
+                .map((col) => `<th class="${col === key ? "is-key" : ""}">${escapeHtml(col)}</th>`)
+                .join("")}</tr>
+            </thead>
+            <tbody>
+              ${visual.rows
+                .map((row, i) => {
+                  const on = highlight.has(i);
+                  const cls = dim ? (on ? "is-on" : "is-off") : on ? "is-on" : "";
+                  return `<tr class="${cls}">${row
+                    .map((cell, c) => `<td class="${visual.columns[c] === key ? "is-key" : ""}">${escapeHtml(cell)}</td>`)
+                    .join("")}</tr>`;
+                })
+                .join("")}
+            </tbody>
+          </table>
+        </div>`);
+    }
+
+    if (visual.type === "types") {
+      return wrap(
+        `<div class="types">${visual.items
+          .map(
+            (item, i) => `
+            <div class="type-card" ${delayStyle(i)}>
+              <b>${icon(["sheet", "hash", "calendar", "check"][i] || "hash")}${escapeHtml(item.name)}</b>
+              <code>${escapeHtml(item.sample)}</code>
+              <span>${escapeHtml(item.hint)}</span>
+            </div>`,
+          )
+          .join("")}</div>`,
+      );
+    }
+
+    if (visual.type === "flow") {
+      return wrap(
+        `<div class="flow">${visual.items
+          .map((item, i) => {
+            const node = `<div class="node" ${delayStyle(i)}>${icon("play")}<strong>${escapeHtml(item)}</strong></div>`;
+            const arrow = i < visual.items.length - 1 ? `<span class="arrow">→</span>` : "";
+            return node + arrow;
+          })
+          .join("")}</div>`,
+      );
+    }
+
+    if (visual.type === "rel") {
+      return wrap(`
+        <div class="rel">
+          <div class="rel-row">
+            ${visual.left.map((n, i) => `<div class="node gold" ${delayStyle(i)}>${icon("users")}<strong>${escapeHtml(n.title)}</strong><small>${escapeHtml(n.detail || "")}</small></div>`).join("")}
+            <span class="arrow">→</span>
+            ${visual.right.map((n, i) => `<div class="node" ${delayStyle(i + 1)}>${icon("list")}<strong>${escapeHtml(n.title)}</strong><small>${escapeHtml(n.detail || "")}</small></div>`).join("")}
+          </div>
+          ${visual.label ? `<p style="color:rgba(255,255,255,.45);font-size:.78rem">${escapeHtml(visual.label)}</p>` : ""}
+        </div>`);
+    }
+
+    if (visual.type === "rel-1") {
+      return wrap(`
+        <div class="rel">
+          <div class="rel-row">
+            <div class="node gold">${icon("users")}<strong>${escapeHtml(visual.left.title)}</strong><small>${escapeHtml(visual.left.detail)}</small></div>
+            <span class="arrow">↔</span>
+            <div class="node">${icon("key")}<strong>${escapeHtml(visual.right.title)}</strong><small>${escapeHtml(visual.right.detail)}</small></div>
+          </div>
+        </div>`);
+    }
+
+    if (visual.type === "rel-n") {
+      return wrap(`
+        <div class="rel">
+          <div class="node gold">${icon("users")}<strong>${escapeHtml(visual.parent.title)}</strong><small>${escapeHtml(visual.parent.detail || "")}</small></div>
+          <span class="arrow">↓ 1 : N</span>
+          <div class="rel-row">
+            ${visual.children
+              .map((child, i) => `<div class="node" ${delayStyle(i)}>${icon("list")}<strong>${escapeHtml(child.title)}</strong></div>`)
+              .join("")}
+          </div>
+        </div>`);
+    }
+
+    if (visual.type === "rel-nn") {
+      return wrap(`
+        <div class="rel">
+          <div class="rel-row">
+            ${visual.left.map((n, i) => `<div class="node gold" ${delayStyle(i)}>${icon("list")}<strong>${escapeHtml(n.title)}</strong></div>`).join("")}
+          </div>
+          <span class="arrow">N : N</span>
+          <div class="rel-row">
+            ${visual.right.map((n, i) => `<div class="node" ${delayStyle(i)}>${icon("tag")}<strong>${escapeHtml(n.title)}</strong></div>`).join("")}
+          </div>
+        </div>`);
+    }
+
+    if (visual.type === "model") {
+      return wrap(
+        `<div class="model">${visual.rows
+          .map(
+            (row, r) => `
+            <div class="model-line">
+              ${row
+                .map(
+                  (node, i) =>
+                    `<div class="node ${r === 0 ? "gold" : ""}" ${delayStyle(r + i)}>${icon(node.icon || "table")}<strong>${escapeHtml(node.title)}</strong><small>${escapeHtml(node.detail || "")}</small></div>`,
+                )
+                .join('<span class="arrow">→</span>')}
+            </div>
+            ${r < visual.rows.length - 1 ? '<span class="arrow">↓</span>' : ""}`,
+          )
+          .join("")}</div>`,
+      );
+    }
+
+    if (visual.type === "kpis") {
+      return wrap(
+        `<div class="kpis">${visual.items
+          .map(
+            (item, i) => `
+            <div class="kpi" ${delayStyle(i)}>
+              ${icon(item.icon || "chart")}
+              <b>${escapeHtml(item.value)}</b>
+              <span>${escapeHtml(item.label)}</span>
+            </div>`,
+          )
+          .join("")}</div>`,
+      );
+    }
+
+    if (visual.type === "bars") {
+      return wrap(
+        `<div class="bars">${visual.items
+          .map(
+            (item, i) => `
+            <div class="bar-row" ${delayStyle(i)}>
+              <span><b>${escapeHtml(item.label)}</b><b>${escapeHtml(item.value)}</b></span>
+              <div class="bar"><i style="width:${escapeHtml(item.width)}"></i></div>
+            </div>`,
+          )
+          .join("")}</div>`,
+      );
+    }
+
+    if (visual.type === "ticket") {
+      return wrap(`
+        <div class="ticket">
+          <p>${icon("join")}<span>${escapeHtml(visual.kicker)}</span></p>
+          <h3>${escapeHtml(visual.title)}</h3>
+          <ul>${visual.items.map((item) => `<li>— ${escapeHtml(item)}</li>`).join("")}</ul>
+        </div>`);
+    }
+
+    if (visual.type === "chat") {
+      return wrap(
+        `<div class="chat">${visual.messages
+          .map(
+            (msg, i) => `<div class="bubble ${msg.role}" ${delayStyle(i)}>${icon(msg.role === "user" ? "users" : "spark")}<span>${escapeHtml(msg.text)}</span></div>`,
+          )
+          .join("")}</div>`,
+      );
+    }
+
+    if (visual.type === "practice") {
+      return wrap(`
+        <div class="v-stack">
+          <div class="v-card" style="animation-delay:0s">
+            <span class="v-index">${icon("puzzle")}</span>
+            <div>
+              <p>Peça ${escapeHtml(visual.piece)}</p>
+              <small>Prática no projeto</small>
+            </div>
+          </div>
+          ${visual.steps
+            .map(
+              (step, i) => `
+              <div class="v-card" ${delayStyle(i + 1)}>
+                <span class="v-index">${i + 1}</span>
+                <div><p>${escapeHtml(step)}</p></div>
+              </div>`,
+            )
+            .join("")}
+        </div>`);
+    }
+
+    if (visual.type === "login") {
+      return wrap(`
+        <div class="login-ui">
+          <p class="login-brand">${icon("lock")}<span>Organizador</span></p>
+          <label>E-mail<input value="ana@email.com" readonly /></label>
+          <label>Senha<input type="password" value="••••••••" readonly /></label>
+          <button type="button">Entrar</button>
+          <p class="login-link">Esqueci a senha</p>
+        </div>`);
+    }
+
+    if (visual.type === "rls") {
+      return wrap(`
+        <div class="rls-board">
+          <p class="rls-policy">${icon("shield")}<span>${escapeHtml(visual.policy)}</span></p>
+          <div class="rls-cols">
+            <div class="rls-col ok">
+              <h3>${icon("check")}<span>Passa</span></h3>
+              <ul>${visual.allowed.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+            </div>
+            <div class="rls-col no">
+              <h3>${icon("warning")}<span>Bloqueia</span></h3>
+              <ul>${visual.blocked.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+            </div>
+          </div>
+        </div>`);
+    }
+
+    if (visual.type === "cron") {
+      return wrap(`
+        <div class="cron-board">
+          <div class="cron-clock">${icon("clock")}<b>${escapeHtml(visual.time)}</b></div>
+          <p>${escapeHtml(visual.title)}</p>
+          <ol>${visual.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
+        </div>`);
+    }
+
+    if (visual.type === "edge") {
+      return wrap(`
+        <div class="edge-board">
+          <div class="node">${icon("flag")}<strong>${escapeHtml(visual.trigger)}</strong><small>App</small></div>
+          <span class="arrow">→</span>
+          <div class="node gold">${icon("zap")}<strong>${escapeHtml(visual.fn)}</strong><small>Edge Function</small></div>
+          <span class="arrow">→</span>
+          <div class="node">${icon("mail")}<strong>${escapeHtml(visual.result)}</strong><small>Servidor</small></div>
+        </div>`);
+    }
+
+    if (visual.type === "scene") {
+      return wrap(`
+        <div class="scene">
+          <p class="scene-kicker">${icon(visual.icon || "spark")}<span>${escapeHtml(visual.headline)}</span></p>
+          <div class="scene-parts">
+            ${visual.parts
+              .map(
+                (part, i) => `
+                <div class="scene-part" ${delayStyle(i)}>
+                  <span class="scene-art">${icon(part.icon)}</span>
+                  <strong>${escapeHtml(part.title)}</strong>
+                  <small>${escapeHtml(part.detail || "")}</small>
+                </div>`,
+              )
+              .join("")}
+          </div>
+          ${visual.caption ? `<p class="scene-caption">${escapeHtml(visual.caption)}</p>` : ""}
+        </div>`);
+    }
+
+    if (visual.type === "comic") {
+      return wrap(`
+        <div class="comic-row">
+          ${visual.panels
+            .map((panel, i) => {
+              const card = `
+                <div class="comic-panel" ${delayStyle(i)}>
+                  <span class="comic-num">${i + 1}</span>
+                  <span class="comic-art">${icon(panel.icon)}</span>
+                  <strong>${escapeHtml(panel.title)}</strong>
+                  <small>${escapeHtml(panel.text)}</small>
+                </div>`;
+              const arrow = i < visual.panels.length - 1 ? `<span class="arrow">→</span>` : "";
+              return card + arrow;
+            })
+            .join("")}
+        </div>
+        ${visual.caption ? `<p class="scene-caption">${escapeHtml(visual.caption)}</p>` : ""}`);
+    }
+
+    return "";
+  }
+
+  function renderCatalog() {
+    const lessonCount = COURSE.lessons.length;
+    const theory = COURSE.theoryMin ?? 5;
+    const practice = COURSE.practiceMin ?? 4;
+    els.stage.innerHTML = `
+      <section class="catalog enter">
+        <div class="catalog-visual">
+          <div class="visual-glow"></div>
+          <div class="lf-mark">
+            <div class="big">${escapeHtml(COURSE.catalogMark || "M3")}</div>
+            <p>${escapeHtml(COURSE.catalogMarkSub || COURSE.module || "Módulo 3")}</p>
+          </div>
+        </div>
+        <div class="catalog-copy">
+          <p class="kicker">${icon("shield")}<span>${escapeHtml(COURSE.module)} · ${lessonCount} temas · ${escapeHtml(COURSE.duration)}</span></p>
+          <h1>${escapeHtml(COURSE.title)}</h1>
+          <p class="lead">${escapeHtml(COURSE.subtitle)}</p>
+          <p class="lead">${escapeHtml(COURSE.catalogLead || `Cada tema: o que é, pra que serve, como funciona e um exemplo.`)}</p>
+          <button class="btn" id="start-btn" type="button">Começar</button>
+          <p class="hint-keys">Navegue com <kbd>←</kbd> <kbd>→</kbd> · índice com <kbd>Esc</kbd></p>
+          <div class="piece-grid">
+            ${COURSE.lessons
+              .map(
+                (lesson, index) => `
+                <button class="piece-chip" type="button" data-open-lesson="${index}">
+                  <b>${escapeHtml(lesson.theme)}</b>
+                </button>`,
+              )
+              .join("")}
+          </div>
+        </div>
+      </section>`;
+
+    document.getElementById("start-btn").addEventListener("click", () => openLesson(0, 0));
+    els.stage.querySelectorAll("[data-open-lesson]").forEach((btn) => {
+      btn.addEventListener("click", () => openLesson(Number(btn.dataset.openLesson), 0));
+    });
+  }
+
+  function renderSlide() {
+    const lesson = COURSE.lessons[state.lesson];
+    const slide = lesson.slides[state.slide];
+    const fallbackIcon = slideIconName(slide, lesson);
+    const snippet = slide.snippet
+      ? `<pre class="snippet">${icon("code")}<code>${escapeHtml(slide.snippet)}</code></pre>`
+      : "";
+    const practice = slide.practice
+      ? `<div class="practice-note">${icon("puzzle")}<div><strong>${escapeHtml(lesson.piece)}</strong><p>${escapeHtml(slide.practice)}</p></div></div>`
+      : "";
+
+    els.stage.innerHTML = `
+      <article class="slide enter">
+        <div class="visual">
+          <div class="visual-glow"></div>
+          ${renderVisual(slide.visual)}
+        </div>
+        <div class="content">
+          <p class="kicker">${icon(fallbackIcon)}<span>${escapeHtml(slide.kicker)}</span></p>
+          <h2>${escapeHtml(slide.title)}</h2>
+          <p class="lead">${escapeHtml(slide.lead)}</p>
+          <ul class="points">
+            ${slide.points
+              .map((point) => `<li>${icon(pointIcon(point, fallbackIcon))}<span>${escapeHtml(pointText(point))}</span></li>`)
+              .join("")}
+          </ul>
+          ${snippet}
+          ${practice}
+        </div>
+      </article>`;
+  }
+
+  function buildNav() {
+    const scroll = els.nav.scrollTop;
+    const chevron = `
+      <svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>`;
+
+    els.nav.innerHTML = COURSE.lessons
+      .map((lesson, lessonIndex) => {
+        const current = state.view === "lesson" && state.lesson === lessonIndex;
+        const total = lesson.slides.length;
+        const position = current ? state.slide + 1 : 0;
+        const buttons = lesson.slides
+          .map((slide, slideIndex) => {
+            const active = current && state.slide === slideIndex;
+            return `
+              <button
+                class="topic-btn${active ? " active" : ""}"
+                type="button"
+                data-lesson="${lessonIndex}"
+                data-slide="${slideIndex}"
+              >
+                <span class="topic-dot"></span>
+                <span>${escapeHtml(slide.title)}</span>
+              </button>`;
+          })
+          .join("");
+
+        return `
+          <details class="acc-item${current ? " current" : ""}" data-lesson="${lessonIndex}" ${current ? "open" : ""}>
+            <summary>
+              <span class="acc-num">${icon(LESSON_ICONS[lesson.number])}</span>
+              <span class="acc-copy">
+                <span class="acc-title">${escapeHtml(lesson.theme)}</span>
+                <span class="acc-meta">
+                  <span class="acc-count">${position}/${total}</span>
+                </span>
+              </span>
+              ${chevron}
+            </summary>
+            <div class="acc-panel">${buttons}</div>
+          </details>`;
+      })
+      .join("");
+
+    els.nav.querySelectorAll("details.acc-item").forEach((item) => {
+      const summary = item.querySelector("summary");
+      summary.addEventListener("click", (event) => {
+        const lessonIndex = Number(item.dataset.lesson);
+        const isCurrent = state.view === "lesson" && state.lesson === lessonIndex;
+        if (isCurrent) return;
+        event.preventDefault();
+        openLesson(lessonIndex, 0);
+      });
+      item.addEventListener("toggle", () => {
+        if (!item.open) return;
+        els.nav.querySelectorAll("details.acc-item").forEach((other) => {
+          if (other !== item) other.open = false;
+        });
+      });
+    });
+
+    els.nav.querySelectorAll(".topic-btn").forEach((btn) => {
+      btn.addEventListener("click", (event) => {
+        event.preventDefault();
+        openLesson(Number(btn.dataset.lesson), Number(btn.dataset.slide));
+        closeSidebar();
+      });
+    });
+
+    els.nav.scrollTop = scroll;
+    const activeTopic = els.nav.querySelector(".topic-btn.active");
+    if (activeTopic) activeTopic.scrollIntoView({ block: "nearest" });
+  }
+
+  function currentTotal() {
+    return COURSE.lessons[state.lesson].slides.length;
+  }
+
+  function atStart() {
+    return state.view === "catalog" || (state.lesson === 0 && state.slide === 0);
+  }
+
+  function atEnd() {
+    return (
+      state.view === "lesson" &&
+      state.lesson === COURSE.lessons.length - 1 &&
+      state.slide === currentTotal() - 1
+    );
+  }
+
+  function updateChrome() {
+    const catalog = state.view === "catalog";
+    els.footer.hidden = catalog;
+    els.fabPrev.hidden = catalog;
+    els.fabNext.hidden = catalog;
+    els.fabPrev.classList.toggle("is-hidden", catalog);
+    els.fabNext.classList.toggle("is-hidden", catalog);
+    els.indexBtn.classList.toggle("active", catalog);
+
+    if (catalog) {
+      els.crumb.textContent = "Visão geral";
+      return;
+    }
+
+    const lesson = COURSE.lessons[state.lesson];
+    const total = currentTotal();
+    const index = state.slide + 1;
+    const slide = lesson.slides[state.slide];
+    els.crumb.textContent = lesson.theme;
+    els.footerMeta.textContent = `${slide.title} · ${index} de ${total}`;
+    els.progress.style.width = `${(index / total) * 100}%`;
+
+    const first = state.lesson === 0 && state.slide === 0;
+    const nextSlide = lesson.slides[state.slide + 1];
+    els.prev.disabled = first;
+    els.fabPrev.disabled = first;
+    els.next.textContent = atEnd()
+      ? "Índice"
+      : nextSlide
+        ? nextSlide.title
+        : "Próximo";
+  }
+
+  function persist() {
+    localStorage.setItem(STORAGE_PROGRESS, JSON.stringify(state));
+  }
+
+  function syncHash() {
+    if (state.view === "catalog") {
+      history.replaceState(null, "", "#/");
+      return;
+    }
+    history.replaceState(null, "", `#/${state.lesson + 1}/${state.slide + 1}`);
+  }
+
+  function paint() {
+    if (state.view === "catalog") renderCatalog();
+    else renderSlide();
+    buildNav();
+    updateChrome();
+    persist();
+    syncHash();
+  }
+
+  function openCatalog() {
+    state.view = "catalog";
+    paint();
+  }
+
+  function openLesson(lessonIndex, slideIndex) {
+    state.view = "lesson";
+    state.lesson = lessonIndex;
+    state.slide = slideIndex;
+    paint();
+  }
+
+  function next() {
+    if (state.view === "catalog") {
+      openLesson(0, 0);
+      return;
+    }
+    if (state.slide < currentTotal() - 1) {
+      state.slide += 1;
+      paint();
+      return;
+    }
+    if (state.lesson < COURSE.lessons.length - 1) {
+      openLesson(state.lesson + 1, 0);
+      return;
+    }
+    openCatalog();
+  }
+
+  function prev() {
+    if (state.view === "catalog") return;
+    if (state.slide > 0) {
+      state.slide -= 1;
+      paint();
+      return;
+    }
+    if (state.lesson > 0) {
+      const previous = COURSE.lessons[state.lesson - 1];
+      openLesson(state.lesson - 1, previous.slides.length - 1);
+      return;
+    }
+    openCatalog();
+  }
+
+  function isMobileNav() {
+    return window.matchMedia("(max-width: 820px)").matches;
+  }
+
+  function closeSidebar() {
+    els.sidebar.classList.remove("open");
+    els.scrim.hidden = true;
+  }
+
+  function setSidebarHidden(hidden) {
+    if (isMobileNav()) {
+      if (hidden) closeSidebar();
+      else {
+        els.sidebar.classList.add("open");
+        els.scrim.hidden = false;
+      }
+      return;
+    }
+    els.app.classList.toggle("sidebar-hidden", hidden);
+    localStorage.setItem(STORAGE_SIDEBAR, hidden ? "hidden" : "shown");
+    closeSidebar();
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem(STORAGE_THEME, theme);
+  }
+
+  function parseHash() {
+    const hash = location.hash.replace(/^#/, "");
+    if (!hash || hash === "/") return { view: "catalog" };
+    const parts = hash.split("/").filter(Boolean);
+    const lesson = Number(parts[0]) - 1;
+    const slide = Number(parts[1] || 1) - 1;
+    if (Number.isNaN(lesson) || !COURSE.lessons[lesson]) return { view: "catalog" };
+    const max = COURSE.lessons[lesson].slides.length - 1;
+    return { view: "lesson", lesson, slide: Math.min(Math.max(slide, 0), max) };
+  }
+
+  function restore() {
+    const theme = localStorage.getItem(STORAGE_THEME);
+    applyTheme(theme === "dark" ? "dark" : "light");
+    if (!isMobileNav() && localStorage.getItem(STORAGE_SIDEBAR) === "hidden") {
+      els.app.classList.add("sidebar-hidden");
+    }
+
+    if (location.hash) {
+      const fromHash = parseHash();
+      if (fromHash.view === "lesson") {
+        state.view = "lesson";
+        state.lesson = fromHash.lesson;
+        state.slide = fromHash.slide;
+      } else {
+        state.view = "catalog";
+      }
+      return;
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_PROGRESS) || "null");
+      if (saved?.view) Object.assign(state, saved);
+      state.lesson = Math.min(Math.max(Number(state.lesson) || 0, 0), COURSE.lessons.length - 1);
+      const maxSlide = COURSE.lessons[state.lesson].slides.length - 1;
+      state.slide = Math.min(Math.max(Number(state.slide) || 0, 0), maxSlide);
+    } catch {
+      /* ignore broken progress */
+    }
+  }
+
+  els.prev.addEventListener("click", prev);
+  els.next.addEventListener("click", next);
+  els.fabPrev.addEventListener("click", prev);
+  els.fabNext.addEventListener("click", next);
+  els.indexBtn.addEventListener("click", () => {
+    openCatalog();
+    closeSidebar();
+  });
+  els.hideSidebarBtn.addEventListener("click", () => setSidebarHidden(true));
+  els.menuBtn.addEventListener("click", () => {
+    if (isMobileNav()) {
+      setSidebarHidden(false);
+      return;
+    }
+    setSidebarHidden(!els.app.classList.contains("sidebar-hidden"));
+  });
+  els.scrim.addEventListener("click", closeSidebar);
+  els.themeBtn.addEventListener("click", () => {
+    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  });
+  els.fsBtn.addEventListener("click", () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  });
+
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight" || event.key === " ") {
+      event.preventDefault();
+      next();
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      prev();
+    } else if (event.key === "Escape") {
+      openCatalog();
+      closeSidebar();
+    }
+  });
+
+  window.addEventListener("hashchange", () => {
+    const fromHash = parseHash();
+    if (fromHash.view === "catalog") openCatalog();
+    else openLesson(fromHash.lesson, fromHash.slide);
+  });
+
+  let touchX = null;
+  els.stage.addEventListener("touchstart", (event) => {
+    touchX = event.changedTouches[0].screenX;
+  });
+  els.stage.addEventListener("touchend", (event) => {
+    if (touchX === null) return;
+    const delta = event.changedTouches[0].screenX - touchX;
+    touchX = null;
+    if (delta < -50) next();
+    if (delta > 50) prev();
+  });
+
+  restore();
+  paint();
+})();
+
+    </script>
+  </body>
+</html>

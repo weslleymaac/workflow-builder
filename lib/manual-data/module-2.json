@@ -1,0 +1,2295 @@
+{
+  "module": "Módulo 2",
+  "title": "Banco de dados",
+  "subtitle": "Do conceito ao projeto no Supabase. 18 aulas · 3h20.",
+  "duration": "3h20",
+  "storageKey": "lf-m2",
+  "theoryMin": 5,
+  "practiceMin": 6,
+  "lessons": [
+    {
+      "number": 1,
+      "theme": "O que é banco de dados",
+      "piece": "Projeto",
+      "slides": [
+        {
+          "title": "O projeto que vamos construir",
+          "kicker": "Aula 01 · Apresentação",
+          "icon": "map",
+          "lead": "Um organizador de atividades. Pessoas fazem tarefas, cada tarefa tem categoria e status. Com esse exemplo, você aprende banco de dados do zero ao SQL.",
+          "points": [
+            {
+              "icon": "users",
+              "text": "Pessoas: Ana (Marketing), João (Financeiro) e Maria (RH)."
+            },
+            {
+              "icon": "list",
+              "text": "Atividades: criar relatório, fazer reunião e estudar IA."
+            },
+            {
+              "icon": "tag",
+              "text": "Categorias: Trabalho, Reunião, Estudos, Pessoal e Outros."
+            },
+            {
+              "icon": "flag",
+              "text": "Status: Pendente, Em andamento e Concluída."
+            },
+            {
+              "icon": "spark",
+              "text": "18 aulas · 3h20: 5 min de conceito + 6 min de prática em cada aula."
+            }
+          ],
+          "visual": {
+            "type": "project",
+            "people": {
+              "columns": [
+                "id",
+                "nome",
+                "área"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "Ana",
+                  "Marketing"
+                ],
+                [
+                  "2",
+                  "João",
+                  "Financeiro"
+                ],
+                [
+                  "3",
+                  "Maria",
+                  "RH"
+                ]
+              ]
+            },
+            "activities": {
+              "columns": [
+                "atividade",
+                "pessoa",
+                "status"
+              ],
+              "rows": [
+                [
+                  "Criar relatório",
+                  "Ana",
+                  "Concluída"
+                ],
+                [
+                  "Fazer reunião",
+                  "João",
+                  "Pendente"
+                ],
+                [
+                  "Estudar IA",
+                  "Maria",
+                  "Em andamento"
+                ]
+              ]
+            },
+            "categories": [
+              "Trabalho",
+              "Reunião",
+              "Estudos",
+              "Pessoal",
+              "Outros"
+            ],
+            "statuses": [
+              "Pendente",
+              "Em andamento",
+              "Concluída"
+            ]
+          }
+        },
+        {
+          "title": "Um lugar para guardar a verdade",
+          "kicker": "Aula 01 · Conceito",
+          "icon": "database",
+          "lead": "Banco de dados é um sistema organizado para guardar, encontrar, relacionar e proteger informações. Não é um arquivo solto: é um ambiente com regras.",
+          "points": [
+            {
+              "icon": "folder",
+              "text": "Guardar: cada informação tem um lugar definido."
+            },
+            {
+              "icon": "search",
+              "text": "Encontrar: você pergunta e o banco responde com precisão."
+            },
+            {
+              "icon": "link",
+              "text": "Relacionar: pessoas, atividades e categorias se conectam."
+            },
+            {
+              "icon": "shield",
+              "text": "Proteger: quem pode ver ou alterar fica controlado."
+            }
+          ],
+          "visual": {
+            "type": "stack",
+            "items": [
+              {
+                "icon": "folder",
+                "title": "Guardar",
+                "detail": "Dados em tabelas"
+              },
+              {
+                "icon": "search",
+                "title": "Encontrar",
+                "detail": "Consultas precisas"
+              },
+              {
+                "icon": "link",
+                "title": "Relacionar",
+                "detail": "Uma coisa aponta para outra"
+              },
+              {
+                "icon": "shield",
+                "title": "Proteger",
+                "detail": "Regras de acesso"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Planilha ajuda. Banco organiza.",
+          "kicker": "Aula 01 · Comparação",
+          "icon": "sheet",
+          "lead": "Uma planilha é ótima para começar. Quando o projeto cresce, ela mistura estrutura, cálculo e bagunça no mesmo lugar.",
+          "points": [
+            {
+              "icon": "sheet",
+              "text": "Na planilha, qualquer célula pode receber qualquer coisa."
+            },
+            {
+              "icon": "table",
+              "text": "No banco, cada coluna tem um tipo e um papel."
+            },
+            {
+              "icon": "users",
+              "text": "Planilha quebra quando várias pessoas editam ao mesmo tempo."
+            },
+            {
+              "icon": "database",
+              "text": "Banco foi feito para muitos registros e relações claras."
+            }
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "icon": "sheet",
+              "title": "Planilha",
+              "items": [
+                "Livre, mas frágil",
+                "Fácil de duplicar",
+                "Difícil de relacionar",
+                "Cresce e fica lenta"
+              ]
+            },
+            "right": {
+              "icon": "database",
+              "title": "Banco de dados",
+              "items": [
+                "Estrutura combinada",
+                "Uma fonte da verdade",
+                "Tabelas se conectam",
+                "Escala com o projeto"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Peça 01 · Projeto",
+          "kicker": "Aula 01 · Prática",
+          "icon": "puzzle",
+          "lead": "Antes de criar tabelas, você precisa de um projeto. No Supabase, o projeto é a casa do banco: tabelas, SQL e permissões ficam juntos.",
+          "points": [
+            "Crie uma conta e um projeto novo no Supabase.",
+            "Escolha um nome claro, por exemplo organizador-atividades.",
+            "Abra o Table Editor e o SQL Editor só para conhecer o ambiente.",
+            "Não crie tabelas ainda. Nesta aula, o objetivo é se localizar."
+          ],
+          "snippet": "Projeto → Table Editor → SQL Editor",
+          "practice": "Criar o projeto no Supabase e circular pelo ambiente.",
+          "visual": {
+            "type": "practice",
+            "piece": "Projeto",
+            "steps": [
+              "Abrir supabase.com",
+              "New project",
+              "Table Editor",
+              "SQL Editor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "theme": "Tabelas, linhas e colunas",
+      "piece": "Pessoas",
+      "slides": [
+        {
+          "title": "Tabela é um conjunto do mesmo tipo de coisa",
+          "kicker": "Aula 02 · Conceito",
+          "lead": "Se a informação é do mesmo tipo, ela entra na mesma tabela. Pessoas com pessoas. Atividades com atividades. Misturar os dois gera confusão.",
+          "points": [
+            "Tabela = uma coleção organizada.",
+            "Coluna = uma característica, sempre a mesma pergunta.",
+            "Linha = um registro, uma pessoa de verdade.",
+            "O nome da tabela deve ser no plural e específico: pessoas, não dados."
+          ],
+          "visual": {
+            "type": "stack",
+            "items": [
+              {
+                "title": "Tabela",
+                "detail": "pessoas"
+              },
+              {
+                "title": "Colunas",
+                "detail": "nome, email, ativo"
+              },
+              {
+                "title": "Linhas",
+                "detail": "Ana, João, Maria"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Coluna pergunta. Linha responde.",
+          "kicker": "Aula 02 · Visual",
+          "lead": "Leia a tabela na vertical e na horizontal. A coluna nome pergunta “como se chama?”. Cada linha responde com uma pessoa diferente.",
+          "points": [
+            "Todas as linhas usam as mesmas colunas.",
+            "Uma linha incompleta ainda é uma pessoa — só falta um dado.",
+            "Não crie uma coluna nova para cada pessoa.",
+            "Se o dado descreve a pessoa, ele pertence a pessoas."
+          ],
+          "visual": {
+            "type": "table",
+            "name": "pessoas",
+            "columns": [
+              "nome",
+              "email",
+              "ativo"
+            ],
+            "rows": [
+              [
+                "Ana",
+                "ana@email.com",
+                "sim"
+              ],
+              [
+                "João",
+                "joao@email.com",
+                "sim"
+              ],
+              [
+                "Maria",
+                "maria@email.com",
+                "não"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Uma linha, uma pessoa",
+          "kicker": "Aula 02 · Registro",
+          "lead": "Registro é o nome técnico da linha. Quando você “cadastra Ana”, está inserindo uma linha. Quando apaga João, remove um registro inteiro.",
+          "points": [
+            "Inserir = adicionar linha.",
+            "Atualizar = mudar um valor na linha.",
+            "Apagar = remover o registro.",
+            "Consultar = ler linhas sem alterar nada."
+          ],
+          "visual": {
+            "type": "flow",
+            "items": [
+              "Inserir",
+              "Ler",
+              "Atualizar",
+              "Apagar"
+            ]
+          }
+        },
+        {
+          "title": "Peça 02 · Pessoas",
+          "kicker": "Aula 02 · Prática",
+          "lead": "No Table Editor do Supabase, crie a tabela pessoas. Por enquanto, pense só no conjunto: “aqui vão viver as pessoas do sistema”.",
+          "points": [
+            "Nome da tabela: pessoas.",
+            "Deixe o Supabase criar o id automaticamente, se aparecer a opção.",
+            "Ainda não se preocupe com todos os tipos — isso é a próxima aula.",
+            "Salve e confirme que a tabela vazia aparece na lista."
+          ],
+          "practice": "Criar a tabela pessoas no Supabase.",
+          "visual": {
+            "type": "practice",
+            "piece": "Pessoas",
+            "steps": [
+              "Table Editor",
+              "New table",
+              "pessoas",
+              "Save"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "theme": "Tipos de dados",
+      "piece": "Estrutura",
+      "slides": [
+        {
+          "title": "Tipo diz o que cabe na coluna",
+          "kicker": "Aula 03 · Conceito",
+          "lead": "Texto, número, data e verdadeiro/falso não são detalhes técnicos. Eles impedem o banco de guardar um e-mail no lugar de uma data.",
+          "points": [
+            "O tipo protege a coluna contra valores sem sentido.",
+            "Consultas só funcionam bem quando o tipo está certo.",
+            "Ordenar datas só é confiável se a coluna for data de verdade.",
+            "Escolher o tipo é desenhar a estrutura, não um capricho."
+          ],
+          "visual": {
+            "type": "types",
+            "items": [
+              {
+                "name": "texto",
+                "sample": "Ana",
+                "hint": "nomes, e-mail"
+              },
+              {
+                "name": "número",
+                "sample": "18",
+                "hint": "quantidades"
+              },
+              {
+                "name": "data",
+                "sample": "2026-09-20",
+                "hint": "quando"
+              },
+              {
+                "name": "booleano",
+                "sample": "true",
+                "hint": "sim ou não"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Os quatro tipos deste projeto",
+          "kicker": "Aula 03 · Campos",
+          "lead": "Em pessoas, quase tudo cabe nesses quatro. Depois o mesmo raciocínio vale para atividades.",
+          "points": [
+            "nome e email: texto.",
+            "criado_em: data e hora.",
+            "ativo: booleano — a pessoa ainda usa o sistema?",
+            "Evite número para telefone ou CEP: zero à esquerda some."
+          ],
+          "snippet": "nome text\nemail text\nativo boolean\ncriado_em timestamptz",
+          "visual": {
+            "type": "table",
+            "name": "pessoas · tipos",
+            "columns": [
+              "campo",
+              "tipo",
+              "exemplo"
+            ],
+            "rows": [
+              [
+                "nome",
+                "text",
+                "Ana"
+              ],
+              [
+                "email",
+                "text",
+                "ana@email.com"
+              ],
+              [
+                "ativo",
+                "boolean",
+                "true"
+              ],
+              [
+                "criado_em",
+                "timestamptz",
+                "2026-09-20"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "O erro clássico do telefone",
+          "kicker": "Aula 03 · Armadilha",
+          "lead": "Se telefone for número, 011 some o zero e vira 11. Identificadores que não entram em conta devem ser texto.",
+          "points": [
+            "Número é para somar, média e quantidade.",
+            "Texto é para códigos, nomes e contatos.",
+            "Data é para calendário, não para '20/09' em texto.",
+            "Booleano é só dois estados: verdadeiro ou falso."
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "title": "Errado",
+              "items": [
+                "telefone = 11999990000",
+                "Zero some",
+                "Não dá para formatar",
+                "Parece quantidade"
+              ]
+            },
+            "right": {
+              "title": "Certo",
+              "items": [
+                "telefone = texto",
+                "Guarda o zero",
+                "Aceita máscara",
+                "Não entra em soma"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Peça 03 · Estrutura",
+          "kicker": "Aula 03 · Prática",
+          "lead": "Volte na tabela pessoas e defina os campos com tipo. Estrutura boa agora evita retrabalho nas aulas de SQL.",
+          "points": [
+            "nome: text, obrigatório.",
+            "email: text, único se possível.",
+            "ativo: boolean, padrão true.",
+            "criado_em: timestamptz com valor automático."
+          ],
+          "practice": "Definir os campos de pessoas com os tipos corretos.",
+          "visual": {
+            "type": "practice",
+            "piece": "Estrutura",
+            "steps": [
+              "Abrir pessoas",
+              "Add column",
+              "Escolher tipo",
+              "Save"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "theme": "ID e chave primária",
+      "piece": "Identificação",
+      "slides": [
+        {
+          "title": "E se existirem duas Anas?",
+          "kicker": "Aula 04 · Problema",
+          "lead": "Nome não identifica ninguém com segurança. E-mail ajuda, mas também pode mudar. O banco precisa de um identificador estável.",
+          "points": [
+            "Pessoas diferentes podem ter o mesmo nome.",
+            "Dados de negócio mudam: e-mail, telefone, cargo.",
+            "O ID não descreve a pessoa. Ele só aponta para ela.",
+            "Todas as outras tabelas vão usar esse ID para se conectar."
+          ],
+          "visual": {
+            "type": "table",
+            "name": "sem ID · perigo",
+            "columns": [
+              "nome",
+              "email"
+            ],
+            "rows": [
+              [
+                "Ana",
+                "ana@email.com"
+              ],
+              [
+                "Ana",
+                "ana.souza@email.com"
+              ]
+            ],
+            "highlightRows": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "title": "ID é a etiqueta da linha",
+          "kicker": "Aula 04 · Conceito",
+          "lead": "Cada registro ganha um valor único. A partir daí, você não diz “a Ana da segunda linha”. Diz “a pessoa 1” ou “a pessoa 2”.",
+          "points": [
+            "Único: ninguém divide o mesmo ID.",
+            "Obrigatório: linha sem ID não entra.",
+            "Estável: o ID não muda se o nome mudar.",
+            "Simples: número sequencial ou UUID serve."
+          ],
+          "visual": {
+            "type": "table",
+            "name": "pessoas",
+            "columns": [
+              "id",
+              "nome",
+              "email"
+            ],
+            "rows": [
+              [
+                "1",
+                "Ana",
+                "ana@email.com"
+              ],
+              [
+                "2",
+                "Ana",
+                "ana.souza@email.com"
+              ],
+              [
+                "3",
+                "João",
+                "joao@email.com"
+              ]
+            ],
+            "key": "id"
+          }
+        },
+        {
+          "title": "Chave primária",
+          "kicker": "Aula 04 · Regra",
+          "lead": "Chave primária é a coluna (ou conjunto) que o banco usa como identidade oficial da tabela. Em pessoas, essa chave é id.",
+          "points": [
+            "Uma tabela, uma chave primária.",
+            "O banco recusa inserir um ID repetido.",
+            "Relacionamentos futuros apontam para essa chave.",
+            "Não use nome como chave primária."
+          ],
+          "snippet": "id bigint generated always as identity primary key",
+          "visual": {
+            "type": "stack",
+            "items": [
+              {
+                "title": "Única",
+                "detail": "não se repete"
+              },
+              {
+                "title": "Obrigatória",
+                "detail": "nunca vazia"
+              },
+              {
+                "title": "Estável",
+                "detail": "não troca de valor"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Peça 04 · Identificação",
+          "kicker": "Aula 04 · Prática",
+          "lead": "Garanta que pessoas tenha um ID único como chave primária. No Supabase isso costuma vir como id do tipo uuid ou int8.",
+          "points": [
+            "Confirme a coluna id.",
+            "Marque como Primary Key se ainda não estiver.",
+            "Insira duas pessoas chamadas Ana e veja IDs diferentes.",
+            "Esse ID será usado na tabela atividades."
+          ],
+          "practice": "Criar um ID único para cada pessoa.",
+          "visual": {
+            "type": "practice",
+            "piece": "Identificação",
+            "steps": [
+              "Coluna id",
+              "Primary key",
+              "Inserir 2 Anas",
+              "Conferir IDs"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "theme": "Criando atividades",
+      "piece": "Atividades",
+      "slides": [
+        {
+          "title": "Por que uma segunda tabela?",
+          "kicker": "Aula 05 · Problema",
+          "lead": "Se cada tarefa virar uma coluna em pessoas, a tabela explode: atividade_1, atividade_2, atividade_3… E Ana pode ter 20 tarefas.",
+          "points": [
+            "Pessoa e atividade são coisas diferentes.",
+            "Uma pessoa tem quantidade variável de atividades.",
+            "Atividade tem vida própria: título, status, data.",
+            "Nova coisa no mundo = nova tabela."
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "title": "Tudo em pessoas",
+              "items": [
+                "atividade_1, atividade_2…",
+                "Colunas infinitas",
+                "Impossível filtrar status",
+                "Uma bagunça só"
+              ]
+            },
+            "right": {
+              "title": "Tabela atividades",
+              "items": [
+                "Uma linha por tarefa",
+                "Cresce para baixo",
+                "Status vira coluna",
+                "Cada coisa no seu lugar"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Atividade também é um registro",
+          "kicker": "Aula 05 · Estrutura",
+          "lead": "Pense no mesmo esquema: tabela, colunas, linhas. A diferença é o assunto. Aqui o assunto é a tarefa, não a pessoa.",
+          "points": [
+            "titulo: o que precisa ser feito.",
+            "status: pendente, em_andamento, concluida.",
+            "data: quando vence ou quando foi criada.",
+            "id: identidade da atividade, independente da pessoa."
+          ],
+          "visual": {
+            "type": "table",
+            "name": "atividades",
+            "columns": [
+              "id",
+              "titulo",
+              "status",
+              "data"
+            ],
+            "rows": [
+              [
+                "1",
+                "Criar relatório",
+                "concluida",
+                "20/09"
+              ],
+              [
+                "2",
+                "Estudar IA",
+                "pendente",
+                "22/09"
+              ],
+              [
+                "3",
+                "Fazer reunião",
+                "em_andamento",
+                "21/09"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Duas tabelas, dois mundos",
+          "kicker": "Aula 05 · Separação",
+          "lead": "pessoas descreve quem existe. atividades descreve o que precisa acontecer. Ainda não ligamos as duas — isso vem no relacionamento.",
+          "points": [
+            "Não copie o nome da pessoa para dentro de cada tarefa ainda.",
+            "Primeiro nasça a tabela com seus próprios campos.",
+            "Depois a gente conecta com chave.",
+            "Separar agora evita retrabalho na aula 07."
+          ],
+          "visual": {
+            "type": "rel",
+            "left": [
+              {
+                "title": "pessoas",
+                "detail": "Ana · João · Maria"
+              }
+            ],
+            "right": [
+              {
+                "title": "atividades",
+                "detail": "relatório · reunião · IA"
+              }
+            ],
+            "label": "ainda sem ligação"
+          }
+        },
+        {
+          "title": "Peça 05 · Atividades",
+          "kicker": "Aula 05 · Prática",
+          "lead": "Crie a tabela atividades com id, titulo, status e data. Pode deixar a ligação com pessoas para a aula do 1:N.",
+          "points": [
+            "Nome: atividades.",
+            "titulo text, status text, data date ou timestamptz.",
+            "Insira 3 atividades de exemplo.",
+            "Confira no Table Editor se as linhas aparecem."
+          ],
+          "practice": "Criar a tabela atividades.",
+          "visual": {
+            "type": "practice",
+            "piece": "Atividades",
+            "steps": [
+              "New table",
+              "atividades",
+              "Campos básicos",
+              "3 linhas de teste"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "theme": "Relacionamento 1:1",
+      "piece": "Relação 1:1",
+      "slides": [
+        {
+          "title": "Um de um lado, um do outro",
+          "kicker": "Aula 06 · Conceito",
+          "lead": "Relacionamento 1:1 é o mais simples: cada pessoa tem no máximo um crachá. Cada crachá pertence a exatamente uma pessoa.",
+          "points": [
+            "1 pessoa → 1 crachá.",
+            "1 crachá → 1 pessoa.",
+            "Não existe crachá compartilhado.",
+            "Use quando o dado extra é opcional ou mais sensível."
+          ],
+          "visual": {
+            "type": "rel-1",
+            "left": {
+              "title": "Ana",
+              "detail": "pessoas"
+            },
+            "right": {
+              "title": "Crachá 1042",
+              "detail": "crachas"
+            }
+          }
+        },
+        {
+          "title": "Por que não juntar tudo na mesma tabela?",
+          "kicker": "Aula 06 · Motivo",
+          "lead": "Às vezes o extra quase nunca existe, ou não deve aparecer junto do cadastro básico. Aí uma segunda tabela 1:1 deixa pessoas mais limpa.",
+          "points": [
+            "Exemplo: documento, perfil público, endereço completo.",
+            "Nem toda pessoa terá esse extra no primeiro dia.",
+            "A chave da pessoa aparece uma única vez na tabela extra.",
+            "Se o campo é obrigatório e sempre existe, pode ficar em pessoas."
+          ],
+          "visual": {
+            "type": "table",
+            "name": "crachas",
+            "columns": [
+              "pessoa_id",
+              "codigo",
+              "setor"
+            ],
+            "rows": [
+              [
+                "1",
+                "1042",
+                "Produto"
+              ],
+              [
+                "2",
+                "1043",
+                "Suporte"
+              ]
+            ],
+            "key": "pessoa_id"
+          }
+        },
+        {
+          "title": "A regra visual",
+          "kicker": "Aula 06 · Como reconhecer",
+          "lead": "Se a pergunta é “essa pessoa tem no máximo um X, e esse X não se mistura com outra pessoa?”, você está olhando para 1:1.",
+          "points": [
+            "Pessoa e perfil.",
+            "Pessoa e documento.",
+            "Pessoa e configuração de notificação.",
+            "Se puder ter vários, já não é 1:1."
+          ],
+          "visual": {
+            "type": "stack",
+            "items": [
+              {
+                "title": "1:1",
+                "detail": "pessoa ↔ crachá"
+              },
+              {
+                "title": "Não é 1:1",
+                "detail": "pessoa → várias atividades"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Peça 06 · Relação 1:1",
+          "kicker": "Aula 06 · Prática",
+          "lead": "Crie um exemplo complementar bem pequeno. Sugestão: tabela crachas com pessoa_id único, codigo e setor.",
+          "points": [
+            "pessoa_id deve ser único — isso força o 1:1.",
+            "Cadastre um crachá para Ana e outro para João.",
+            "Tente repetir o pessoa_id de Ana: o banco deve recusar.",
+            "Esse exemplo existe para treinar o olhar, não para complicar o projeto."
+          ],
+          "practice": "Criar um exemplo 1:1 no projeto, como crachas.",
+          "visual": {
+            "type": "practice",
+            "piece": "Relação 1:1",
+            "steps": [
+              "Tabela crachas",
+              "pessoa_id único",
+              "2 registros",
+              "Testar duplicata"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "theme": "Relacionamento 1:N",
+      "piece": "Pessoa → atividades",
+      "slides": [
+        {
+          "title": "Uma pessoa, várias atividades",
+          "kicker": "Aula 07 · Conceito",
+          "lead": "Este é o relacionamento mais comum. Ana pode ter três tarefas. Cada tarefa, porém, pertence a uma pessoa só.",
+          "points": [
+            "1 pessoa → N atividades.",
+            "1 atividade → 1 pessoa.",
+            "A “muitos” fica do lado que cresce: atividades.",
+            "A ligação mora na tabela do N, não na do 1."
+          ],
+          "visual": {
+            "type": "rel-n",
+            "parent": {
+              "title": "Ana",
+              "detail": "pessoa 1"
+            },
+            "children": [
+              {
+                "title": "Criar relatório"
+              },
+              {
+                "title": "Estudar IA"
+              },
+              {
+                "title": "Fazer reunião"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Chave estrangeira",
+          "kicker": "Aula 07 · A ponte",
+          "lead": "atividades ganha a coluna pessoa_id. Ela guarda o ID da pessoa dona da tarefa. Isso se chama chave estrangeira: um apontador para outra tabela.",
+          "points": [
+            "pessoa_id em atividades aponta para pessoas.id.",
+            "Não copie o nome “Ana” em cada tarefa.",
+            "Se Ana mudar o e-mail, as tarefas continuam ligadas ao ID 1.",
+            "O banco pode recusar uma atividade com pessoa inexistente."
+          ],
+          "visual": {
+            "type": "table",
+            "name": "atividades",
+            "columns": [
+              "id",
+              "pessoa_id",
+              "titulo",
+              "status"
+            ],
+            "rows": [
+              [
+                "1",
+                "1",
+                "Criar relatório",
+                "concluida"
+              ],
+              [
+                "2",
+                "1",
+                "Estudar IA",
+                "pendente"
+              ],
+              [
+                "3",
+                "2",
+                "Fazer reunião",
+                "em_andamento"
+              ]
+            ],
+            "key": "pessoa_id"
+          }
+        },
+        {
+          "title": "Leia a linha em voz alta",
+          "kicker": "Aula 07 · Tradução",
+          "lead": "A linha 1 diz: “a atividade Criar relatório pertence à pessoa 1”. Depois você descobre que pessoa 1 é Ana. O ID é o fio. O nome é só um detalhe.",
+          "points": [
+            "Primeiro ligue por ID.",
+            "Depois, se quiser o nome, junte as tabelas — aula de JOIN.",
+            "Evite pessoa_nome dentro de atividades.",
+            "Duplicar o nome cria duas verdades que divergem."
+          ],
+          "snippet": "atividade.pessoa_id  →  pessoas.id",
+          "visual": {
+            "type": "flow",
+            "items": [
+              "atividade",
+              "pessoa_id",
+              "pessoas.id",
+              "Ana"
+            ]
+          }
+        },
+        {
+          "title": "Peça 07 · Pessoa → atividades",
+          "kicker": "Aula 07 · Prática",
+          "lead": "Relacione as duas tabelas. No Supabase, adicione pessoa_id em atividades e crie a foreign key para pessoas.id.",
+          "points": [
+            "Coluna pessoa_id, mesmo tipo do id de pessoas.",
+            "Foreign key: atividades.pessoa_id → pessoas.id.",
+            "Preencha as atividades da Ana com pessoa_id = 1.",
+            "Abra o Table Editor e confira o vínculo."
+          ],
+          "practice": "Relacionar pessoas → atividades com chave estrangeira.",
+          "visual": {
+            "type": "practice",
+            "piece": "Pessoa → atividades",
+            "steps": [
+              "Add pessoa_id",
+              "Foreign key",
+              "Ligar Ana",
+              "Conferir linhas"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "theme": "Muitos para muitos",
+      "piece": "Relação N:N",
+      "slides": [
+        {
+          "title": "Os dois lados podem ser muitos",
+          "kicker": "Aula 08 · Conceito",
+          "lead": "Uma atividade pode ter várias categorias. Uma categoria serve para várias atividades. Isso é N:N — muitos para muitos.",
+          "points": [
+            "Criar relatório pode ser Trabalho e Estudos ao mesmo tempo.",
+            "Trabalho também classifica Fazer reunião.",
+            "Nenhum dos dois lados “cabe” como coluna única.",
+            "A solução é uma terceira tabela, só para a ligação."
+          ],
+          "visual": {
+            "type": "rel-nn",
+            "left": [
+              {
+                "title": "Criar relatório"
+              },
+              {
+                "title": "Estudar IA"
+              }
+            ],
+            "right": [
+              {
+                "title": "Trabalho"
+              },
+              {
+                "title": "Reunião"
+              },
+              {
+                "title": "Estudos"
+              }
+            ]
+          }
+        },
+        {
+          "title": "A tabela do meio",
+          "kicker": "Aula 08 · Ponte",
+          "lead": "atividade_categoria não descreve uma coisa do mundo. Ela só diz: esta atividade usa esta categoria. Cada linha é um par.",
+          "points": [
+            "Duas colunas: atividade_id e categoria_id.",
+            "A chave pode ser a dupla, para não repetir o mesmo par.",
+            "Não coloque titulo da atividade aqui.",
+            "A ponte é magra de propósito."
+          ],
+          "visual": {
+            "type": "table",
+            "name": "atividade_categoria",
+            "columns": [
+              "atividade_id",
+              "categoria_id"
+            ],
+            "rows": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "2"
+              ],
+              [
+                "2",
+                "3"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Quando N:N faz sentido neste projeto",
+          "kicker": "Aula 08 · Decisão",
+          "lead": "Se cada atividade tivesse uma única categoria, 1:N bastaria. Como uma tarefa pode ser Trabalho e Estudos, N:N é a peça certa.",
+          "points": [
+            "1 categoria por atividade → coluna categoria_id em atividades.",
+            "Várias categorias por atividade → tabela ponte.",
+            "Não tenha medo da terceira tabela. Ela simplifica o resto.",
+            "Na dúvida, desenhe um exemplo com duas etiquetas na mesma tarefa."
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "title": "1:N simples",
+              "items": [
+                "Uma etiqueta só",
+                "coluna categoria_id",
+                "Mais fácil",
+                "Menos flexível"
+              ]
+            },
+            "right": {
+              "title": "N:N deste curso",
+              "items": [
+                "Várias etiquetas",
+                "Tabela ponte",
+                "Um pouco a mais",
+                "Cabe o caso real"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Peça 08 · Relação N:N",
+          "kicker": "Aula 08 · Prática",
+          "lead": "Crie a situação simples: uma atividade com mais de uma categoria. Crie também a tabela categorias, se ainda não existir; aqui o foco é a ponte.",
+          "points": [
+            "Crie atividade_categoria com dois IDs.",
+            "Ligue “Criar relatório” a Trabalho e a Estudos.",
+            "Ligue “Estudar IA” só a Estudos.",
+            "Se categorias ainda não existe, crie id e nome único e ligue os pares."
+          ],
+          "practice": "Montar um caso N:N de atividade com mais de uma categoria.",
+          "visual": {
+            "type": "practice",
+            "piece": "Relação N:N",
+            "steps": [
+              "Tabela ponte",
+              "Dois IDs",
+              "Relatório + 2 tags",
+              "SQL + 1 tag"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "theme": "O que é SQL",
+      "piece": "Primeira consulta",
+      "slides": [
+        {
+          "title": "SQL é um jeito de perguntar",
+          "kicker": "Aula 09 · Conceito",
+          "lead": "SQL não é um programa que “roda sozinho”. É uma linguagem para conversar com o banco: mostre, filtre, junte, conte.",
+          "points": [
+            "Você escreve a pergunta.",
+            "O banco lê as tabelas.",
+            "A resposta volta em forma de tabela.",
+            "Consultar não altera dados — só lê."
+          ],
+          "visual": {
+            "type": "flow",
+            "items": [
+              "Pergunta",
+              "SQL",
+              "Banco",
+              "Tabela-resposta"
+            ]
+          }
+        },
+        {
+          "title": "A frase tem verbo, assunto e lugar",
+          "kicker": "Aula 09 · Anatomia",
+          "lead": "Quase toda consulta começa igual: o que você quer ver, de onde, e sob quais condições. O resto do curso é variação dessa frase.",
+          "points": [
+            "SELECT: o que mostrar.",
+            "FROM: de qual tabela.",
+            "WHERE: com qual filtro.",
+            "Ordem das cláusulas é fixa. O banco espera essa gramática."
+          ],
+          "snippet": "SELECT colunas\nFROM tabela\nWHERE condição;",
+          "visual": {
+            "type": "stack",
+            "items": [
+              {
+                "title": "SELECT",
+                "detail": "quais colunas"
+              },
+              {
+                "title": "FROM",
+                "detail": "qual tabela"
+              },
+              {
+                "title": "WHERE",
+                "detail": "quais linhas"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Português → SQL",
+          "kicker": "Aula 09 · Tradução",
+          "lead": "Antes de escrever código, fale a pergunta. “Me mostre o nome de todas as pessoas.” Essa frase já é quase um SELECT.",
+          "points": [
+            "Me mostre = SELECT.",
+            "o nome = coluna nome.",
+            "de todas as pessoas = FROM pessoas.",
+            "Se a frase estiver clara, a consulta também fica."
+          ],
+          "snippet": "-- Me mostre o nome de todas as pessoas\nSELECT nome FROM pessoas;",
+          "visual": {
+            "type": "chat",
+            "messages": [
+              {
+                "role": "user",
+                "text": "Me mostre o nome de todas as pessoas."
+              },
+              {
+                "role": "bot",
+                "text": "SELECT nome FROM pessoas;"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Peça 09 · Primeira consulta",
+          "kicker": "Aula 09 · Prática",
+          "lead": "No Cursor, peça para gerar a primeira consulta do projeto e explique o que cada linha faz. Depois rode no SQL Editor do Supabase.",
+          "points": [
+            "Abra o SQL Editor.",
+            "Escreva ou cole SELECT nome FROM pessoas;",
+            "Execute e veja as linhas.",
+            "Peça ao Cursor: “explique esta consulta como se eu estivesse começando”."
+          ],
+          "practice": "Usar o Cursor para criar a primeira consulta e rodá-la no Supabase.",
+          "visual": {
+            "type": "practice",
+            "piece": "Primeira consulta",
+            "steps": [
+              "Abrir SQL Editor",
+              "SELECT nome",
+              "Run",
+              "Pedir explicação"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "theme": "SELECT",
+      "piece": "Busca",
+      "slides": [
+        {
+          "title": "SELECT escolhe o que aparece",
+          "kicker": "Aula 10 · Conceito",
+          "lead": "A tabela tem várias colunas. SELECT decide quais você quer na resposta. O resto continua no banco, só não vem neste resultado.",
+          "points": [
+            "SELECT nome, email traz duas colunas.",
+            "A ordem das colunas no SELECT é a ordem da resposta.",
+            "Você não precisa trazer o ID se não for usar.",
+            "Consultar não copia a tabela — só projeta uma visão."
+          ],
+          "visual": {
+            "type": "table",
+            "name": "resultado",
+            "columns": [
+              "nome",
+              "email"
+            ],
+            "rows": [
+              [
+                "Ana",
+                "ana@email.com"
+              ],
+              [
+                "João",
+                "joao@email.com"
+              ],
+              [
+                "Maria",
+                "maria@email.com"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Asterisco versus nomes",
+          "kicker": "Aula 10 · Escolha",
+          "lead": "SELECT * pega todas as colunas. É útil para explorar. Em consulta de verdade, nomeie as colunas: fica claro o que você queria.",
+          "points": [
+            "* é um atalho de estudo.",
+            "Colunas nomeadas documentam a intenção.",
+            "Menos colunas = resposta mais fácil de ler.",
+            "Quando a tabela ganhar campos novos, * traz tudo — às vezes demais."
+          ],
+          "snippet": "SELECT * FROM pessoas;\nSELECT nome, email FROM pessoas;",
+          "visual": {
+            "type": "compare",
+            "left": {
+              "title": "SELECT *",
+              "items": [
+                "Rápido",
+                "Traz tudo",
+                "Barulhento",
+                "Bom para explorar"
+              ]
+            },
+            "right": {
+              "title": "SELECT nome, email",
+              "items": [
+                "Intencional",
+                "Só o necessário",
+                "Fácil de ler",
+                "Bom para valer"
+              ]
+            }
+          }
+        },
+        {
+          "title": "FROM diz o palco",
+          "kicker": "Aula 10 · Origem",
+          "lead": "Sem FROM, o banco não sabe de onde ler. pessoas, atividades e categorias são palcos diferentes. A pergunta muda de palco, não de gramática.",
+          "points": [
+            "FROM pessoas: cadastro.",
+            "FROM atividades: tarefas.",
+            "FROM categorias: etiquetas.",
+            "Mais tarde o JOIN lê dois palcos ao mesmo tempo."
+          ],
+          "visual": {
+            "type": "flow",
+            "items": [
+              "SELECT",
+              "colunas",
+              "FROM",
+              "pessoas"
+            ]
+          }
+        },
+        {
+          "title": "Peça 10 · Busca",
+          "kicker": "Aula 10 · Prática",
+          "lead": "Busque todas as pessoas. Primeiro com asterisco, depois só com nome e email. Compare as duas respostas.",
+          "points": [
+            "SELECT * FROM pessoas;",
+            "SELECT nome, email FROM pessoas;",
+            "Confira se as Anas aparecem como linhas distintas.",
+            "Salve a consulta no SQL Editor se quiser reexecutar."
+          ],
+          "practice": "Buscar todas as pessoas com SELECT.",
+          "snippet": "SELECT nome, email FROM pessoas;",
+          "visual": {
+            "type": "practice",
+            "piece": "Busca",
+            "steps": [
+              "SQL Editor",
+              "SELECT *",
+              "SELECT nome, email",
+              "Comparar"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "theme": "WHERE",
+      "piece": "Filtros",
+      "slides": [
+        {
+          "title": "WHERE é a peneira",
+          "kicker": "Aula 11 · Conceito",
+          "lead": "SELECT escolhe colunas. WHERE escolhe linhas. Sem filtro, o banco traz tudo. Com filtro, só o que passa na condição.",
+          "points": [
+            "A condição é verdadeira ou falsa para cada linha.",
+            "Linha verdadeira entra no resultado.",
+            "Linha falsa some desta consulta — não é apagada da tabela.",
+            "Filtro mal escrito devolve vazio, não um erro dramático."
+          ],
+          "visual": {
+            "type": "table",
+            "name": "atividades · filtro status",
+            "columns": [
+              "titulo",
+              "status"
+            ],
+            "rows": [
+              [
+                "Criar relatório",
+                "concluida"
+              ],
+              [
+                "Estudar IA",
+                "pendente"
+              ],
+              [
+                "Fazer reunião",
+                "em_andamento"
+              ],
+              [
+                "Revisar modelo",
+                "concluida"
+              ]
+            ],
+            "highlightRows": [
+              0,
+              3
+            ],
+            "dimOthers": true
+          }
+        },
+        {
+          "title": "Comparar valores",
+          "kicker": "Aula 11 · Operadores",
+          "lead": "O filtro mais comum é igualdade. Também existem diferente, maior, menor e combinadores AND / OR. Comece sempre pelo caso simples.",
+          "points": [
+            "= igual.",
+            "!= ou <> diferente.",
+            "AND exige as duas condições.",
+            "Textos e datas entram entre aspas simples."
+          ],
+          "snippet": "SELECT titulo, status\nFROM atividades\nWHERE status = 'concluida';",
+          "visual": {
+            "type": "stack",
+            "items": [
+              {
+                "title": "status = 'concluida'",
+                "detail": "só as prontas"
+              },
+              {
+                "title": "status != 'pendente'",
+                "detail": "tudo que já andou"
+              },
+              {
+                "title": "AND",
+                "detail": "duas regras juntas"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Filtrar é fazer recorte",
+          "kicker": "Aula 11 · Leitura",
+          "lead": "A pergunta em português: “quais atividades estão concluídas?”. Se você consegue falar o recorte, consegue escrever o WHERE.",
+          "points": [
+            "Não filtre na cabeça depois de trazer tudo.",
+            "Deixe o banco recortar — ele foi feito para isso.",
+            "Status padronizado (concluida, não Concluída / ok) ajuda o filtro.",
+            "Isso conecta com a aula de categorias: valor estável, filtro estável."
+          ],
+          "visual": {
+            "type": "chat",
+            "messages": [
+              {
+                "role": "user",
+                "text": "Quais atividades estão concluídas?"
+              },
+              {
+                "role": "bot",
+                "text": "WHERE status = 'concluida'"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Peça 11 · Filtros",
+          "kicker": "Aula 11 · Prática",
+          "lead": "Busque atividades com um status determinado. Teste concluida e depois pendente. Veja o resultado mudar sem editar a tabela.",
+          "points": [
+            "Rode a consulta de concluídas.",
+            "Troque o valor do status e rode de novo.",
+            "Tente um AND: status e uma data, se quiser.",
+            "Confira no Table Editor que os dados originais continuam lá."
+          ],
+          "practice": "Buscar atividades com determinado status.",
+          "snippet": "SELECT titulo, status\nFROM atividades\nWHERE status = 'concluida';",
+          "visual": {
+            "type": "practice",
+            "piece": "Filtros",
+            "steps": [
+              "Escrever WHERE",
+              "Run",
+              "Trocar status",
+              "Comparar"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "theme": "ORDER BY",
+      "piece": "Ordenação",
+      "slides": [
+        {
+          "title": "Ordem de leitura não é ordem do banco",
+          "kicker": "Aula 12 · Conceito",
+          "lead": "Sem ORDER BY, o banco devolve as linhas em uma ordem que não está prometida. Se a data importa para o olho humano, você precisa pedir a ordem.",
+          "points": [
+            "ORDER BY data organiza o resultado.",
+            "ASC: do menor para o maior, do mais antigo ao mais novo.",
+            "DESC: o contrário — recentes primeiro.",
+            "A tabela original não é reembaralhada. Só a resposta."
+          ],
+          "visual": {
+            "type": "table",
+            "name": "atividades ORDER BY data",
+            "columns": [
+              "titulo",
+              "data"
+            ],
+            "rows": [
+              [
+                "Fazer reunião",
+                "21/09"
+              ],
+              [
+                "Criar relatório",
+                "20/09"
+              ],
+              [
+                "Estudar IA",
+                "22/09"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "ASC e DESC",
+          "kicker": "Aula 12 · Direção",
+          "lead": "Pense em uma fila. ASC coloca o primeiro da fila no topo. DESC inverte a fila. Em datas de atividade, DESC costuma ser o mais útil: o que vem agora.",
+          "points": [
+            "ORDER BY data ASC: calendário crescente.",
+            "ORDER BY data DESC: o mais recente em cima.",
+            "Dá para ordenar por texto: nome A→Z.",
+            "Dá para ordenar por duas colunas: status, depois data."
+          ],
+          "snippet": "SELECT titulo, data\nFROM atividades\nORDER BY data DESC;",
+          "visual": {
+            "type": "compare",
+            "left": {
+              "title": "ASC",
+              "items": [
+                "20/09 relatório",
+                "21/09 reunião",
+                "22/09 IA"
+              ]
+            },
+            "right": {
+              "title": "DESC",
+              "items": [
+                "22/09 IA",
+                "21/09 reunião",
+                "20/09 relatório"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Combine com WHERE",
+          "kicker": "Aula 12 · Jogo de cláusulas",
+          "lead": "Filtro primeiro, ordem depois. O banco recorta o conjunto e só então alinha o que restou. A gramática pede WHERE antes de ORDER BY.",
+          "points": [
+            "WHERE reduz.",
+            "ORDER BY organiza o reduzido.",
+            "SELECT ainda escolhe as colunas visíveis.",
+            "Três cláusulas, uma pergunta completa."
+          ],
+          "snippet": "SELECT titulo, data, status\nFROM atividades\nWHERE status = 'pendente'\nORDER BY data ASC;",
+          "visual": {
+            "type": "flow",
+            "items": [
+              "FROM",
+              "WHERE",
+              "ORDER BY",
+              "resultado"
+            ]
+          }
+        },
+        {
+          "title": "Peça 12 · Ordenação",
+          "kicker": "Aula 12 · Prática",
+          "lead": "Mostre as atividades por data. Rode ASC e DESC. Perceba que só a apresentação muda.",
+          "points": [
+            "ORDER BY data ASC.",
+            "ORDER BY data DESC.",
+            "Se a coluna for timestamptz, a hora também entra na ordem.",
+            "Use isso no dia a dia: lista da semana, fila de pendências."
+          ],
+          "practice": "Mostrar atividades ordenadas por data.",
+          "visual": {
+            "type": "practice",
+            "piece": "Ordenação",
+            "steps": [
+              "ORDER BY data",
+              "ASC",
+              "DESC",
+              "Ler o topo"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "theme": "LIMIT",
+      "piece": "Resultado",
+      "slides": [
+        {
+          "title": "Você quase nunca precisa de todas as linhas",
+          "kicker": "Aula 13 · Conceito",
+          "lead": "LIMIT corta o resultado depois de filtrar e ordenar. É o “me mostre só um pedaço”. Essencial quando a tabela crescer.",
+          "points": [
+            "LIMIT 5 devolve no máximo cinco linhas.",
+            "Não apaga o resto. Só não traz agora.",
+            "Sem ORDER BY, “as 5 primeiras” não significam as 5 mais recentes.",
+            "Por isso LIMIT e ORDER BY andam juntos."
+          ],
+          "visual": {
+            "type": "table",
+            "name": "LIMIT 5",
+            "columns": [
+              "#",
+              "titulo",
+              "data"
+            ],
+            "rows": [
+              [
+                "1",
+                "Estudar IA",
+                "22/09"
+              ],
+              [
+                "2",
+                "Fazer reunião",
+                "21/09"
+              ],
+              [
+                "3",
+                "Criar relatório",
+                "20/09"
+              ],
+              [
+                "4",
+                "Revisar modelo",
+                "19/09"
+              ],
+              [
+                "5",
+                "Abrir projeto",
+                "18/09"
+              ]
+            ],
+            "highlightRows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "title": "As 5 mais recentes",
+          "kicker": "Aula 13 · Padrão de ouro",
+          "lead": "Primeiro a data mais nova no topo, depois o recorte. Essa dupla aparece em dashboards, feeds e “últimas tarefas”.",
+          "points": [
+            "ORDER BY data DESC.",
+            "LIMIT 5.",
+            "Inverter a ordem troca o significado do recorte.",
+            "LIMIT 1 é o atalho para “a mais recente”."
+          ],
+          "snippet": "SELECT titulo, data\nFROM atividades\nORDER BY data DESC\nLIMIT 5;",
+          "visual": {
+            "type": "flow",
+            "items": [
+              "ordenar DESC",
+              "cortar 5",
+              "mostrar"
+            ]
+          }
+        },
+        {
+          "title": "Pense em uma vitrine",
+          "kicker": "Aula 13 · Analogia",
+          "lead": "O estoque tem 400 produtos. A vitrine mostra 5. LIMIT é a vitrine. ORDER BY decide quais ganham a frente.",
+          "points": [
+            "Estoque = tabela completa.",
+            "Vitrine = resultado limitado.",
+            "Sem critério, a vitrine fica aleatória.",
+            "Com critério, a vitrine ensina o que importa agora."
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "title": "Estoque",
+              "items": [
+                "Todas as atividades",
+                "Pode ser enorme",
+                "Difícil de ler"
+              ]
+            },
+            "right": {
+              "title": "Vitrine",
+              "items": [
+                "LIMIT 5",
+                "Cabe na tela",
+                "Olho vai ao que importa"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Peça 13 · Resultado",
+          "kicker": "Aula 13 · Prática",
+          "lead": "Mostre as 5 atividades mais recentes. Se ainda houver menos de 5, cadastre extras para ver o corte acontecer.",
+          "points": [
+            "Garanta pelo menos 6 atividades de teste.",
+            "Rode ORDER BY data DESC LIMIT 5.",
+            "Confira se a sexta não aparece.",
+            "Teste LIMIT 1 para achar a última."
+          ],
+          "practice": "Mostrar as 5 atividades mais recentes.",
+          "visual": {
+            "type": "practice",
+            "piece": "Resultado",
+            "steps": [
+              "6+ linhas",
+              "ORDER BY DESC",
+              "LIMIT 5",
+              "Conferir corte"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "theme": "COUNT, SUM e AVG",
+      "piece": "Indicadores",
+      "slides": [
+        {
+          "title": "Às vezes a resposta é um número",
+          "kicker": "Aula 14 · Conceito",
+          "lead": "COUNT, SUM e AVG não devolvem a lista das atividades. Devolvem um indicador: quantas, quanto soma, qual a média. São perguntas de painel.",
+          "points": [
+            "COUNT: quantas linhas.",
+            "SUM: soma de uma coluna numérica.",
+            "AVG: média da coluna.",
+            "O resultado costuma ter uma linha só."
+          ],
+          "visual": {
+            "type": "kpis",
+            "items": [
+              {
+                "value": "12",
+                "label": "COUNT atividades"
+              },
+              {
+                "value": "4",
+                "label": "COUNT concluídas"
+              },
+              {
+                "value": "2.5h",
+                "label": "AVG duração"
+              },
+              {
+                "value": "18",
+                "label": "SUM horas"
+              }
+            ]
+          }
+        },
+        {
+          "title": "COUNT é o primeiro indicador",
+          "kicker": "Aula 14 · Quantidade",
+          "lead": "COUNT(*) conta linhas. Combine com WHERE e você já tem “quantas tarefas concluídas”. Sem desenhar gráfico nenhum.",
+          "points": [
+            "COUNT(*) conta registros.",
+            "COUNT(coluna) ignora nulos daquela coluna.",
+            "Para este curso, COUNT(*) é suficiente.",
+            "Indicador bom cabe em uma frase: “há 12 atividades”."
+          ],
+          "snippet": "SELECT COUNT(*) AS total\nFROM atividades;\n\nSELECT COUNT(*) AS concluidas\nFROM atividades\nWHERE status = 'concluida';",
+          "visual": {
+            "type": "stack",
+            "items": [
+              {
+                "title": "total",
+                "detail": "COUNT(*)"
+              },
+              {
+                "title": "concluídas",
+                "detail": "COUNT + WHERE"
+              }
+            ]
+          }
+        },
+        {
+          "title": "SUM e AVG pedem número",
+          "kicker": "Aula 14 · Média",
+          "lead": "Se você tiver uma coluna horas ou pontos, SUM soma e AVG tira a média. Não use isso em texto: média de título não existe.",
+          "points": [
+            "SUM(horas) = carga total.",
+            "AVG(horas) = esforço típico.",
+            "Tipos da aula 03 voltam aqui: só número entra em conta.",
+            "Se ainda não há coluna numérica, crie horas em atividades só para treinar."
+          ],
+          "snippet": "SELECT\n  COUNT(*) AS quantidade,\n  AVG(horas) AS media,\n  SUM(horas) AS total_horas\nFROM atividades;",
+          "visual": {
+            "type": "kpis",
+            "items": [
+              {
+                "value": "3",
+                "label": "quantidade"
+              },
+              {
+                "value": "2.0",
+                "label": "média de horas"
+              },
+              {
+                "value": "6",
+                "label": "soma de horas"
+              },
+              {
+                "value": "1",
+                "label": "linha de resposta"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Peça 14 · Indicadores",
+          "kicker": "Aula 14 · Prática",
+          "lead": "Calcule quantidade de atividades e, se existir coluna numérica, a média. Anote os números. Depois mude um status e rode de novo.",
+          "points": [
+            "COUNT(*) em atividades.",
+            "COUNT(*) só de concluídas.",
+            "AVG e SUM se houver horas.",
+            "Indicador muda quando o dado muda — essa é a graça."
+          ],
+          "practice": "Obter quantidade de atividades, média e outros indicadores.",
+          "visual": {
+            "type": "practice",
+            "piece": "Indicadores",
+            "steps": [
+              "COUNT total",
+              "COUNT filtro",
+              "AVG / SUM",
+              "Rodar de novo"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "theme": "GROUP BY",
+      "piece": "Análise",
+      "slides": [
+        {
+          "title": "Agrupar para comparar",
+          "kicker": "Aula 15 · Conceito",
+          "lead": "COUNT sozinho dá um total. GROUP BY parte o total em fatias: por pessoa, por status, por categoria. Cada grupo vira uma linha de análise.",
+          "points": [
+            "Primeiro o banco junta as linhas parecidas.",
+            "Depois calcula o indicador de cada grupo.",
+            "O SELECT precisa combinar com o agrupamento.",
+            "É a cláusula dos relatórios."
+          ],
+          "visual": {
+            "type": "bars",
+            "items": [
+              {
+                "label": "Ana",
+                "value": "5",
+                "width": "90%"
+              },
+              {
+                "label": "João",
+                "value": "3",
+                "width": "55%"
+              },
+              {
+                "label": "Maria",
+                "value": "2",
+                "width": "36%"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Por status, por pessoa, por categoria",
+          "kicker": "Aula 15 · Três cortes",
+          "lead": "O mesmo COUNT muda de sentido conforme o GROUP BY. Você escolhe a lente. A tabela continua a mesma.",
+          "points": [
+            "GROUP BY status: fila do kanban em números.",
+            "GROUP BY pessoa_id: quem está com mais tarefa.",
+            "GROUP BY categoria: onde o esforço se concentra.",
+            "Uma lente por consulta. Depois você combina com JOIN."
+          ],
+          "snippet": "SELECT status, COUNT(*) AS quantidade\nFROM atividades\nGROUP BY status;",
+          "visual": {
+            "type": "bars",
+            "items": [
+              {
+                "label": "pendente",
+                "value": "4",
+                "width": "70%"
+              },
+              {
+                "label": "em_andamento",
+                "value": "3",
+                "width": "52%"
+              },
+              {
+                "label": "concluida",
+                "value": "5",
+                "width": "88%"
+              }
+            ]
+          }
+        },
+        {
+          "title": "A regra de ouro do GROUP BY",
+          "kicker": "Aula 15 · Armadilha",
+          "lead": "Tudo que aparece no SELECT e não é COUNT/SUM/AVG precisa estar no GROUP BY. O banco não adivinha qual nome mostrar se o grupo mistura pessoas.",
+          "points": [
+            "SELECT status, COUNT(*) → GROUP BY status.",
+            "Não faça SELECT titulo, COUNT(*) sem agrupar titulo.",
+            "titulo é de uma linha; COUNT é do grupo. Não misture sem critério.",
+            "Se a consulta der erro, releia essa regra."
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "title": "Quebra",
+              "items": [
+                "SELECT titulo, COUNT(*)",
+                "titulo não está agrupado",
+                "Erro ou sentido estranho"
+              ]
+            },
+            "right": {
+              "title": "Vale",
+              "items": [
+                "SELECT status, COUNT(*)",
+                "GROUP BY status",
+                "Uma linha por status"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Peça 15 · Análise",
+          "kicker": "Aula 15 · Prática",
+          "lead": "Conte atividades por pessoa, por status e, se a ponte estiver pronta, por categoria. Compare os três recortes.",
+          "points": [
+            "GROUP BY pessoa_id.",
+            "GROUP BY status.",
+            "Depois do JOIN, GROUP BY categorias.nome.",
+            "Leia cada resultado em uma frase: “Ana tem 5 atividades”."
+          ],
+          "practice": "Quantidade de atividades por pessoa, status e categoria.",
+          "visual": {
+            "type": "practice",
+            "piece": "Análise",
+            "steps": [
+              "Por pessoa",
+              "Por status",
+              "Por categoria",
+              "Ler em frase"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "theme": "JOIN",
+      "piece": "Visão integrada",
+      "slides": [
+        {
+          "title": "Uma tabela sozinha é incompleta",
+          "kicker": "Aula 16 · Problema",
+          "lead": "atividades sabe o pessoa_id, mas não o nome. pessoas sabe o nome, mas não o título da tarefa. JOIN costura as linhas que compartilham a chave.",
+          "points": [
+            "JOIN não mistura tudo com tudo.",
+            "Ele casa pessoa 1 com as atividades cujo pessoa_id é 1.",
+            "O resultado ganha colunas das duas tabelas.",
+            "A frase completa só existe depois do JOIN."
+          ],
+          "visual": {
+            "type": "flow",
+            "items": [
+              "pessoas",
+              "JOIN",
+              "atividades",
+              "frase"
+            ]
+          }
+        },
+        {
+          "title": "O casamento pela chave",
+          "kicker": "Aula 16 · Mecânica",
+          "lead": "ON pessoas.id = atividades.pessoa_id é a regra do casamento. Sem essa regra, o banco faria um produto inútil de todas com todas.",
+          "points": [
+            "FROM pessoas.",
+            "JOIN atividades ON a chave.",
+            "SELECT as colunas humanas: nome, titulo, status.",
+            "IDs ficam nos bastidores da ligação."
+          ],
+          "snippet": "SELECT pessoas.nome, atividades.titulo, atividades.status\nFROM pessoas\nJOIN atividades ON atividades.pessoa_id = pessoas.id;",
+          "visual": {
+            "type": "rel-n",
+            "parent": {
+              "title": "id 1 · Ana",
+              "detail": "pessoas"
+            },
+            "children": [
+              {
+                "title": "pessoa_id 1 · relatório"
+              },
+              {
+                "title": "pessoa_id 1 · IA"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Ana — Criar relatório — Trabalho — Concluída",
+          "kicker": "Aula 16 · Frase",
+          "lead": "Essa linha de relatório atravessa três mundos: quem, o quê, etiqueta e estado. JOIN + ponte de categorias montam a visão integrada.",
+          "points": [
+            "nome vem de pessoas.",
+            "titulo e status vêm de atividades.",
+            "Trabalho vem de categorias, via atividade_categoria.",
+            "O aluno deve conseguir ler a linha como uma sentença."
+          ],
+          "visual": {
+            "type": "ticket",
+            "kicker": "visão integrada",
+            "title": "Ana",
+            "items": [
+              "Criar relatório",
+              "Trabalho",
+              "Concluída"
+            ]
+          }
+        },
+        {
+          "title": "Peça 16 · Visão integrada",
+          "kicker": "Aula 16 · Prática",
+          "lead": "Escreva (ou peça ao Cursor) a consulta que devolve “Ana — Criar relatório — Trabalho — Concluída”. Rode e leia cada coluna em voz alta.",
+          "points": [
+            "JOIN pessoas e atividades.",
+            "JOIN a ponte e categorias.",
+            "WHERE nome = 'Ana' para focar.",
+            "Confira se Trabalho aparece porque a ponte existe, não porque foi digitado na tarefa."
+          ],
+          "snippet": "SELECT\n  pessoas.nome,\n  atividades.titulo,\n  categorias.nome AS categoria,\n  atividades.status\nFROM pessoas\nJOIN atividades ON atividades.pessoa_id = pessoas.id\nJOIN atividade_categoria ON atividade_categoria.atividade_id = atividades.id\nJOIN categorias ON categorias.id = atividade_categoria.categoria_id;",
+          "practice": "Mostrar a linha integrada Ana — Criar relatório — Trabalho — Concluída.",
+          "visual": {
+            "type": "practice",
+            "piece": "Visão integrada",
+            "steps": [
+              "JOIN pessoas",
+              "JOIN atividades",
+              "JOIN categorias",
+              "Ler a frase"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "theme": "Views",
+      "piece": "Relatório",
+      "slides": [
+        {
+          "title": "Uma visão pronta dos dados",
+          "kicker": "Aula 17 · Conceito",
+          "lead": "View é uma consulta salva com nome. Você não copia os dados. Você guarda o recorte. Da próxima vez, consulta a view como se fosse uma tabela.",
+          "points": [
+            "Não duplica linhas.",
+            "Sempre lê o estado atual das tabelas de verdade.",
+            "Esconde JOINs longos atrás de um nome claro.",
+            "Ideal para relatório que você reabre toda semana."
+          ],
+          "visual": {
+            "type": "stack",
+            "items": [
+              {
+                "title": "Consulta longa",
+                "detail": "JOINs e filtros"
+              },
+              {
+                "title": "CREATE VIEW",
+                "detail": "dá um nome"
+              },
+              {
+                "title": "SELECT na view",
+                "detail": "usa como tabela"
+              }
+            ]
+          }
+        },
+        {
+          "title": "resumo_atividades",
+          "kicker": "Aula 17 · Nome",
+          "lead": "O nome deve dizer o que a visão entrega. resumo_atividades promete nome da pessoa, título, categoria e status — a frase da aula 18, sempre à mão.",
+          "points": [
+            "A view não substitui as tabelas.",
+            "Você continua inserindo em pessoas e atividades.",
+            "A view só lê.",
+            "Se o modelo mudar, a view pode precisar de ajuste."
+          ],
+          "snippet": "CREATE VIEW resumo_atividades AS\nSELECT\n  pessoas.nome,\n  atividades.titulo,\n  categorias.nome AS categoria,\n  atividades.status,\n  atividades.data\nFROM pessoas\nJOIN atividades ON atividades.pessoa_id = pessoas.id\nLEFT JOIN atividade_categoria ON atividade_categoria.atividade_id = atividades.id\nLEFT JOIN categorias ON categorias.id = atividade_categoria.categoria_id;",
+          "visual": {
+            "type": "table",
+            "name": "resumo_atividades",
+            "columns": [
+              "nome",
+              "titulo",
+              "categoria",
+              "status"
+            ],
+            "rows": [
+              [
+                "Ana",
+                "Criar relatório",
+                "Trabalho",
+                "concluida"
+              ],
+              [
+                "Ana",
+                "Estudar IA",
+                "Estudos",
+                "pendente"
+              ],
+              [
+                "João",
+                "Fazer reunião",
+                "Trabalho",
+                "em_andamento"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Consultar a view",
+          "kicker": "Aula 17 · Uso",
+          "lead": "Depois de criada, a view aceita SELECT, WHERE e ORDER BY. O JOIN já aconteceu nos bastidores.",
+          "points": [
+            "SELECT * FROM resumo_atividades;",
+            "WHERE status = 'concluida'.",
+            "ORDER BY data DESC LIMIT 5.",
+            "O relatório vira matéria-prima das próximas perguntas."
+          ],
+          "snippet": "SELECT *\nFROM resumo_atividades\nWHERE status = 'concluida'\nORDER BY data DESC;",
+          "visual": {
+            "type": "flow",
+            "items": [
+              "tabelas",
+              "view",
+              "filtro",
+              "relatório"
+            ]
+          }
+        },
+        {
+          "title": "Peça 17 · Relatório",
+          "kicker": "Aula 17 · Prática",
+          "lead": "Crie a view com o resumo das atividades. Teste um SELECT nela. Se o CREATE VIEW falhar, leia o erro: quase sempre é nome de coluna ou JOIN.",
+          "points": [
+            "Rode CREATE VIEW no SQL Editor.",
+            "Atualize o Table Editor e procure a view.",
+            "Faça um SELECT simples nela.",
+            "Guarde esse nome: é o relatório oficial do projeto."
+          ],
+          "practice": "Criar uma view com o resumo das atividades.",
+          "visual": {
+            "type": "practice",
+            "piece": "Relatório",
+            "steps": [
+              "CREATE VIEW",
+              "Nome claro",
+              "SELECT *",
+              "Filtrar status"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "theme": "IA + Banco de Dados",
+      "piece": "IA",
+      "slides": [
+        {
+          "title": "A IA traduz. Você decide.",
+          "kicker": "Aula 18 · Conceito",
+          "lead": "Quem não memoriza SQL ainda pode perguntar em português. A IA escreve a consulta. Você confere se a pergunta, as tabelas e o resultado fazem sentido.",
+          "points": [
+            "IA é acelerador, não dona do modelo.",
+            "O banco continua sendo a fonte da verdade.",
+            "Uma consulta errada com confiança ainda é uma consulta errada.",
+            "Seu papel: descrever o recorte e validar a resposta."
+          ],
+          "visual": {
+            "type": "chat",
+            "messages": [
+              {
+                "role": "user",
+                "text": "Liste as atividades concluídas da Ana, da mais recente para a mais antiga."
+              },
+              {
+                "role": "bot",
+                "text": "SELECT titulo, data FROM atividades JOIN pessoas ... WHERE status = 'concluida' ORDER BY data DESC;"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Como pedir bem",
+          "kicker": "Aula 18 · Prompt",
+          "lead": "Pedidos bons citam tabelas, colunas e o formato da resposta. Pedidos vagos geram SQL genérico que não cabe no seu projeto.",
+          "points": [
+            "Diga o objetivo em uma frase.",
+            "Nomeie tabelas: pessoas, atividades, categorias.",
+            "Peça para explicar cada cláusula.",
+            "Peça também um exemplo do resultado esperado."
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "title": "Vago",
+              "items": [
+                "Faz um SQL aí",
+                "Me mostra os dados",
+                "Otimiza isso"
+              ]
+            },
+            "right": {
+              "title": "Preciso",
+              "items": [
+                "Use pessoas e atividades",
+                "Quero nome, título, status",
+                "Só concluídas da Ana",
+                "Explique o JOIN"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Sempre conferir o resultado",
+          "kicker": "Aula 18 · Segurança",
+          "lead": "Rode no SQL Editor. Conte as linhas. Abra o Table Editor e veja se Ana realmente tem aquelas tarefas. Se o número não bater, a consulta está errada — não o banco.",
+          "points": [
+            "SELECT de leitura primeiro. Evite DELETE gerado por IA sem revisão.",
+            "Confira JOIN demais: linha duplicada é sinal clássico.",
+            "Peça para a IA explicar por que cada linha entrou.",
+            "Você já tem as 19 peças para julgar a resposta."
+          ],
+          "visual": {
+            "type": "stack",
+            "items": [
+              {
+                "title": "Gerar",
+                "detail": "IA escreve SQL"
+              },
+              {
+                "title": "Ler",
+                "detail": "você entende as cláusulas"
+              },
+              {
+                "title": "Rodar",
+                "detail": "SQL Editor"
+              },
+              {
+                "title": "Bater",
+                "detail": "com o Table Editor"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Peça 18 · IA",
+          "kicker": "Aula 18 · Prática",
+          "lead": "Peça ao Cursor três consultas: uma lista, um indicador e um agrupamento. Para cada uma, exija explicação do resultado em português.",
+          "points": [
+            "“Mostre o resumo da Ana.”",
+            "“Quantas atividades por status?”",
+            "“Quais as 5 mais recentes com nome da pessoa?”",
+            "Cole no Supabase, rode, e peça: “explique por que essas linhas voltaram”."
+          ],
+          "practice": "Pedir ao Cursor consultas e a explicação dos resultados.",
+          "visual": {
+            "type": "practice",
+            "piece": "IA",
+            "steps": [
+              "Pedir lista",
+              "Pedir COUNT",
+              "Pedir TOP 5",
+              "Exigir explicação"
+            ]
+          }
+        },
+        {
+          "title": "As 18 peças estão na mesa",
+          "kicker": "Encerramento",
+          "lead": "Você modelou o organizador, perguntou em SQL e usou IA como apoio. O Módulo 2 fecha aqui. O próximo passo é proteger, autenticar e evoluir o banco.",
+          "points": [
+            "Modelo primeiro, consulta depois.",
+            "ID liga. Texto oficial fica em casa.",
+            "SELECT, WHERE, ORDER, LIMIT, GROUP, JOIN, VIEW.",
+            "Quando travar, volte à frase em português e só então ao SQL."
+          ],
+          "visual": {
+            "type": "stack",
+            "items": [
+              {
+                "title": "Modelo",
+                "detail": "pessoas · atividades · categorias"
+              },
+              {
+                "title": "Pergunta",
+                "detail": "frase clara"
+              },
+              {
+                "title": "SQL",
+                "detail": "o banco responde"
+              },
+              {
+                "title": "IA",
+                "detail": "traduz e explica"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
